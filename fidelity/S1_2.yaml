@@ -12,6 +12,16 @@ skipped:
     reason: The question asks for a definition of the real powers by limits and a check that it is well defined. The project states it with the real powers of a later section, after the vocabulary of limits of 1.2.2 is fixed.
   - id: "1.2.2-6"
     reason: The question asks for a proof that a definition is consistent. It needs the decimal expansion model of exercise 2 with arithmetic on it. It is stated in the next pull request.
+  - id: "1.2.2-24"
+    reason: The question asks how to change the method of the section for base 2. The method of the section is not yet written as an algorithm in the project. It is stated with that algorithm in a later pull request.
+  - id: "1.2.2-25"
+    reason: The question asks for a proof that a shift and add algorithm gives the logarithm. It needs the algorithm in the step format with arithmetic of fixed precision. It is stated with exercises 26 and 28 in a later pull request.
+  - id: "1.2.2-26"
+    reason: The question asks for an error bound that depends on a model of the precision of the arithmetic. It is stated with exercise 25.
+  - id: "1.2.2-27"
+    reason: The question asks for the rounding analysis of the method of the section. It is stated with the algorithm of exercise 24.
+  - id: "1.2.2-28"
+    reason: Rated M30. It asks for the design of a new method and its analysis. It is stated with exercise 25.
 items:
   - id: "1.2.1-1"
     kind: K1
@@ -154,3 +164,123 @@ items:
     F2: n/a
     F3: n/a
     F4: n/a
+  - id: "1.2.2-9"
+    kind: K1
+    name: TAOCP.S1_2_2.Ex9.statement
+    F1: ex9_f1, b = 4, x = 1/2 and r = 2.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.2-10"
+    kind: K1
+    name: TAOCP.S1_2_2.Ex10.statement
+    F1: n/a, the statement has no hypothesis.
+    F2: ex10_f2, the powers of 2 and 10 with exponents up to 12.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.2-11"
+    kind: K2
+    name: TAOCP.S1_2_2.Ex11.statement
+    F1: n/a
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book says that no finite number of places is enough.
+    F4: the answer is a Boolean.
+  - id: "1.2.2-12"
+    kind: K1
+    name: TAOCP.S1_2_2.Ex12.statement
+    F1: n/a, the hypotheses are the two values of Eqs. (8).
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.2-13"
+    kind: K1
+    name: TAOCP.S1_2_2.Ex13.statement
+    F1: ex13_f1, x = 1 and n = 1.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.2-14"
+    kind: K1
+    name: TAOCP.S1_2_2.Ex14.statement
+    F1: b = 2 and c = 2 are in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.2-15"
+    kind: K2
+    name: TAOCP.S1_2_2.Ex15.statement
+    F1: b = 2 and x = y = 1 are in range.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book proves it with Eq. (11).
+    F4: the answer is a Boolean.
+  - id: "1.2.2-16"
+    kind: K3
+    name: TAOCP.S1_2_2.Ex16.statement
+    F1: every x is allowed.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book gives ln x / ln 10.
+    F4: closed form.
+  - id: "1.2.2-17"
+    kind: K3, K2
+    name: TAOCP.S1_2_2.Ex17.statement
+    F1: b = 2 is in range.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book gives 5, 1, 1 and 0, and says that the last one is not defined.
+    F4: the answer is four numbers and a Boolean.
+  - id: "1.2.2-18"
+    kind: K2
+    name: TAOCP.S1_2_2.Ex18.statement
+    F1: x = 1 is in range.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book disproves it, because the factor is one third.
+    F4: the answer is a Boolean.
+  - id: "1.2.2-19"
+    kind: K2
+    name: TAOCP.S1_2_2.Ex19.statement
+    F1: n = 0 is in range.
+    F2: ex19_f2, the bound 10^14 < 2^47.
+    F3: agrees. The book says yes.
+    F4: the answer is a Boolean.
+  - id: "1.2.2-20"
+    kind: K3
+    name: TAOCP.S1_2_2.Ex20.statement
+    F1: n/a, the statement has no hypothesis.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book says that they are reciprocals, so the product is 1.
+    F4: closed form.
+  - id: "1.2.2-21"
+    kind: K3
+    name: TAOCP.S1_2_2.Ex21.statement
+    F1: ex21_f1, b = 2 and x = 4.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees, with the formula of the book.
+    F4: closed form.
+  - id: "1.2.2-22"
+    kind: K1
+    name: TAOCP.S1_2_2.Ex22.statement
+    F1: x = 2 is in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.2-23"
+    kind: K1
+    name: TAOCP.S1_2_2.Ex23.statement
+    F1: x = y = 1 are in range.
+    F2: n/a
+    F3: n/a
+    F7: ex23_area_eq_log, the area of the statement is Real.log for x > 0.
+    F4: n/a
+  - id: "1.2.2-29"
+    kind: K3
+    name: TAOCP.S1_2_2.Ex29.statement
+    F1: x = 2 is in range.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book gives e, 3 and 4.
+    F4: the answer is a real number and two natural numbers.
+  - id: "1.2.2-30"
+    kind: K3
+    name: TAOCP.S1_2_2.Ex30.statement
+    F1: ex30_f1, x = 2.
+    F2: n/a, the statement is about real numbers.
+    F3: agrees. The book gives x.
+    F4: closed form.

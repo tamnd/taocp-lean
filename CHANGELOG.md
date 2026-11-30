@@ -11,6 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - The command `knuth_algorithm` of spec 06.2 in `TAOCP/Algorithm/Syntax.lean`. It writes an algorithm in the step format of the book as a `CompMethod`, with one transition for each step, so a step count is a count of transitions. `CompMethod` has the new count `visits` and the lemma `steps_eq`.
 - Algorithm 1.1E is now written with `knuth_algorithm`, with proofs of termination, of correctness (the output is `Nat.gcd m n`), of the number of steps (`3 T - 1`) and of the count of step E1 (`T`, at most `n`).
 - The CSLib pilot of spec 05.3 in `pilot/cslib`, a separate Lake package that is not part of the main build. It writes Algorithm 1.1E, Algorithm 5.2.1S and Program 1.3.2M in two forms, with `knuth_algorithm` and with the `TimeM` and `FreeM` models of CSLib, and proves the step counts in each form. The workflow `pilot` builds it.
+- The statements of 17 more exercises of Section 1.2.2 in `TAOCP/Problems`: 1.2.2-9 to 1.2.2-23, 29 and 30, with the checks F1, F2 and F7 in `TAOCP/Fidelity/S1_2_2.lean` and the record in `fidelity/S1_2.yaml`. Exercises 1.2.2-24 to 28 are in the record as skipped, with the reason.
 
 ## v0.0.1 - 2026-11-30
 

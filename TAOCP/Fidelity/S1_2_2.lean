@@ -9,6 +9,23 @@ import TAOCP.Problems.S1_2_2.Ex3
 import TAOCP.Problems.S1_2_2.Ex4
 import TAOCP.Problems.S1_2_2.Ex7
 import TAOCP.Problems.S1_2_2.Ex8
+import TAOCP.Problems.S1_2_2.Ex9
+import TAOCP.Problems.S1_2_2.Ex10
+import TAOCP.Problems.S1_2_2.Ex11
+import TAOCP.Problems.S1_2_2.Ex12
+import TAOCP.Problems.S1_2_2.Ex13
+import TAOCP.Problems.S1_2_2.Ex14
+import TAOCP.Problems.S1_2_2.Ex15
+import TAOCP.Problems.S1_2_2.Ex16
+import TAOCP.Problems.S1_2_2.Ex17
+import TAOCP.Problems.S1_2_2.Ex18
+import TAOCP.Problems.S1_2_2.Ex19
+import TAOCP.Problems.S1_2_2.Ex20
+import TAOCP.Problems.S1_2_2.Ex21
+import TAOCP.Problems.S1_2_2.Ex22
+import TAOCP.Problems.S1_2_2.Ex23
+import TAOCP.Problems.S1_2_2.Ex29
+import TAOCP.Problems.S1_2_2.Ex30
 
 /-!
 # Fidelity checks F1, F2 and F7 for Section 1.2.2
@@ -82,5 +99,53 @@ theorem ex7_f1 : (0 : ℝ) < 2 := two_pos
 
 /-- F1: `m = 2` and `u = 4` meet the hypotheses, and `r = 2` is a positive square root of 4. -/
 theorem ex8_f1 : 0 < 2 ∧ (0 : ℝ) < 4 ∧ (0 : ℝ) < 2 ∧ (2 : ℝ) ^ 2 = 4 := by norm_num
+
+/-! ### Exercise 9 -/
+
+/-- F1: `2` is `4^(1/2)` by the predicate `IsRatPow`, so the predicate has a witness. -/
+theorem ex9_f1 : Ex9.IsRatPow 4 (1 / 2) 2 := by
+  have hd : (1 / 2 : ℚ).den = 2 := by decide +kernel
+  have hn : (1 / 2 : ℚ).num = 1 := by decide +kernel
+  refine ⟨two_pos, ?_⟩
+  rw [hd, hn]
+  norm_num
+
+/-! ### Exercise 10 -/
+
+/-- F2: `2^q` is not `10^p` for `p` and `q` from 1 to 12, which is the equation that a rational logarithm `p/q` gives. -/
+theorem ex10_f2 : ∀ p ∈ Finset.Icc 1 12, ∀ q ∈ Finset.Icc 1 12, 2 ^ q ≠ 10 ^ p := by
+  decide +kernel
+
+/-! ### Exercise 13 -/
+
+/-- F1: `x = 1` and `n = 1` meet the hypotheses, and the inequality is an equality there. -/
+theorem ex13_f1 : (1 + (1 : ℝ)) ^ ((1 : ℝ) / (1 : ℕ)) - 1 = (1 : ℝ) / (1 : ℕ) := by
+  norm_num
+
+/-! ### Exercise 19 -/
+
+/-- F2: the bound of the statement: `10^14` is less than `2^47`. -/
+theorem ex19_f2 : (10 : ℤ) ^ 14 < 2 ^ 47 := by
+  decide +kernel
+
+/-! ### Exercise 21 -/
+
+/-- F1: `b = 2` and `x = 4` meet the hypotheses, and the inner logarithm `lg 4 = 2` is positive. -/
+theorem ex21_f1 : (1 : ℝ) < 2 ∧ (1 : ℝ) < 4 ∧ 0 < Real.logb 2 4 := by
+  refine ⟨by norm_num, by norm_num, Real.logb_pos (by norm_num) (by norm_num)⟩
+
+/-! ### Exercise 23 -/
+
+/-- F7: the area under `1/t` of the statement is the natural logarithm of Mathlib for a positive `x`. -/
+theorem ex23_area_eq_log (x : ℝ) (hx : 0 < x) : Ex23.area x = Real.log x := by
+  rw [Ex23.area, integral_one_div_of_pos one_pos hx, div_one]
+
+/-! ### Exercise 30 -/
+
+/-- F1: `x = 2` meets the hypotheses `x > 1` and `x ≠ e`. -/
+theorem ex30_f1 : (1 : ℝ) < 2 ∧ (2 : ℝ) ≠ Real.exp 1 := by
+  refine ⟨by norm_num, ne_of_lt ?_⟩
+  have := Real.exp_one_gt_d9
+  linarith
 
 end TAOCP.Fidelity.S1_2_2
