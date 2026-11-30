@@ -104,7 +104,7 @@ theorem ex20_f2 : (∀ b ∈ Finset.Icc (2 : ℤ) 10, ∀ n ∈ Finset.range 9,
 /-! ### Exercise 25 -/
 
 /-- F2: for `n = 2`, `a₁ = 1` and `a₂ = 2` the product is `9/2`, not 2. -/
-theorem ex25_f2 : (∑ i ∈ Finset.Icc 1 2, (i : ℚ)) * (∑ j ∈ Finset.Icc 1 2, 1 / (j : ℚ)) = 9 / 2 := by
+theorem ex25_f2 : (∑ i ∈ Finset.Icc (1 : ℕ) 2, (i : ℚ)) * (∑ j ∈ Finset.Icc (1 : ℕ) 2, 1 / (j : ℚ)) = 9 / 2 := by
   decide +kernel
 
 /-! ### Exercise 27 -/
@@ -117,7 +117,7 @@ theorem ex27_f1 : ∀ j ∈ Finset.Icc 1 2, (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) 
 /-! ### Exercise 28 -/
 
 /-- F2: the statement agrees with the answer for `1 ≤ n ≤ 8`. -/
-theorem ex28_f2 : ∀ n ∈ Finset.Icc 1 8, ∏ j ∈ Finset.Icc 2 n, (1 - 1 / (j : ℚ) ^ 2) = Ex28.answer n := by
+theorem ex28_f2 : ∀ n ∈ Finset.Icc (1 : ℕ) 8, ∏ j ∈ Finset.Icc (2 : ℕ) n, (1 - 1 / (j : ℚ) ^ 2) = Ex28.answer n := by
   decide +kernel
 
 /-! ### Exercise 30 -/
