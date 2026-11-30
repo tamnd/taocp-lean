@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/style.py
       - name: formalization.yaml parses
         run: python3 -c "import yaml; yaml.safe_load(open('formalization.yaml'))"
+      - name: closed answers (F4)
+        run: python3 scripts/f4.py
       - name: escape hatches
         run: sh scripts/scan.sh
       - name: hashes of the pinned files

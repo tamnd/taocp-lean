@@ -12,7 +12,13 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - `TAOCP/Algorithm/CompMethod.lean`: the computational method of Section 1.1 as a structure, with `run`, `Terminates`, `IsAlgorithm`, `steps`, `output` and the step count `count`.
 - `TAOCP/V1/S1_1.lean`: Algorithm E of Section 1.1 in the step format, with a kernel check of one run.
 - `TAOCP/Base/Check.lean`: a `#check` of each Mathlib name of spec 05.1 at the pin.
+- The extended Algorithm E of Section 1.2.1 in `TAOCP/V1/S1_2_1.lean`, with Eqs. (6) as a predicate.
+- The statements of 20 exercises of Section 1.2 in `TAOCP/Problems`: 1.2.1-1 to 1.2.1-13, 1.2.1-15, and 1.2.2-1, 2, 3, 4, 7 and 8.
+- The checks F1, F2 and F7 of these statements in `TAOCP/Fidelity`, and the record of F1 to F4 in `fidelity/S1_2.yaml`.
+- `scripts/f4.py`, which fails when an answer repeats a sum, a product or the statement. The `check` workflow runs it.
 
 ### Changed
+
+- `manifests/notation.sha256` also pins the algorithm files of `TAOCP/V1` to `TAOCP/V4`.
 
 ### Fixed
