@@ -15,7 +15,7 @@ The triple `Triple c W P e t x Q` says: from every running state with the code `
 
 The time `t` is a number, not a function of the state. A time that depends on the data is stated with a ghost variable: a family of triples, one for each value of the data.
 
-The rules are theorems about `State.run`: `Triple.refl`, `Triple.seq`, `Triple.conseq`, `Triple.cases`, `Triple.exists`, `Triple.instr`, `Triple.instr_next`, the jump rules `Triple.jmp`, `Triple.cmpJump_taken`, `Triple.cmpJump_not`, `Triple.regJump_taken`, `Triple.regJump_not`, the loop rule `Triple.loop`, the frame rule `Triple.frame` and the rule `Triple.code_mono` that adds code. The inductive `Derives` collects the rules as a proof system, and `Derives.sound` says that every derivable triple holds. The theorem `Triple.halts` gives the halted state when the exit holds HLT.
+The rules are theorems about `State.run`: `Triple.refl`, `Triple.seq`, `Triple.conseq`, `Triple.cases`, `Triple.exists`, `Triple.instr`, `Triple.instr_next`, the jump rules `Triple.jmp`, `Triple.cmpJump_taken`, `Triple.cmpJump_not`, `Triple.regJump_taken`, `Triple.regJump_not`, the loop rule `Triple.loop`, the frame rule `Triple.frame`, the rule `Triple.code_mono` that adds code, and the rule `Triple.code_pre` for code that the precondition puts in memory. The inductive `Derives` collects the rules as a proof system, and `Derives.sound` says that every derivable triple holds. The theorem `Triple.halts` gives the halted state when the exit holds HLT.
 -/
 
 namespace TAOCP.MIX
@@ -306,6 +306,14 @@ theorem code_mono {c' : Code} (hsub : ∀ p ∈ c, p ∈ c') (hW : ∀ p ∈ c',
   have hl : c.Loaded s.mem := fun p hp => hs.2.2 p (hsub p hp)
   obtain ⟨n, hrd, ht, ha, hq⟩ := h s ⟨hs.1, hs.2.1, hl⟩ hP
   exact ⟨n, ⟨hrd.1, hrd.2.1, hs.2.2.of_agree hW ha⟩, ht, ha, hq⟩
+
+/-- Code from the precondition: a triple for a larger piece of code `c'` holds for `c` when `P` makes sure that the rest of `c'` is loaded too. This is how code that a program writes before it runs it, such as the return jump of a subroutine, is used. -/
+theorem code_pre {c' : Code} (hsub : ∀ p ∈ c, p ∈ c')
+    (hl : ∀ s : State b, c.Loaded s.mem → P s → c'.Loaded s.mem) (h : Triple c' W P e t x Q) :
+    Triple c W P e t x Q := by
+  intro s hs hP
+  obtain ⟨n, hrd, ht, ha, hq⟩ := h s ⟨hs.1, hs.2.1, hl s hs.2.2 hP⟩ hP
+  exact ⟨n, ⟨hrd.1, hrd.2.1, fun p hp => hrd.2.2 p (hsub p hp)⟩, ht, ha, hq⟩
 
 end Triple
 
