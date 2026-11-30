@@ -22,6 +22,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - `TAOCP/V1/S1_2_9.lean`: the sum `hh` is Eq. (35), not Eq. (33); Eq. (33) is now stated as a sum over exponent vectors. Added operation D, Eq. (19) for a real exponent and Eq. (25), and the module docstring now lists the partial forms and the items left out.
 - `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
 - `TAOCP/V1/S1_2_1.lean`: the assertion of Algorithm E now names the assertions A1 to A6 of Fig. 4. Added Eqs. (1) and (4), the method of inductive assertions, and the proof that Algorithm E is an algorithm that is valid for every input state. Docstrings now give each item its book number.
+- `TAOCP/V1/S1_2_2.lean`: added Eqs. (2) and (3), the integer form of Eq. (5), the uniqueness of roots with Eq. (6) as a definition, Eq. (7) with the decimal bounds, the powers with base below 1, and Eq. (19) in the book's form. The digit count lemmas no longer claim to be items of the section.
 
 ## v0.0.4 - 2026-12-01
 

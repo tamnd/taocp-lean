@@ -10,23 +10,48 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Nat.Digits.Lemmas
+import Mathlib.Analysis.Complex.Norm
 import TAOCP.Notation.Logs
 
 /-!
 # Section 1.2.2: Numbers, powers and logarithms
 
-This file states the laws of exponents and of logarithms of Section 1.2.2, and the method of the section for computing a logarithm to base 10 by repeated squaring.
+This file states the laws of exponents and of logarithms of Section 1.2.2, and the method of the section for computing a logarithm to base 10 by repeated squaring. All numbers are real, and the base `b` of a power is positive.
 
+* Eq. (2) is the decimal expansion of a real number cut after `k` digits, written with the floor function. Eq. (3) is the absolute value of a complex number.
 * Eq. (4) defines the integer powers by recursion. `ipow` is that definition, and `eq4` shows that it is the power of Mathlib.
-* Eqs. (5) to (7) are the laws of exponents for real exponents.
-* Eqs. (9) to (12) are the laws of logarithms: the inverse of the power, the log of a product and the log of a power.
+* Eqs. (5) to (7) are the laws of exponents, the roots and the bracketing of a real power. Mathlib defines the real power `b ^ x` in its own way, so the book's definitions become theorems here.
+* Eqs. (9), (11) and (12) are the laws of logarithms: the inverse of the power, the log of a product and the log of a power.
 * Eqs. (13) to (15) are `lg`, the change of base and `ln`.
 * Eq. (16) is the bracketing of `y ^ (10 ^ k)` between two powers of the base.
 * Eqs. (17) to (19) are the binary digits of `log₁₀ x`. `xSeq`, `bBit` and `eSeq` are the sequences of the method.
-* `digits_length` is the number of digits of a number in base 10, as `⌊log₁₀ n⌋ + 1`.
+* `digits_length` and `digits_le_iff` relate the number of decimal digits of a natural number to `log₁₀`. They are not numbered items of the section.
 -/
-
 namespace TAOCP.S1_2_2
+
+/-- Eq. (2) of Section 1.2.2: the decimal expansion `n + 0.d₁d₂...` of `x`, cut after `k` digits. The number `n + d₁/10 + ... + d_k/10 ^ k` is `⌊10 ^ k x⌋ / 10 ^ k`, and `x` is at least this number and less than this number plus `1 / 10 ^ k`. -/
+theorem eq2 (x : ℝ) (k : ℕ) :
+    (⌊(10 : ℝ) ^ k * x⌋ : ℝ) / 10 ^ k ≤ x ∧
+      x < (⌊(10 : ℝ) ^ k * x⌋ : ℝ) / 10 ^ k + 1 / 10 ^ k := by
+  have hk : (0 : ℝ) < 10 ^ k := by positivity
+  have h1 := Int.floor_le ((10 : ℝ) ^ k * x)
+  have h2 := Int.lt_floor_add_one ((10 : ℝ) ^ k * x)
+  constructor
+  · rw [div_le_iff₀ hk]
+    linarith
+  · rw [← add_div, lt_div_iff₀ hk]
+    linarith
+
+/-- Eq. (3) of Section 1.2.2: the absolute value of `z = x + iy` is `√(x ^ 2 + y ^ 2)`. The product of `z` and its conjugate is `x ^ 2 + y ^ 2`, which is `|z| ^ 2`. -/
+theorem eq3 (z : ℂ) :
+    ‖z‖ = Real.sqrt (z.re ^ 2 + z.im ^ 2) ∧
+      z * (starRingEnd ℂ) z = ((z.re ^ 2 + z.im ^ 2 : ℝ) : ℂ) ∧ z.re ^ 2 + z.im ^ 2 = ‖z‖ ^ 2 := by
+  refine ⟨Complex.norm_eq_sqrt_sq_add_sq z, ?_, ?_⟩
+  · rw [Complex.mul_conj, Complex.normSq_apply]
+    push_cast
+    ring
+  · rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+    ring
 
 /-- The negative powers of `b`, by the recursion of Eq. (4): `b ^ (-0) = 1` and `b ^ (-(n + 1)) = b ^ (-n) / b`. -/
 noncomputable def ipowNeg (b : ℝ) : ℕ → ℝ
@@ -43,11 +68,13 @@ noncomputable def ipow (b : ℝ) : ℤ → ℝ
   | Int.ofNat n => ipowNat b n
   | Int.negSucc n => ipowNeg b (n + 1)
 
+/-- The nonnegative powers of Eq. (4) agree with the power of Mathlib. -/
 theorem ipowNat_eq (b : ℝ) (n : ℕ) : ipowNat b n = b ^ n := by
   induction n with
   | zero => rfl
   | succ n ih => rw [ipowNat, ih, pow_succ]
 
+/-- The negative powers of Eq. (4) are the inverses of the nonnegative powers. -/
 theorem ipowNeg_eq (b : ℝ) (n : ℕ) : ipowNeg b n = (b ^ n)⁻¹ := by
   induction n with
   | zero => simp [ipowNeg]
@@ -59,16 +86,31 @@ theorem eq4 (b : ℝ) (n : ℤ) : ipow b n = b ^ n := by
   | ofNat n => simp only [ipow, ipowNat_eq, Int.ofNat_eq_natCast, zpow_natCast]
   | negSucc n => simp only [ipow, ipowNeg_eq, zpow_negSucc]
 
-/-- Eq. (5) of Section 1.2.2, first law: `b ^ (x + y) = b ^ x * b ^ y` for `b > 0`. -/
+/-- Eq. (5) of Section 1.2.2 for integer exponents, as the book first states it: `b ^ (x + y) = b ^ x b ^ y` and `(b ^ x) ^ y = b ^ (x y)` for `b > 0` and integers `x` and `y`. -/
+theorem eq5_int {b : ℝ} (hb : 0 < b) (x y : ℤ) :
+    b ^ (x + y) = b ^ x * b ^ y ∧ (b ^ x) ^ y = b ^ (x * y) :=
+  ⟨zpow_add₀ hb.ne' x y, (zpow_mul b x y).symm⟩
+
+/-- Eq. (5) of Section 1.2.2, first law, for real exponents: `b ^ (x + y) = b ^ x * b ^ y` for `b > 0`. The book states the real case after it defines `b ^ x` for real `x`. -/
 theorem eq5_add {b : ℝ} (hb : 0 < b) (x y : ℝ) : b ^ (x + y) = b ^ x * b ^ y :=
   Real.rpow_add hb x y
 
-/-- Eq. (5) of Section 1.2.2, second law: `(b ^ x) ^ y = b ^ (x * y)` for `b > 0`. -/
+/-- Eq. (5) of Section 1.2.2, second law, for real exponents: `(b ^ x) ^ y = b ^ (x * y)` for `b > 0`. -/
 theorem eq5_mul {b : ℝ} (hb : 0 < b) (x y : ℝ) : (b ^ x) ^ y = b ^ (x * y) :=
   (Real.rpow_mul hb.le x y).symm
 
+/-- The `m`-th root of Section 1.2.2: for `u > 0` and `m ≥ 1` there is exactly one `v > 0` with `v ^ m = u`. -/
+theorem root_existsUnique {u : ℝ} (hu : 0 < u) {m : ℕ} (hm : 1 ≤ m) :
+    ∃! v : ℝ, 0 < v ∧ v ^ m = u := by
+  have hm0 : (m : ℝ) ≠ 0 := by exact_mod_cast (show m ≠ 0 by omega)
+  have h1 : (u ^ ((1 : ℝ) / m)) ^ m = u := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hu.le, one_div_mul_cancel hm0, Real.rpow_one]
+  refine ⟨u ^ ((1 : ℝ) / m), ⟨Real.rpow_pos_of_pos hu _, h1⟩, ?_⟩
+  rintro v ⟨hv, hvm⟩
+  exact (pow_left_inj₀ hv.le (Real.rpow_nonneg hu.le _) (by omega)).mp (hvm.trans h1.symm)
+
 /-- Eq. (6) of Section 1.2.2: for `b > 0` and `q ≥ 1`, the power `b ^ (p / q)` is the `q`-th root of `b ^ p`, written as the power `1 / q` of `b ^ p`. -/
-theorem eq6 {b : ℝ} (hb : 0 < b) (p : ℤ) (q : ℕ) (hq : 1 ≤ q) :
+theorem eq6 {b : ℝ} (hb : 0 < b) (p : ℤ) (q : ℕ) (_hq : 1 ≤ q) :
     b ^ ((p : ℝ) / q) = (b ^ p) ^ ((1 : ℝ) / q) := by
   rw [← Real.rpow_intCast, ← Real.rpow_mul hb.le, mul_one_div]
 
@@ -77,10 +119,28 @@ theorem eq6_pow {b : ℝ} (hb : 0 < b) (p : ℤ) (q : ℕ) (hq : 1 ≤ q) :
     (b ^ ((p : ℝ) / q)) ^ q = b ^ p := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul hb.le, div_mul_cancel₀ _ (by positivity), Real.rpow_intCast]
 
-/-- Eq. (7) of Section 1.2.2: for `b > 1`, a real exponent between two bounds gives a power between the powers of the bounds. The bounds are the two sides of Eq. (2) for the decimal digits of the exponent. -/
+/-- Eq. (6) of Section 1.2.2 as the book defines it: `b ^ (p / q)` is the `q`-th root of `b ^ p`, that is, the only positive `v` with `v ^ q = b ^ p`. -/
+theorem eq6_root {b : ℝ} (hb : 0 < b) (p : ℤ) (q : ℕ) (hq : 1 ≤ q) {v : ℝ} (hv : 0 < v)
+    (hvq : v ^ q = b ^ p) : v = b ^ ((p : ℝ) / q) :=
+  (root_existsUnique (zpow_pos hb p) hq).unique ⟨hv, hvq⟩
+    ⟨Real.rpow_pos_of_pos hb _, eq6_pow hb p q hq⟩
+
+/-- Eq. (7) of Section 1.2.2 in a general form: for `b > 1`, an exponent between two bounds gives a power between the powers of the bounds. `eq7_digits` takes for the bounds the two sides of Eq. (2), as the book does. -/
 theorem eq7 {b : ℝ} (hb : 1 < b) {lo hi x : ℝ} (h1 : lo ≤ x) (h2 : x < hi) :
     b ^ lo ≤ b ^ x ∧ b ^ x < b ^ hi :=
   ⟨Real.rpow_le_rpow_of_exponent_le hb.le h1, Real.rpow_lt_rpow_of_exponent_lt hb h2⟩
+
+/-- Eq. (7) of Section 1.2.2 as the book writes it: for `b > 1`, `b ^ x` lies between the powers of `b` at the two sides of Eq. (2). The book uses this to define `b ^ x`. Here `b ^ x` is the power of Mathlib, and the statement shows that it is the number the book defines. -/
+theorem eq7_digits {b : ℝ} (hb : 1 < b) (x : ℝ) (k : ℕ) :
+    b ^ ((⌊(10 : ℝ) ^ k * x⌋ : ℝ) / 10 ^ k) ≤ b ^ x ∧
+      b ^ x < b ^ ((⌊(10 : ℝ) ^ k * x⌋ : ℝ) / 10 ^ k + 1 / 10 ^ k) :=
+  eq7 hb (eq2 x k).1 (eq2 x k).2
+
+/-- The powers with base `b ≤ 1` in Section 1.2.2: for `b > 0`, `b ^ x = (1 / b) ^ (-x)`, which is how the book defines the power when `b < 1`; and `1 ^ x = 1`. -/
+theorem rpow_eq_one_div_rpow_neg {b : ℝ} (hb : 0 < b) (x : ℝ) :
+    b ^ x = (1 / b) ^ (-x) ∧ (1 : ℝ) ^ x = 1 := by
+  refine ⟨?_, Real.one_rpow x⟩
+  rw [one_div, Real.inv_rpow hb.le, Real.rpow_neg hb.le, inv_inv]
 
 /-- Eq. (9) of Section 1.2.2, first half: `x = b ^ (log_b x)` for `x > 0`, `b > 0` and `b ≠ 1`. -/
 theorem eq9_rpow_logb {b x : ℝ} (hb : 0 < b) (hb1 : b ≠ 1) (hx : 0 < x) :
@@ -92,17 +152,17 @@ theorem eq9_logb_rpow {b : ℝ} (hb : 0 < b) (hb1 : b ≠ 1) (x : ℝ) :
     x = Real.logb b (b ^ x) :=
   (Real.logb_rpow hb hb1).symm
 
-/-- Eq. (11) of Section 1.2.2: the log of a product is the sum of the logs, for positive `x` and `y`. -/
+/-- Eq. (11) of Section 1.2.2: the log of a product is the sum of the logs, for positive `x` and `y`. It holds for every base `b`, so the statement does not need `b > 0` and `b ≠ 1`. -/
 theorem eq11 (b : ℝ) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     Real.logb b (x * y) = Real.logb b x + Real.logb b y :=
   Real.logb_mul hx.ne' hy.ne'
 
-/-- Eq. (12) of Section 1.2.2: `log_b (c ^ y) = y * log_b c` for `c > 0`. -/
+/-- Eq. (12) of Section 1.2.2: `log_b (c ^ y) = y * log_b c` for `c > 0` and real `y`. It holds for every base `b`. -/
 theorem eq12 (b : ℝ) {c : ℝ} (hc : 0 < c) (y : ℝ) :
     Real.logb b (c ^ y) = y * Real.logb b c :=
   Real.logb_rpow_eq_mul_logb_of_pos hc
 
-/-- Eq. (13) of Section 1.2.2: `lg x` is the logarithm to base 2. -/
+/-- Eq. (13) of Section 1.2.2: `lg x` is the logarithm to base 2. The notation `lg` is defined in `TAOCP.Notation.Logs`. -/
 theorem eq13 (x : ℝ) : lg x = Real.logb 2 x := rfl
 
 /-- Eq. (14) of Section 1.2.2: the change of base. The base `b` and the new base `c` are positive and not 1. -/
@@ -185,6 +245,23 @@ theorem eq19 {x₀ : ℝ} (h1 : 1 ≤ x₀) (h2 : x₀ < 10) (k : ℕ) :
       rw [hx, eSeq, hb, e2]
       ring
 
+/-- Eq. (19) of Section 1.2.2 in the book's form: with `x₀ = x / 10 ^ n`, the number `x_k` is `x ^ (2 ^ k) / 10 ^ (2 ^ k (n + b₁/2 + ... + b_k/2 ^ k))`. -/
+theorem eq19_book {x : ℝ} (n : ℤ) (h1 : 1 ≤ x / 10 ^ n) (h2 : x / 10 ^ n < 10) (k : ℕ) :
+    xSeq (x / 10 ^ n) k = x ^ (2 ^ k) / (10 : ℝ) ^ ((2 : ℝ) ^ k *
+      (n + ∑ j ∈ Finset.range k, (bBit (x / 10 ^ n) j : ℝ) / 2 ^ (j + 1))) := by
+  set x₀ := x / 10 ^ n with hx₀
+  have h3 := (eq19 h1 h2 k).2.2
+  rw [← eSeq_div x₀ k]
+  have e1 : (2 : ℝ) ^ k * (n + (eSeq x₀ k : ℝ) / 2 ^ k) =
+      ((n * ((2 ^ k : ℕ) : ℤ) : ℤ) : ℝ) + ((eSeq x₀ k : ℕ) : ℝ) := by
+    push_cast
+    field_simp
+  have h10 : (0 : ℝ) < 10 ^ n := by positivity
+  have ex : x = x₀ * 10 ^ n := by rw [hx₀, div_mul_cancel₀ _ h10.ne']
+  rw [e1, Real.rpow_add (by norm_num : (0 : ℝ) < 10), Real.rpow_intCast, Real.rpow_natCast,
+    zpow_mul, zpow_natCast, ex, mul_pow, ← h3]
+  field_simp
+
 /-- Eq. (17) of Section 1.2.2, with the error bound that Eq. (19) gives. Let `x > 0` and let `n` be an integer with `1 ≤ x / 10 ^ n < 10`. After `k` steps, the number `n + b₁/2 + ... + b_k/2 ^ k` is at most `log₁₀ x` and is within `1 / 2 ^ k` of it. -/
 theorem eq17 {x : ℝ} (hx : 0 < x) (n : ℤ) (h1 : 1 ≤ x / 10 ^ n) (h2 : x / 10 ^ n < 10) (k : ℕ) :
     0 ≤ Real.logb 10 x - (n + ∑ j ∈ Finset.range k, (bBit (x / 10 ^ n) j : ℝ) / 2 ^ (j + 1)) ∧
@@ -224,7 +301,7 @@ theorem eq17 {x : ℝ} (hx : 0 < x) (n : ℤ) (h1 : 1 ≤ x / 10 ^ n) (h2 : x / 
     have e : 1 / (2 : ℝ) ^ k = 1 / 2 ^ k := rfl
     linarith
 
-/-- The number of decimal digits of a positive integer `n` is `⌊log₁₀ n⌋ + 1`. -/
+/-- A fact used with Section 1.2.2, not a numbered item: the number of decimal digits of a positive integer `n` is `⌊log₁₀ n⌋ + 1`. -/
 theorem digits_length {n : ℕ} (hn : 1 ≤ n) :
     ((Nat.digits 10 n).length : ℤ) = ⌊Real.logb 10 n⌋ + 1 := by
   have h := Real.floor_logb_natCast (b := 10) (Nat.cast_nonneg (α := ℝ) n)
@@ -234,7 +311,7 @@ theorem digits_length {n : ℕ} (hn : 1 ≤ n) :
   push_cast
   rfl
 
-/-- A natural number `n` has at most `d` decimal digits exactly when `n < 10 ^ d`. This is the bound of Section 1.2.2 on the size of a number with `d` digits. -/
+/-- A fact used with Section 1.2.2, not a numbered item: a natural number `n` has at most `d` decimal digits exactly when `n < 10 ^ d`. -/
 theorem digits_le_iff (n d : ℕ) : (Nat.digits 10 n).length ≤ d ↔ n < 10 ^ d :=
   Nat.digits_length_le_iff (by norm_num) n
 
