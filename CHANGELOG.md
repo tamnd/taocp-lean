@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Statements of the 25 exercises of Section 1.2.5 (factorials) in `TAOCP/Problems/S1_2_5/`, with the fidelity checks in `TAOCP/Fidelity/S1_2_5.lean` and the records in `fidelity/S1_2.yaml`.
 - `TAOCP/MIX/Logic/Example.lean`: a worked example of the MIX program logic, a program of our own that finds the largest of `n` words and its last place. `maxSpec` proves it correct with the exact time `6 n + 3 A` from entry to the HLT, where `A` is the number of changes of the maximum, and `maxHalts` gives the halted state after `6 n + 3 A + 1` units, for every byte size.
 - `TAOCP/MIX/Logic/Simulation.lean`: the cost of a run of a computational method as a sum of step times, its form as a sum of step counts (`cost_eq_sum_visits`, `cost_steps_eq_sum_count`), and the simulation lemma: if each block of MIX code does some steps of the method with their time, the code goes from an input to the output with the cost of the whole computation.
 - `TAOCP/MIX/Logic/Hoare.lean` and `Common.lean`: Hoare triples with exact time for MIX code, `Triple c W P e t x Q`, with the rules for sequencing, one instruction, jumps, conditional jumps, a loop with an invariant and a variant (the times of the iterations are summed), consequence, cases, existentials and a frame rule, each proved sound with respect to `State.run`; the proof system `Derives` with `Derives.sound`; `Triple.halts` for an exit at HLT; short forms for ENTi, INCi, DECi, LDA and CMPA.
