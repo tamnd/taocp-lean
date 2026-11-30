@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/MIX/Logic/Simulation.lean`: the cost of a run of a computational method as a sum of step times, its form as a sum of step counts (`cost_eq_sum_visits`, `cost_steps_eq_sum_count`), and the simulation lemma: if each block of MIX code does some steps of the method with their time, the code goes from an input to the output with the cost of the whole computation.
 - `TAOCP/MIX/Logic/Hoare.lean` and `Common.lean`: Hoare triples with exact time for MIX code, `Triple c W P e t x Q`, with the rules for sequencing, one instruction, jumps, conditional jumps, a loop with an invariant and a variant (the times of the iterations are summed), consequence, cases, existentials and a frame rule, each proved sound with respect to `State.run`; the proof system `Derives` with `Derives.sound`; `Triple.halts` for an exit at HLT; short forms for ENTi, INCi, DECi, LDA and CMPA.
 - `TAOCP/MIX/Logic/Step.lean` and `Frame.lean`: the first part of the MIX program logic. One lemma for the step of each class of instructions, and frame lemmas: the time of a step is the time of its instruction, only a store or MOVE writes memory, only a jump changes the program counter, and only HLT changes the status.
 - Solution of exercise 1.2.3-38 (Cauchy's determinant) in `TAOCP/Solutions/S1_2_3/Ex38.lean`, by induction on the size with one row operation and one column operation per step.
