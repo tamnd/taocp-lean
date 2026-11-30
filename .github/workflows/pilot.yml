@@ -1,0 +1,39 @@
+name: pilot
+
+# Build the CSLib pilot of spec 05.3 in pilot/cslib. The pilot is its own Lake package, so the main package does not depend on CSLib.
+on:
+  push:
+    branches: [main]
+    paths: ['pilot/**', '.github/workflows/pilot.yml']
+  pull_request:
+    paths: ['pilot/**', '.github/workflows/pilot.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pilot-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  cslib:
+    name: lake build of the CSLib pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: pilot/cslib
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: get the Mathlib cache
+        run: lake exe cache get
+      - name: build
+        run: lake build
