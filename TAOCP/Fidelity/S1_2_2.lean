@@ -35,10 +35,11 @@ theorem ex2_f2 : (∀ i ∈ Finset.range 50, Ex2.digits i < 10) ∧
 
 /-- F1: the predicate `IsDecimalExpansion` is not empty: the digits of `1.24000...` meet it. -/
 theorem ex2_f1 : Ex2.IsDecimalExpansion 1 (fun i => if i = 0 then 2 else if i = 1 then 4 else 0) := by
-  refine ⟨fun i => by split_ifs <;> omega, ?_⟩
+  refine ⟨fun i => by dsimp only; split_ifs <;> omega, ?_⟩
   rintro ⟨k, hk⟩
   have := hk (k + 2) (by omega)
-  simp at this
+  dsimp only at this
+  split_ifs at this <;> omega
 
 /-! ### Exercise 3 -/
 
@@ -60,15 +61,19 @@ theorem ex7_ipow_eq_zpow (b : ℝ) (n : ℤ) : Ex7.ipow b n = b ^ n := by
     intro k
     induction k with
     | zero => rfl
-    | succ k ih => rw [Ex7.posPow, ih, pow_succ]
+    | succ k ih => simp only [Ex7.posPow, ih, pow_succ]
   have hneg : ∀ k : ℕ, Ex7.negPow b k = (b ^ k)⁻¹ := by
     intro k
     induction k with
     | zero => simp [Ex7.negPow]
     | succ k ih => rw [Ex7.negPow, ih, pow_succ, mul_inv, div_eq_mul_inv]
   cases n with
-  | ofNat k => simp [Ex7.ipow, hpos]
-  | negSucc k => simp [Ex7.ipow, hneg, zpow_negSucc]
+  | ofNat k =>
+    show Ex7.posPow b k = b ^ (k : ℤ)
+    rw [hpos, zpow_natCast]
+  | negSucc k =>
+    show Ex7.negPow b (k + 1) = b ^ Int.negSucc k
+    rw [hneg, zpow_negSucc]
 
 /-- F1: `b = 2` meets the hypothesis `0 < b`. -/
 theorem ex7_f1 : (0 : ℝ) < 2 := two_pos

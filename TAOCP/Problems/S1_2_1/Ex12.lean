@@ -44,8 +44,8 @@ noncomputable def step : Label × Store → Label × Store
   | (.E2, s) => (.E3, { s with q := ⌊s.c / s.d⌋, r := kmod s.c s.d })
   | (.E3, s) => if s.r = 0 then (.done, s) else (.E4, s)
   | (.E4, s) =>
-      (.E2, { s with c := s.d, d := s.r, a' := s.a, a := s.a' - s.q * s.a, b' := s.b,
-        b := s.b' - s.q * s.b })
+      (.E2, { s with
+        c := s.d, d := s.r, a' := s.a, a := s.a' - s.q * s.a, b' := s.b, b := s.b' - s.q * s.b })
   | (.done, s) => (.done, s)
 
 /-- The input state for `m` and `n`. -/
