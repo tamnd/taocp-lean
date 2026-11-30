@@ -5,7 +5,11 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import Mathlib.Tactic
 import Mathlib.RingTheory.Binomial
 import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.Analysis.Analytic.Binomial
+import Mathlib.Data.Nat.Choose.Multinomial
 import TAOCP.Notation.Binomial
+import TAOCP.Notation.Pochhammer
+import TAOCP.Notation.Stirling
 
 /-!
 # Section 1.2.6: Binomial coefficients
@@ -19,7 +23,21 @@ open Finset
 
 variable {R : Type*} [Field R] [CharZero R]
 
+/-- For a natural lower index, the book's coefficient is `Ring.choose` of Mathlib. -/
 theorem binom_nat (r : R) (k : ℕ) : binom r k = Ring.choose r k := binom_eq_ringChoose r k
+
+/-- Eq. (2) of Section 1.2.6: the number of `k`-element subsets of an `n`-element set is `n (n-1) ... (n-k+1) / k!`. -/
+theorem eq2 (n k : ℕ) :
+    (((univ : Finset (Fin n)).powersetCard k).card : R) = fallingPow (n : R) k / (k.factorial : R) := by
+  rw [card_powersetCard, card_univ, Fintype.card_fin, ← binom_eq_fallingPow_div, binom_natCast]
+
+/-- The example after Eq. (2) of Section 1.2.6: there are `10` ways to pick `3` of `5` objects, as in the list (1). -/
+theorem eq2_example : binom (5 : R) 3 = 10 := by
+  have h := binom_natCast (R := R) 5 3
+  have h53 : Nat.choose 5 3 = 10 := by decide
+  rw [h53] at h
+  push_cast at h
+  exact h
 
 /-- Eq. (3) of Section 1.2.6: for natural `k`, the coefficient is the product of `(r + 1 - j) / j` for `j` from `1` to `k`. -/
 theorem eq3 (r : R) (k : ℕ) :
@@ -170,7 +188,7 @@ theorem eq12 (n : ℕ) :
   | zero => simp
   | succ n ih => rw [sum_range_succ, ih]; push_cast; ring
 
-/-- Eq. (13) of Section 1.2.6, the binomial theorem for a natural exponent. -/
+/-- Eq. (13) of Section 1.2.6, the binomial theorem for a natural exponent. The book sums over all integers `k`; the terms outside `0 ≤ k ≤ r` are zero. In `y ^ (r - k)` the subtraction on `ℕ` does not truncate, because `k ≤ r` in the sum. -/
 theorem eq13 (x y : R) (r : ℕ) :
     (x + y) ^ r = ∑ k ∈ range (r + 1), binom (r : R) k * x ^ k * y ^ (r - k) := by
   rw [add_pow]
@@ -182,7 +200,7 @@ omit [CharZero R] in
 /-- Eq. (14) of Section 1.2.6: the convention `0^0 = 1`. -/
 theorem eq14 : (0 : R) ^ 0 = 1 := pow_zero 0
 
-/-- Eq. (15) of Section 1.2.6, the binomial theorem with `y = 1`, for a natural exponent. -/
+/-- Eq. (15) of Section 1.2.6, the binomial theorem with `y = 1`, for a natural exponent. The case of a real exponent with `|x| < 1` is `eq15_real`. -/
 theorem eq15 (x : R) (r : ℕ) :
     ∑ k ∈ range (r + 1), binom (r : R) k * x ^ k = (1 + x) ^ r := by
   rw [add_comm (1 : R) x, eq13 x 1 r]
@@ -206,7 +224,7 @@ theorem eq17 (r : R) (k : ℤ) :
     congr 2
     ring
 
-/-- Eq. (18) of Section 1.2.6: the alternating sum `∑_{k ≤ n} C(r, k) (-1)^k = (-1)^n C(r - 1, n)`. -/
+/-- Eq. (18) of Section 1.2.6: the alternating sum `∑_{k ≤ n} C(r, k) (-1)^k = (-1)^n C(r - 1, n)`, for natural `n`. For a negative integer `n` both sides of the book's identity are zero. -/
 theorem eq18 (r : R) (n : ℕ) :
     ∑ k ∈ range (n + 1), binom r k * (-1) ^ k = (-1) ^ n * binom (r - 1) n := by
   induction n with
@@ -261,5 +279,210 @@ theorem eq21 (r s : R) (n : ℕ) :
   have hk' := mem_range.1 hk
   have e : (n : ℤ) - k = ((n - k : ℕ) : ℤ) := by omega
   rw [e, binom_nat, binom_nat]
+
+/-- Eq. (15) of Section 1.2.6 for a real exponent: when `|x| < 1`, the series `∑ C(r, k) x^k` converges to `(1 + x)^r`. -/
+theorem eq15_real (r x : ℝ) (hx : |x| < 1) :
+    HasSum (fun k : ℕ => binom r k * x ^ k) ((1 + x) ^ r) := by
+  have hmem : x ∈ Metric.eball (0 : ℝ) 1 := by
+    rw [Metric.mem_eball, edist_dist, dist_zero_right, Real.norm_eq_abs]
+    exact ENNReal.ofReal_lt_one.2 hx
+  have h := Real.one_add_rpow_hasFPowerSeriesOnBall_zero (a := r) |>.hasSum hmem
+  simp only [zero_add, binomialSeries_apply, List.ofFn_const, List.prod_replicate,
+    smul_eq_mul] at h
+  simpa only [binom_nat] using h
+
+/-- Eq. (37) of Section 1.2.6: `∑_{k=0}^n C(-2, k) = (-1)^n ⌈(n + 1) / 2⌉`. -/
+theorem eq37 (n : ℕ) :
+    ∑ k ∈ range (n + 1), binom (-2 : R) k = (-1) ^ n * ((⌈((n : ℚ) + 1) / 2⌉ : ℤ) : R) := by
+  have hb : ∀ k : ℕ, binom (-2 : R) k = (-1) ^ k * ((k : R) + 1) := by
+    intro k
+    rw [eq17, zpow_natCast]
+    have e : (((k : ℤ) : R) - -2 - 1) = ((k + 1 : ℕ) : R) := by push_cast; ring
+    rw [e, binom_natCast, Nat.choose_succ_self_right]
+    push_cast; ring
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    match n, ih with
+    | 0, _ =>
+      have : ⌈((0 : ℕ) + 1 : ℚ) / 2⌉ = 1 := by rw [Int.ceil_eq_iff]; norm_num
+      rw [this]; simp [hb]
+    | 1, _ =>
+      have : ⌈((1 : ℕ) + 1 : ℚ) / 2⌉ = 1 := by rw [Int.ceil_eq_iff]; norm_num
+      rw [this]; simp [sum_range_succ, hb]
+    | n + 2, ih =>
+      rw [sum_range_succ, sum_range_succ, ih n (by omega), hb, hb]
+      have : ⌈(((n + 2 : ℕ) : ℚ) + 1) / 2⌉ = ⌈((n : ℚ) + 1) / 2⌉ + 1 := by
+        rw [← Int.ceil_add_one]; congr 1; push_cast; ring
+      rw [this]
+      push_cast
+      ring
+
+/-- Eq. (38) of Section 1.2.6: `∑_{k=0}^n C(m, k) (k - m/2) = -(m/2) C(m - 1, n)`, for every `m` and natural `n`. -/
+theorem eq38 (m : R) (n : ℕ) :
+    ∑ k ∈ range (n + 1), binom m k * ((k : R) - m / 2) = -(m / 2) * binom (m - 1) n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, ih]
+    have h1 := succ_mul_binom_succ m n
+    have h2 := eq9 m ((n : ℤ) + 1)
+    rw [add_sub_cancel_right] at h2
+    push_cast
+    linear_combination h1 - (m / 2) * h2
+
+/-- Eq. (41) of Section 1.2.6: the multinomial coefficient is `(k_1 + ... + k_m)! / (k_1! ... k_m!)`. Mathlib's `Nat.multinomial` is taken over a finite set of indices. -/
+theorem eq41 {ι : Type*} (s : Finset ι) (k : ι → ℕ) :
+    (Nat.multinomial s k : R) = ((∑ i ∈ s, k i).factorial : R) / ∏ i ∈ s, ((k i).factorial : R) := by
+  have h := Nat.multinomial_spec s k
+  have hne : ∏ i ∈ s, ((k i).factorial : R) ≠ 0 :=
+    prod_ne_zero_iff.2 (fun i _ => by exact_mod_cast Nat.factorial_ne_zero _)
+  rw [eq_div_iff hne, mul_comm]
+  exact_mod_cast h
+
+omit [CharZero R] in
+/-- Eq. (42) of Section 1.2.6, the multinomial theorem: `(x_1 + ... + x_m)^n` is the sum, over all `k` with `k_1 + ... + k_m = n`, of the multinomial coefficient times `x_1^(k_1) ... x_m^(k_m)`. -/
+theorem eq42 {ι : Type*} [DecidableEq ι] (s : Finset ι) (x : ι → R) (n : ℕ) :
+    (∑ i ∈ s, x i) ^ n =
+      ∑ k ∈ s.piAntidiag n, (Nat.multinomial s k : R) * ∏ i ∈ s, x i ^ k i :=
+  sum_pow_eq_sum_piAntidiag s x n
+
+/-- Eq. (43) of Section 1.2.6: a multinomial coefficient is a product of binomial coefficients, `C(k_0 + k_1, k_0) C(k_0 + k_1 + k_2, k_0 + k_1) ...`. The factor for `j = 0` is `C(k_0, 0) = 1`. -/
+theorem eq43 (k : ℕ → ℕ) (m : ℕ) :
+    Nat.multinomial (range m) k =
+      ∏ j ∈ range m, (∑ i ∈ range (j + 1), k i).choose (∑ i ∈ range j, k i) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    have hc : (k m + ∑ i ∈ range m, k i).choose (k m) =
+        (∑ i ∈ range m, k i + k m).choose (∑ i ∈ range m, k i) :=
+      Nat.choose_symm_add.trans (by rw [add_comm])
+    rw [range_add_one, Nat.multinomial_insert notMem_range_self, ih, ← range_add_one,
+      prod_range_succ, sum_range_succ, hc, mul_comm]
+
+/-- The rising form of Eq. (44) of Section 1.2.6, used to prove it: `x (x+1) ... (x+n-1) = ∑_k [n, k] x^k`. -/
+theorem risingPow_eq_sum_stirling1 (x : R) (n : ℕ) :
+    risingPow x n = ∑ k ∈ range (n + 1), (stirling1 n k : R) * x ^ k := by
+  induction n with
+  | zero => simp [risingPow_zero, stirling1, Nat.stirlingFirst_zero]
+  | succ n ih =>
+    have h0 : (n : R) * (stirling1 n 0 : R) = 0 := by
+      rcases n with _ | n
+      · simp
+      · simp [stirling1, Nat.stirlingFirst_succ_zero]
+    have e1 : ∑ k ∈ range (n + 1), (n : R) * (stirling1 n k : R) * x ^ k =
+        ∑ k ∈ range (n + 1), (n : R) * (stirling1 n (k + 1) : R) * x ^ (k + 1) := by
+      rw [sum_range_succ' (fun k => (n : R) * (stirling1 n k : R) * x ^ k),
+        sum_range_succ (fun k => (n : R) * (stirling1 n (k + 1) : R) * x ^ (k + 1)), h0]
+      simp [stirling1, Nat.stirlingFirst_eq_zero_of_lt (Nat.lt_add_one n)]
+    calc risingPow x (n + 1)
+        = ∑ k ∈ range (n + 1),
+            ((stirling1 n k : R) * x ^ (k + 1) + (n : R) * (stirling1 n k : R) * x ^ k) := by
+          rw [risingPow_succ, ih, sum_mul]
+          refine sum_congr rfl (fun k _ => ?_)
+          ring
+      _ = ∑ k ∈ range (n + 1),
+            ((stirling1 n k : R) * x ^ (k + 1) + (n : R) * (stirling1 n (k + 1) : R) * x ^ (k + 1)) := by
+          rw [sum_add_distrib, sum_add_distrib, e1]
+      _ = ∑ k ∈ range (n + 1 + 1), (stirling1 (n + 1) k : R) * x ^ k := by
+          rw [sum_range_succ' _ (n + 1)]
+          simp only [stirling1, Nat.stirlingFirst_succ_succ, Nat.stirlingFirst_succ_zero,
+            Nat.cast_zero, zero_mul, add_zero]
+          refine sum_congr rfl (fun k _ => ?_)
+          push_cast
+          ring
+
+/-- Eq. (44) of Section 1.2.6: `x (x-1) ... (x-n+1) = ∑_k (-1)^(n-k) [n, k] x^k`. In `n - k` the subtraction on `ℕ` does not truncate, because `k ≤ n` in the sum. -/
+theorem eq44 (x : R) (n : ℕ) :
+    fallingPow x n = ∑ k ∈ range (n + 1), (-1) ^ (n - k) * (stirling1 n k : R) * x ^ k := by
+  have h := risingPow_eq_sum_stirling1 (-x) n
+  rw [risingPow_neg] at h
+  have h1 : fallingPow x n = (-1) ^ n * ((-1) ^ n * fallingPow x n) := by
+    rw [← mul_assoc, ← pow_add, ← two_mul, pow_mul]; simp
+  rw [h1, h, mul_sum]
+  refine sum_congr rfl (fun k hk => ?_)
+  have hk' : k ≤ n := Nat.lt_succ_iff.1 (mem_range.1 hk)
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hk'
+  rw [Nat.add_sub_cancel_left, neg_pow, pow_add]
+  have : ((-1 : R) ^ k) * (-1) ^ k = 1 := by rw [← pow_add, ← two_mul, pow_mul]; simp
+  linear_combination ((-1 : R) ^ j * (stirling1 (k + j) k : R) * x ^ k) * this
+
+/-- Eq. (45) of Section 1.2.6: `x^n = ∑_k {n, k} x (x-1) ... (x-k+1)`. -/
+theorem eq45 (x : R) (n : ℕ) :
+    x ^ n = ∑ k ∈ range (n + 1), (stirling2 n k : R) * fallingPow x k := by
+  induction n with
+  | zero => simp [stirling2, Nat.stirlingSecond_zero]
+  | succ n ih =>
+    have e1 : ∑ k ∈ range (n + 1), (k : R) * (stirling2 n k : R) * fallingPow x k =
+        ∑ k ∈ range (n + 1), ((k : R) + 1) * (stirling2 n (k + 1) : R) * fallingPow x (k + 1) := by
+      rw [sum_range_succ' (fun k => (k : R) * (stirling2 n k : R) * fallingPow x k),
+        sum_range_succ (fun k => ((k : R) + 1) * (stirling2 n (k + 1) : R) * fallingPow x (k + 1))]
+      simp [stirling2, Nat.stirlingSecond_eq_zero_of_lt (Nat.lt_add_one n)]
+    calc x ^ (n + 1)
+        = ∑ k ∈ range (n + 1),
+            ((stirling2 n k : R) * fallingPow x (k + 1) +
+              (k : R) * (stirling2 n k : R) * fallingPow x k) := by
+          rw [pow_succ, ih, sum_mul]
+          refine sum_congr rfl (fun k _ => ?_)
+          rw [fallingPow_succ]
+          ring
+      _ = ∑ k ∈ range (n + 1),
+            ((stirling2 n k : R) * fallingPow x (k + 1) +
+              ((k : R) + 1) * (stirling2 n (k + 1) : R) * fallingPow x (k + 1)) := by
+          rw [sum_add_distrib, sum_add_distrib, e1]
+      _ = ∑ k ∈ range (n + 1 + 1), (stirling2 (n + 1) k : R) * fallingPow x k := by
+          rw [sum_range_succ' _ (n + 1)]
+          simp only [stirling2, Nat.stirlingSecond_succ_succ, Nat.stirlingSecond_succ_zero,
+            Nat.cast_zero, zero_mul, add_zero]
+          refine sum_congr rfl (fun k _ => ?_)
+          push_cast
+          ring
+
+/-- Eq. (46) of Section 1.2.6, the addition formulas, for a positive lower index `m + 1`. For lower index `0` they read `[n+1, 0] = {n+1, 0} = 0`, which is part of `eq50`. -/
+theorem eq46 (n m : ℕ) :
+    stirling1 (n + 1) (m + 1) = n * stirling1 n (m + 1) + stirling1 n m ∧
+      stirling2 (n + 1) (m + 1) = (m + 1) * stirling2 n (m + 1) + stirling2 n m :=
+  ⟨stirling1_succ_succ n m, stirling2_succ_succ n m⟩
+
+/-- Eq. (48) of Section 1.2.6: with upper index `0` all three kinds of coefficient are `[n = 0]`, and with equal indices they are `1`. -/
+theorem eq48 (n : ℕ) :
+    (binom (0 : R) n = if n = 0 then 1 else 0) ∧
+      (stirling1 0 n = if n = 0 then 1 else 0) ∧ (stirling2 0 n = if n = 0 then 1 else 0) ∧
+      binom (n : R) n = 1 ∧ stirling1 n n = 1 ∧ stirling2 n n = 1 := by
+  refine ⟨?_, ?_, ?_, ?_, Nat.stirlingFirst_self n, Nat.stirlingSecond_self n⟩
+  · have h := binom_natCast (R := R) 0 n
+    push_cast at h
+    rw [h]
+    rcases n with _ | n <;> simp
+  · rcases n with _ | n
+    · simp [stirling1, Nat.stirlingFirst_zero]
+    · simp [stirling1, Nat.stirlingFirst_zero_succ]
+  · rcases n with _ | n
+    · simp [stirling2, Nat.stirlingSecond_zero]
+    · simp [stirling2, Nat.stirlingSecond_zero_succ]
+  · rw [binom_natCast, Nat.choose_self, Nat.cast_one]
+
+/-- Eq. (49) of Section 1.2.6, written for upper index `n + 1`: `[n+1, n] = {n+1, n} = C(n+1, 2)`. For upper index `0` all three are `0`. -/
+theorem eq49 (n : ℕ) :
+    stirling1 (n + 1) n = (n + 1).choose 2 ∧ stirling2 (n + 1) n = (n + 1).choose 2 :=
+  ⟨Nat.stirlingFirst_succ_self_left n, Nat.stirlingSecond_succ_self_left n⟩
+
+/-- Eq. (50) of Section 1.2.6: `[n+1, 0] = {n+1, 0} = 0`, `[n+1, 1] = n!`, `{n+1, 1} = 1` and `{n+1, 2} = 2^n - 1`. The last one is stated in `ℤ`. -/
+theorem eq50 (n : ℕ) :
+    stirling1 (n + 1) 0 = 0 ∧ stirling2 (n + 1) 0 = 0 ∧ stirling1 (n + 1) 1 = n.factorial ∧
+      stirling2 (n + 1) 1 = 1 ∧ (stirling2 (n + 1) 2 : ℤ) = 2 ^ n - 1 := by
+  refine ⟨Nat.stirlingFirst_succ_zero n, Nat.stirlingSecond_succ_zero n,
+    Nat.stirlingFirst_one_right n, Nat.stirlingSecond_one_right n, ?_⟩
+  induction n with
+  | zero =>
+    rw [show stirling2 1 2 = 0 from Nat.stirlingSecond_eq_zero_of_lt (by norm_num)]
+    norm_num
+  | succ n ih =>
+    have h := stirling2_succ_succ (n + 1) 1
+    have h1 : stirling2 (n + 1) 1 = 1 := Nat.stirlingSecond_one_right n
+    rw [show (1 + 1 : ℕ) = 2 from rfl, h1] at h
+    rw [h]
+    push_cast
+    rw [ih]
+    ring
 
 end TAOCP.S1_2_6
