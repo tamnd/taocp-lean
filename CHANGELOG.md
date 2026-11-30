@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/V1/S1_2_3.lean`: the numbered equations of Section 1.2.3: the rules for sums, change of variable, interchange of order, domain manipulation, and the arithmetic and geometric progressions.
 - `TAOCP/V1/S1_2_2.lean`: the numbered equations of Section 1.2.2: integer powers, the laws of exponents, logarithms, change of base, the digit expansion and the digit count bound.
 - `TAOCP/V1/S1_2_6.lean`: the general binomial coefficient equations of Section 1.2.6: the product form (3), the cases of (4), the factorial form (5), symmetry (6), the absorption rules (7) and (8), the addition formula (9), the sums (10), (11), (12) and (18), the binomial theorem (13) to (15), negated upper index (17) and (19), (20), and Vandermonde convolution (21).
 - `TAOCP/V1/S1_2_7.lean`: the numbered equations of Section 1.2.7 about `harmonic` and `harmonicPow`: the sum form (1), the bound (2), the limit and bounds of (3), (4) and (5), (6) and (7) for the zeta values, the sums (8), (9) and (10), and Theorem A.
