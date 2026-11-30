@@ -6,6 +6,7 @@ import Mathlib.Logic.Function.Iterate
 import Mathlib.Data.Set.Defs
 import Mathlib.Data.Nat.Find
 import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
 # Computational methods
@@ -63,6 +64,27 @@ theorem run_eq_of_le {x : M.Q} {j k : ℕ} (hj : M.run x j ∈ M.Ω) (hjk : j �
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hjk
   rw [run_add, run_of_mem_Ω M hj]
 
+/-- The number of the first `k` states of the computation from `x` that are in `L`. -/
+def visits (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) : ℕ → ℕ
+  | 0 => 0
+  | k + 1 => M.visits L x k + if M.run x k ∈ L then 1 else 0
+
+theorem visits_add (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (j k : ℕ) :
+    M.visits L x (j + k) = M.visits L x j + M.visits L (M.run x j) k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [← Nat.add_assoc]
+    simp only [visits]
+    rw [ih, run_add, Nat.add_assoc]
+
+theorem card_filter_range_eq_visits (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (k : ℕ) :
+    ((Finset.range k).filter (fun i => M.run x i ∈ L)).card = M.visits L x k := by
+  induction k with
+  | zero => simp [visits]
+  | succ k ih =>
+    rw [Finset.card_filter, Finset.sum_range_succ, ← Finset.card_filter, ih, visits]
+
 section Counts
 
 variable [DecidablePred (· ∈ M.Ω)]
@@ -83,6 +105,17 @@ theorem output_eq_run {x : M.Q} (h : M.Terminates x) {k : ℕ} (hk : M.run x k �
 /-- The number of the steps before the output at which the state is in `L`. With `L` the set of states at one step label, this is the number of times that step runs. -/
 def count (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (h : M.Terminates x) : ℕ :=
   ((Finset.range (M.steps x h)).filter (fun i => M.run x i ∈ L)).card
+
+theorem count_eq_visits (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (h : M.Terminates x) :
+    M.count L x h = M.visits L x (M.steps x h) :=
+  M.card_filter_range_eq_visits L x _
+
+/-- The number of steps is `k` when the state at `k` is an output and no earlier state is. -/
+theorem steps_eq {x : M.Q} (h : M.Terminates x) {k : ℕ} (hk : M.run x k ∈ M.Ω)
+    (hmin : ∀ j < k, M.run x j ∉ M.Ω) : M.steps x h = k := by
+  unfold steps
+  rw [Nat.find_eq_iff]
+  exact ⟨hk, hmin⟩
 
 theorem count_le_steps (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (h : M.Terminates x) :
     M.count L x h ≤ M.steps x h := by
