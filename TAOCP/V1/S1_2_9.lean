@@ -4,15 +4,17 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib
 import TAOCP.Notation
+import TAOCP.V1.S1_2_6
 
 /-!
 # Section 1.2.9: generating functions
 
-A generating function is a formal power series, `TAOCP.ogf a` in `PowerSeries`. This file states the operations A to E of the section (addition, shifting, multiplication, change of `z`, differentiation and integration), the known series of F, the extraction of coefficients, and the complete homogeneous sums `h_m` of the end of the section with their recurrence (39). Series over `ℚ` carry the logarithm and the harmonic numbers. Equations about the analytic sum for a real `z` are stated for the logarithm and the exponential.
+A generating function is a formal power series, `TAOCP.ogf a` in `PowerSeries`. This file states the operations A to E of the section (addition, shifting, multiplication, change of `z`, differentiation and integration), the known series of F, the extraction of coefficients, and the complete homogeneous sums `h_m` of the end of the section with their recurrence (39). Series over `ℚ` carry the logarithm and the harmonic numbers. Equations about the analytic sum for a real `z` are stated for the logarithm, the exponential and the binomial series.
 
-Left out: Eqs. (21) and (30) (series defined by an implicit equation), Eq. (25), Eq. (32) (the Cauchy contour integral), and the explicit sum (38) over partitions.
+Partial forms: Eq. (9) is stated for a finite product. Eq. (19) is stated as a formal series for a natural exponent, and for a real exponent only as a convergent sum for real `|x| < 1`. Eq. (37) is stated only after differentiation (`derivative_hSeries`), since Mathlib has no logarithm of a general formal series. Eq. (33) is stated with the multiplicities of the indices in place of the nondecreasing index sequences.
+
+Left out: Eqs. (21) and (30) (series defined by an implicit equation), Eq. (32) (the Cauchy contour integral), and the explicit sum (38) over partitions.
 -/
-
 open PowerSeries Finset TAOCP
 
 namespace TAOCP.S1_2_9
@@ -39,7 +41,7 @@ theorem eq3 (m : ℕ) (a : ℕ → R) :
   rw [coeff_X_pow_mul']
   simp
 
-/-- Eq. (4) of Section 1.2.9: shifting down. `G(z)` is its first `m` terms plus `z^m` times the generating function of `a_(n+m)`. -/
+/-- Eq. (4) of Section 1.2.9: shifting down, multiplied by `z^m` so that no division is needed. `G(z)` is its first `m` terms plus `z^m` times the generating function of `a_(n+m)`. -/
 theorem eq4 (m : ℕ) (a : ℕ → R) :
     ogf a = ∑ i ∈ range m, C (a i) * X ^ i + X ^ m * ogf (fun n => a (n + m)) := by
   ext n
@@ -127,6 +129,12 @@ theorem eq11 (a b : ℕ → ℚ) :
 end Egf
 
 /-! ### Change of `z` -/
+
+/-- Operation D of Section 1.2.9: `G(c z)` generates `c^n a_n`. -/
+theorem opD {R : Type*} [CommRing R] (c : R) (a : ℕ → R) :
+    rescale c (ogf a) = ogf (fun n => c ^ n * a n) := by
+  ext n
+  simp [coeff_rescale]
 
 /-- Eq. (12) of Section 1.2.9, even part: `(G(z) + G(-z)) / 2` keeps the terms of even index. -/
 theorem eq12_even (a : ℕ → ℚ) (n : ℕ) :
@@ -290,6 +298,11 @@ theorem eq19 (r : ℕ) : (1 + X : ℚ⟦X⟧) ^ r = ogf (fun k => (r.choose k : 
   rw [h, Polynomial.coeff_coe, Polynomial.coeff_one_add_X_pow]
   simp
 
+/-- Eq. (19) of Section 1.2.9 for a real exponent `r`, as a convergent sum: for real `x` with `|x| < 1`, the sum of `C(r, k) x^k` is `(1 + x)^r`. This is Eq. (15) of Section 1.2.6. -/
+theorem eq19_real (r x : ℝ) (hx : |x| < 1) :
+    HasSum (fun k : ℕ => binom r k * x ^ k) ((1 + x) ^ r) :=
+  TAOCP.S1_2_6.eq15_real r x hx
+
 /-- Eq. (20) of Section 1.2.9: `1 / (1 - z)^(n+1) = ∑ C(n + k, n) z^k`. The series of the numbers `C(n + k, n)` times `(1 - z)^(n+1)` is `1`. -/
 theorem eq20 (n : ℕ) :
     ogf (fun k => ((n + k).choose n : ℚ)) * (1 - X) ^ (n + 1) = 1 := by
@@ -321,6 +334,56 @@ theorem eq24_real {x : ℝ} (h : |x| < 1) :
   funext k
   rw [neg_pow x (k + 1), pow_succ (-1 : ℝ) k]
   ring
+
+/-- Eq. (25) of Section 1.2.9: `ln (1 / (1 - z)) / (1 - z)^(m+1)` generates `(H_(m+k) - H_m) C(m + k, k)`. The factor `1 / (1 - z)^(m+1)` is the series of the numbers `C(m + k, m)`, by Eq. (20). The term for `k = 0` is zero, as in the book. -/
+theorem eq25 (m : ℕ) :
+    ogf (fun k => ((m + k).choose m : ℚ)) * lnInvOneSub =
+      ogf (fun k => (harmonic (m + k) - harmonic m) * ((m + k).choose k : ℚ)) := by
+  induction m with
+  | zero =>
+    simp only [zero_add, Nat.choose_zero_right, Nat.choose_self, Nat.cast_one, harmonic_zero,
+      sub_zero, mul_one]
+    exact eq18
+  | succ m ih =>
+    have hs : ogf (fun k => ((m + 1 + k).choose (m + 1) : ℚ)) =
+        ogf (fun _ : ℕ => (1 : ℚ)) * ogf (fun k => ((m + k).choose m : ℚ)) := by
+      rw [eq7]
+      congr 1
+      funext k
+      induction k with
+      | zero => simp
+      | succ k ihk =>
+        rw [sum_range_succ, ← ihk]
+        have h : (m + 1 + (k + 1)).choose (m + 1) =
+            (m + 1 + k).choose (m + 1) + (m + (k + 1)).choose m := by
+          rw [show m + 1 + (k + 1) = (m + k + 1) + 1 by ring, Nat.choose_succ_succ,
+            show m + 1 + k = m + k + 1 by ring, show m + (k + 1) = m + k + 1 by ring]
+          ring
+        exact_mod_cast h
+    rw [hs, mul_assoc, ih, eq7]
+    congr 1
+    funext k
+    induction k with
+    | zero => simp
+    | succ k ihk =>
+      rw [sum_range_succ, ihk]
+      rw [show m + 1 + k = m + k + 1 by ring, show m + (k + 1) = m + k + 1 by ring,
+        show m + 1 + (k + 1) = m + k + 1 + 1 by ring, Nat.choose_succ_succ (m + k + 1) k,
+        harmonic_succ (m + k + 1), harmonic_succ m]
+      have rel : ((m + k + 1).choose (k + 1) : ℚ) * ((k : ℚ) + 1) =
+          ((m + k + 1).choose k : ℚ) * ((m : ℚ) + 1) := by
+        have h := Nat.choose_succ_right_eq (m + k + 1) k
+        rw [show m + k + 1 - k = m + 1 by omega] at h
+        exact_mod_cast h
+      have hm : (m : ℚ) + 1 ≠ 0 := by positivity
+      have hc0 : ((m + k + 1).choose k : ℚ) =
+          ((m + k + 1).choose (k + 1) : ℚ) * ((k : ℚ) + 1) / ((m : ℚ) + 1) := by
+        rw [eq_div_iff hm, rel]
+      push_cast
+      rw [hc0]
+      have hmk : (m : ℚ) + k + 1 + 1 ≠ 0 := by positivity
+      field_simp
+      ring
 
 /-- Eq. (29) of Section 1.2.9: `z / (e^z - 1) = ∑ B_k z^k / k!`. Stated as: the series of `B_k / k!` times `e^z - 1` is `z`. -/
 theorem eq29 : egf (fun k => (bernoulli k : ℚ)) * (exp ℚ - 1) = X := by
@@ -533,8 +596,14 @@ variable {ι : Type*} (s : Finset ι) (x : ι → ℚ)
 /-- Eq. (36) of Section 1.2.9: the generating function `G(z) = ∏ 1 / (1 - x_i z)` of the sums `h_m`. -/
 noncomputable def hSeries : ℚ⟦X⟧ := ∏ i ∈ s, geom (x i)
 
-/-- Eq. (33) and (35) of Section 1.2.9: `h_m` is the coefficient of `z^m` in `G(z)`. For `m = 2` and `m = 3` the sums `h_2` and `h_3` below agree with the formulas of the book. -/
+/-- Eq. (35) of Section 1.2.9: `h_m` is the coefficient of `z^m` in `G(z)`. The theorem `eq33` shows that this is the sum (33) of the book. -/
 noncomputable def hh (m : ℕ) : ℚ := coeff m (hSeries s x)
+
+/-- Eq. (33) of Section 1.2.9: `h_m` is the sum of the products `x_(j_1) ... x_(j_m)` over the index sequences `j_1 ≤ ... ≤ j_m`. A nondecreasing sequence is given by the number of times `l i` that each index `i` occurs, with `∑ l i = m`, and its product is `∏ x_i^(l i)`; the sum is stated in this form. -/
+theorem eq33 [DecidableEq ι] (m : ℕ) :
+    hh s x m = ∑ l ∈ finsuppAntidiag s m, ∏ i ∈ s, x i ^ l i := by
+  rw [hh, hSeries, coeff_prod]
+  simp [geom, coeff_mk]
 
 /-- Eq. (34) of Section 1.2.9: the power sum `S_j = ∑ x_k^j`. -/
 def powSum (j : ℕ) : ℚ := ∑ i ∈ s, x i ^ j
