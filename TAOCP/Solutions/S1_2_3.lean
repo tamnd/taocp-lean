@@ -20,9 +20,17 @@ import TAOCP.Solutions.S1_2_3.Ex19
 import TAOCP.Solutions.S1_2_3.Ex20
 import TAOCP.Solutions.S1_2_3.Ex24
 import TAOCP.Solutions.S1_2_3.Ex25
+import TAOCP.Solutions.S1_2_3.Ex27
 import TAOCP.Solutions.S1_2_3.Ex28
 import TAOCP.Solutions.S1_2_3.Ex30
+import TAOCP.Solutions.S1_2_3.Ex31
 import TAOCP.Solutions.S1_2_3.Ex32
+import TAOCP.Solutions.S1_2_3.Ex33
+import TAOCP.Solutions.S1_2_3.Ex34
+import TAOCP.Solutions.S1_2_3.Ex36
+import TAOCP.Solutions.S1_2_3.Ex37
+import TAOCP.Solutions.S1_2_3.Ex39
+import TAOCP.Solutions.S1_2_3.Ex42
 /-!
 # Solutions of Section 1.2.3
 
