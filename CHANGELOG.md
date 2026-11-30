@@ -21,6 +21,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- `TAOCP/V1/S1_2_4.lean`: an audit against the book. Eq. (6) now names its item and explains why `%` agrees with `mod`, the display before Eq. (4) on `tan` is added as `tan_kmod_pi`, and the docstrings of Law B and the two exercise results are reworded and cite their exercises.
 - The docstring of `TAOCP.harmonicPow` now cites Eq. (4) of Section 1.2.7.
 
 ## v0.0.3 - 2026-12-01

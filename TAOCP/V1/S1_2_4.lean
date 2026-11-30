@@ -153,6 +153,12 @@ theorem dvd_iff_kmod_eq_zero (y : ℕ) (hy : 0 < y) (x : ℤ) :
     have : (x : ℝ) = ((y * k : ℤ) : ℝ) := by push_cast; linarith
     exact_mod_cast this
 
+/-- The display before Eq. (4) of Section 1.2.4: the tangent only depends on `x mod π`, since it has period `π`. -/
+theorem tan_kmod_pi (x : ℝ) : Real.tan x = Real.tan (kmod x Real.pi) := by
+  unfold kmod
+  rw [mul_comm Real.pi]
+  exact (Real.tan_periodic.sub_int_mul_eq _).symm
+
 /-- Eq. (4) of Section 1.2.4: `x = ⌊x⌋ + (x mod 1)`. -/
 theorem eq4 (x : ℝ) : x = ⌊x⌋ + kmod x 1 := by
   unfold kmod; simp
@@ -202,7 +208,7 @@ theorem lawA (m a b x y : ℤ) (h1 : a ≡ b [ZMOD m]) (h2 : x ≡ y [ZMOD m]) :
     a + x ≡ b + y [ZMOD m] ∧ a - x ≡ b - y [ZMOD m] ∧ a * x ≡ b * y [ZMOD m] :=
   ⟨h1.add h2, h1.sub h2, h1.mul h2⟩
 
-/-- Law B of Section 1.2.4: if `a x ≡ b y` and `a ≡ b` modulo `m`, and `a` is relatively prime to `m`, then `x ≡ y` modulo `m`. -/
+/-- Law B of Section 1.2.4: a factor that is coprime to the modulus can be cancelled. From `a x ≡ b y` and `a ≡ b` modulo `m`, with `gcd(a, m) = 1`, we get `x ≡ y` modulo `m`. -/
 theorem lawB (m a b x y : ℤ) (hg : Int.gcd a m = 1) (h1 : a * x ≡ b * y [ZMOD m])
     (h2 : a ≡ b [ZMOD m]) : x ≡ y [ZMOD m] := by
   have hc : IsCoprime m a := by
@@ -223,7 +229,7 @@ theorem lawD (r s a b : ℤ) (h : Int.gcd r s = 1) :
     a ≡ b [ZMOD r * s] ↔ a ≡ b [ZMOD r] ∧ a ≡ b [ZMOD s] :=
   (Int.modEq_and_modEq_iff_modEq_mul h).symm
 
-/-- The law of inverses: if `n` and `m` are relatively prime, some `n'` has `n n' ≡ 1` modulo `m`. -/
+/-- The law of inverses (exercise 1.2.4-19): if `n` and `m` are relatively prime, some `n'` has `n n' ≡ 1` modulo `m`. -/
 theorem law_of_inverses (n m : ℤ) (h : Int.gcd n m = 1) : ∃ n' : ℤ, n * n' ≡ 1 [ZMOD m] := by
   refine ⟨Int.gcdA n m, ?_⟩
   have := Int.gcd_eq_gcd_ab n m
@@ -243,7 +249,7 @@ theorem theoremF (p : ℕ) (hp : p.Prime) (a : ℤ) : a ^ p ≡ a [ZMOD p] := by
   have h : ((a : ZMod p)) ^ p = a := ZMod.pow_card _
   exact (ZMod.intCast_eq_intCast_iff _ _ p).1 (by push_cast; exact h)
 
-/-- The numbers of Eq. (6), `0, a, 2a, ..., (p-1)a` taken modulo `p`, are distinct when `a` is not divisible by `p`. -/
+/-- Eq. (6) of Section 1.2.4: the `p` numbers `k a mod p` for `0 ≤ k < p` are distinct when `p` is prime and does not divide `a`. Here `%` is `Int.emod`, which agrees with the book's `mod` because `p > 0`. -/
 theorem eq6 (p : ℕ) (hp : p.Prime) (a : ℤ) (ha : ¬ (p : ℤ) ∣ a) :
     Set.InjOn (fun k : ℕ => (k * a) % (p : ℤ)) (Set.Iio p) := by
   intro x hx y hy hxy
@@ -282,7 +288,7 @@ theorem eq8 (p : ℕ) (hp : p.Prime) (a : ℤ) :
 
 /-! ### Unique factorization -/
 
-/-- Every integer `n > 1` is a product of primes in nondecreasing order, in exactly one way. -/
+/-- The fundamental theorem of arithmetic (exercise 1.2.4-21): every integer `n > 1` is a product of primes in nondecreasing order, in exactly one way. -/
 theorem fundamental_theorem (n : ℕ) (hn : 1 < n) :
     ∃! l : List ℕ, (∀ p ∈ l, p.Prime) ∧ l.Pairwise (· ≤ ·) ∧ l.prod = n := by
   refine ⟨n.primeFactorsList, ⟨fun p hp => Nat.prime_of_mem_primeFactorsList hp, ?_,
