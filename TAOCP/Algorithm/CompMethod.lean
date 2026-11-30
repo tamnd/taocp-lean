@@ -67,7 +67,7 @@ theorem run_eq_of_le {x : M.Q} {j k : ℕ} (hj : M.run x j ∈ M.Ω) (hjk : j �
 /-- The number of the first `k` states of the computation from `x` that are in `L`. -/
 def visits (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) : ℕ → ℕ
   | 0 => 0
-  | k + 1 => M.visits L x k + if M.run x k ∈ L then 1 else 0
+  | k + 1 => visits L x k + if M.run x k ∈ L then 1 else 0
 
 theorem visits_add (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (j k : ℕ) :
     M.visits L x (j + k) = M.visits L x j + M.visits L (M.run x j) k := by
@@ -114,8 +114,9 @@ theorem count_eq_visits (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (h : 
 theorem steps_eq {x : M.Q} (h : M.Terminates x) {k : ℕ} (hk : M.run x k ∈ M.Ω)
     (hmin : ∀ j < k, M.run x j ∉ M.Ω) : M.steps x h = k := by
   unfold steps
-  rw [Nat.find_eq_iff]
-  exact ⟨hk, hmin⟩
+  apply le_antisymm (Nat.find_min' h hk)
+  by_contra hlt
+  exact hmin _ (Nat.lt_of_not_le hlt) (Nat.find_spec h)
 
 theorem count_le_steps (L : Set M.Q) [DecidablePred (· ∈ L)] (x : M.Q) (h : M.Terminates x) :
     M.count L x h ≤ M.steps x h := by
