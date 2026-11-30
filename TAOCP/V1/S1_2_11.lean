@@ -4,19 +4,18 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib
 import TAOCP.Notation
+import TAOCP.V1.S1_2_9
 
 /-!
 # Section 1.2.11: Asymptotic representations
 
-The O-notation of Section 1.2.11.1 is Mathlib's `Asymptotics.IsBigO`. A statement
-`f n = O (g n)` as `n → ∞` is written `f =O[atTop] g`. The one-way equalities of the
-book are stated as implications between such statements.
+The O-notation of Section 1.2.11.1 is Mathlib's `Asymptotics.IsBigO`. A statement `f n = O (g n)` as `n → ∞` is written `f =O[atTop] g`, and a statement for `z` near `0` is written with the filter `𝓝 0`. The one-way equalities of the book are stated as implications between such statements. Eqs. (12) and (13) are stated for complex `z`, as in the book, and also for real `z`.
 
-Section 1.2.11.2 on Euler's summation formula is stated for the cases that need only
-integration by parts: Eqs. (1), (2), (3), and the facts about Bernoulli numbers and
-polynomials that the general formula uses.
+Section 1.2.11.1, left out: the factorial power expansions (16) and (17) for a real exponent, and Eq. (15).
 
-Section 1.2.11.3 has the sums `Q(n)` and `R(n)` and the identity (4) that ties them to `n! e^n / n^n`.
+Section 1.2.11.2 is stated for the cases that need only integration by parts: Eqs. (1) to (3), the series (4) of the Bernoulli numbers, and the facts (5) to (9) about Bernoulli numbers and polynomials. Stirling's approximation (19) is stated in its leading term only, as `n! ~ √(2 π n) (n/e)^n`. Left out: Euler's general formula (10) with the remainder (11), the bounds (12) and (13), and the expansions (14) to (18) and the full series of (19).
+
+Section 1.2.11.3 has the sums `P(n)`, `Q(n)` and `R(n)` of Eqs. (1) to (3) and the identity (4) that ties `Q` and `R` to `n! e^n / n^n`. Left out: the incomplete gamma function (6) with its series (7) and (8), Eq. (9), the estimates (10) to (18), Theorem A (19) and the analysis of `P(n)` from Eq. (20) on.
 -/
 
 open Filter Asymptotics Finset Topology
@@ -122,14 +121,61 @@ theorem eq8 (hg : g =O[atTop] h) (hh : h =O[atTop] f) : g =O[atTop] f := hg.tran
 theorem eq9 {f₁ f₂ g₁ g₂ : ℕ → ℝ} (h₁ : g₁ =O[atTop] f₁) (h₂ : g₂ =O[atTop] f₂) :
     (fun n => g₁ n * g₂ n) =O[atTop] (fun n => f₁ n * f₂ n) := h₁.mul h₂
 
-/-- Eq. (10) of Section 1.2.11.1: `f(n) O(g(n))` is `O(f(n) g(n))`. -/
-theorem eq10 (hg : g =O[atTop] h) : (fun n => f n * g n) =O[atTop] (fun n => f n * h n) :=
+/-- Eq. (10) of Section 1.2.11.1: `O(f(n) g(n)) = f(n) O(g(n))`. Read as a one-way equality: a quantity that is `O(f(n) g(n))` is, for all large `n`, `f(n)` times a quantity that is `O(g(n))`. -/
+theorem eq10 (hk : h =O[atTop] (fun n => f n * g n)) :
+    ∃ k : ℕ → ℝ, k =O[atTop] g ∧ h =ᶠ[atTop] fun n => f n * k n := by
+  obtain ⟨φ, hφ, he⟩ := isBigO_iff_exists_eq_mul.1 hk
+  refine ⟨fun n => φ n * g n, ?_, ?_⟩
+  · have h1 : φ =O[atTop] (fun _ => (1 : ℝ)) := hφ.isBigO_one ℝ
+    simpa using h1.mul (isBigO_refl g atTop)
+  · filter_upwards [he] with n hn
+    rw [hn]
+    simp only [Pi.mul_apply]
+    ring
+
+/-- The reverse of Eq. (10) of Section 1.2.11.1, a case of Eq. (9): `f(n) O(g(n))` is `O(f(n) g(n))`. -/
+theorem eq10_rev (hg : g =O[atTop] h) : (fun n => f n * g n) =O[atTop] (fun n => f n * h n) :=
   (isBigO_refl f atTop).mul hg
 
 end OneWay
 
-/-- Eq. (12) of Section 1.2.11.1: `e^z = 1 + z + ... + z^m / m! + O(z^(m+1))` as `z → 0`. -/
+/-- Eq. (11) of Section 1.2.11.1: if the power series `∑ a_k z^k` converges at some `z₀ ≠ 0`, then near `z = 0` its sum is `a_0 + a_1 z + ... + a_m z^m + O(z^(m+1))`. -/
+theorem eq11 (a : ℕ → ℂ) {z₀ : ℂ} (hz₀ : z₀ ≠ 0) (hs : Summable fun k => a k * z₀ ^ k) (m : ℕ) :
+    (fun z : ℂ => (∑' k, a k * z ^ k) - ∑ k ∈ range (m + 1), a k * z ^ k) =O[𝓝 0]
+      (fun z : ℂ => z ^ (m + 1)) := by
+  set p := FormalMultilinearSeries.ofScalars ℂ a with hp
+  have hr : ((‖z₀‖₊ : NNReal) : ENNReal) ≤ p.radius := by
+    refine p.le_radius_of_tendsto (l := 0) ?_
+    have := hs.tendsto_atTop_zero.norm
+    simpa [hp, FormalMultilinearSeries.ofScalars_norm, norm_mul, norm_pow] using this
+  have hpos : 0 < p.radius :=
+    lt_of_lt_of_le (ENNReal.coe_pos.2 (nnNorm_pos.2 hz₀)) hr
+  have h := (p.hasFPowerSeriesOnBall hpos).hasFPowerSeriesAt.isBigO_sub_partialSum_pow (m + 1)
+  have h2 : (fun y : ℂ => ‖y‖ ^ (m + 1)) =O[𝓝 0] (fun y : ℂ => y ^ (m + 1)) := by
+    simp_rw [← norm_pow]
+    exact (isBigO_refl _ _).norm_left
+  refine (h.trans h2).congr_left fun z => ?_
+  simp only [hp, FormalMultilinearSeries.sum, FormalMultilinearSeries.partialSum,
+    FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add]
+
+/-- Eq. (12) of Section 1.2.11.1: `e^z = 1 + z + ... + z^m / m! + O(z^(m+1))` for complex `z` near `0`. -/
 theorem eq12 (m : ℕ) :
+    (fun z : ℂ => Complex.exp z - ∑ k ∈ range (m + 1), z ^ k / (k.factorial : ℂ)) =O[𝓝 0]
+      (fun z : ℂ => z ^ (m + 1)) := by
+  rw [isBigO_iff]
+  refine ⟨((m + 1).succ : ℝ) * (((m + 1).factorial : ℝ) * (m + 1 : ℕ))⁻¹, ?_⟩
+  have : ∀ᶠ z : ℂ in 𝓝 0, ‖z‖ ≤ 1 := by
+    filter_upwards [Metric.closedBall_mem_nhds (0 : ℂ) one_pos] with z hz
+    simpa using hz
+  filter_upwards [this] with z hz
+  have := Complex.exp_bound hz (Nat.succ_pos m)
+  rw [norm_pow]
+  calc _ ≤ ‖z‖ ^ (m + 1) * (((m + 1).succ : ℝ) * (((m + 1).factorial : ℝ) * (m + 1 : ℕ))⁻¹) :=
+        this
+    _ = _ := by ring
+
+/-- Eq. (12) of Section 1.2.11.1 for real `z` near `0`. -/
+theorem eq12_real (m : ℕ) :
     (fun z : ℝ => Real.exp z - ∑ k ∈ range (m + 1), z ^ k / (k.factorial : ℝ)) =O[𝓝 0]
       (fun z : ℝ => z ^ (m + 1)) := by
   rw [isBigO_iff]
@@ -145,8 +191,55 @@ theorem eq12 (m : ℕ) :
         simpa using this
     _ = _ := by ring
 
-/-- Eq. (13) of Section 1.2.11.1: `ln(1 + z) = z - z^2 / 2 + ... + (-1)^(m+1) z^m / m + O(z^(m+1))` as `z → 0`. -/
+/-- Eq. (13) of Section 1.2.11.1: `ln(1 + z) = z - z^2 / 2 + ... + (-1)^(m+1) z^m / m + O(z^(m+1))` for complex `z` near `0`, with the principal logarithm. The term of index `i` in the sum is `(-1)^i z^(i+1) / (i+1)`. -/
 theorem eq13 (m : ℕ) :
+    (fun z : ℂ => Complex.log (1 + z) - ∑ i ∈ range m, (-1 : ℂ) ^ i * z ^ (i + 1) / (i + 1)) =O[𝓝 0]
+      (fun z : ℂ => z ^ (m + 1)) := by
+  rw [isBigO_iff]
+  refine ⟨2, ?_⟩
+  have : ∀ᶠ z : ℂ in 𝓝 0, ‖z‖ ≤ 1 / 2 := by
+    filter_upwards [Metric.closedBall_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 2)] with z hz
+    simpa using hz
+  filter_upwards [this] with z hz
+  have hz1 : ‖z‖ < 1 := by linarith
+  have key := Complex.norm_log_sub_logTaylor_le m hz1
+  have hT : Complex.logTaylor (m + 1) z = ∑ i ∈ range m, (-1 : ℂ) ^ i * z ^ (i + 1) / (i + 1) := by
+    rw [Complex.logTaylor, sum_range_succ']
+    simp only [Nat.cast_zero, div_zero, add_zero]
+    refine sum_congr rfl fun i _ => ?_
+    push_cast
+    ring
+  rw [hT] at key
+  have hb : ‖z‖ ^ (m + 1) * (1 - ‖z‖)⁻¹ / ((m : ℝ) + 1) ≤ 2 * ‖z‖ ^ (m + 1) := by
+    have h0 : 0 ≤ ‖z‖ ^ (m + 1) := by positivity
+    have h1 : (1 - ‖z‖)⁻¹ ≤ 2 := by
+      rw [inv_le_comm₀ (by linarith) (by norm_num)]
+      linarith
+    have h2 : (1 : ℝ) ≤ (m : ℝ) + 1 := by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+    calc ‖z‖ ^ (m + 1) * (1 - ‖z‖)⁻¹ / ((m : ℝ) + 1) ≤ ‖z‖ ^ (m + 1) * (1 - ‖z‖)⁻¹ :=
+          div_le_self (by positivity) h2
+      _ ≤ ‖z‖ ^ (m + 1) * 2 := mul_le_mul_of_nonneg_left h1 h0
+      _ = 2 * ‖z‖ ^ (m + 1) := by ring
+  rw [norm_pow]
+  exact key.trans hb
+
+/-- Eq. (14) of Section 1.2.11.1: `(1 + z)^α = 1 + α z + ... + C(α, m) z^m + O(z^(m+1))` for real `α` and real `z` near `0`. -/
+theorem eq14 (α : ℝ) (m : ℕ) :
+    (fun z : ℝ => (1 + z) ^ α - ∑ k ∈ range (m + 1), Ring.choose α k * z ^ k) =O[𝓝 0]
+      (fun z : ℝ => z ^ (m + 1)) := by
+  have h := (Real.one_add_rpow_hasFPowerSeriesOnBall_zero (a := α)).hasFPowerSeriesAt.isBigO_sub_partialSum_pow
+    (m + 1)
+  have h2 : (fun y : ℝ => ‖y‖ ^ (m + 1)) =O[𝓝 0] (fun y : ℝ => y ^ (m + 1)) := by
+    simp_rw [← norm_pow]
+    exact (isBigO_refl _ _).norm_left
+  refine (h.trans h2).congr_left fun z => ?_
+  simp only [zero_add, FormalMultilinearSeries.partialSum, binomialSeries_apply, smul_eq_mul]
+  congr 1
+  refine sum_congr rfl fun k _ => ?_
+  simp [mul_comm]
+
+/-- Eq. (13) of Section 1.2.11.1 for real `z` near `0`. -/
+theorem eq13_real (m : ℕ) :
     (fun z : ℝ => Real.log (1 + z) - ∑ i ∈ range m, (-1 : ℝ) ^ i * z ^ (i + 1) / (i + 1)) =O[𝓝 0]
       (fun z : ℝ => z ^ (m + 1)) := by
   rw [isBigO_iff]
@@ -183,7 +276,7 @@ theorem eq18 :
       (fun n : ℕ => (Real.log n / n) ^ 2) := by
   have ht : Tendsto (fun n : ℕ => Real.log n / n) atTop (𝓝 0) :=
     (Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero).comp tendsto_natCast_atTop_atTop
-  have h12 := (eq12 1).comp_tendsto ht
+  have h12 := (eq12_real 1).comp_tendsto ht
   have hev : ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (1 / (n : ℝ)) = Real.exp (Real.log n / n) := by
     filter_upwards [eventually_ge_atTop 1] with n hn
     have : (0 : ℝ) < n := by exact_mod_cast hn
@@ -239,6 +332,7 @@ theorem eq21 (g f : ℕ → ℝ) : g =Θ[atTop] f ↔ g =O[atTop] f ∧ IsOmega 
 /-- Eq. (1) of Section 1.2.11.2: the fractional part `{x}` is `x - ⌊x⌋`. -/
 theorem fract_eq (x : ℝ) : Int.fract x = x - ⌊x⌋ := rfl
 
+/-- On an open interval `(k, k + 1)`, the fractional part of `x` is `x - k`. -/
 theorem fract_eq_sub_nat (k : ℕ) {x : ℝ} (h : x ∈ Set.uIoo (k : ℝ) ((k : ℝ) + 1)) :
     Int.fract x = x - k := by
   rw [Set.uIoo_of_le (by linarith)] at h
@@ -306,7 +400,12 @@ theorem eq3_euler (f : ℝ → ℝ) (hf : ContDiff ℝ 1 f) (n : ℕ) (hn : 1 �
     push_cast
     linarith
 
-/-! Bernoulli numbers and polynomials, Eqs. (5) to (9) of Section 1.2.11.2. -/
+/-! Bernoulli numbers and polynomials, Eqs. (4) to (9) of Section 1.2.11.2. -/
+
+/-- Eq. (4) of Section 1.2.11.2: `z / (e^z - 1) = ∑ B_k z^k / k!`. Stated without division: the series of `B_k / k!` times `e^z - 1` is `z`. This is Eq. (29) of Section 1.2.9. -/
+theorem eq4_bernoulli :
+    TAOCP.egf (fun k => (_root_.bernoulli k : ℚ)) * (PowerSeries.exp ℚ - 1) = PowerSeries.X :=
+  TAOCP.S1_2_9.eq29
 
 /-- Eq. (5) of Section 1.2.11.2: the first Bernoulli numbers. -/
 theorem eq5_bernoulli :
@@ -344,11 +443,20 @@ theorem eq9_bernoulli (m : ℕ) :
     Polynomial.derivative (Polynomial.bernoulli (m + 1)) = (m + 1) * Polynomial.bernoulli m :=
   Polynomial.derivative_bernoulli_add_one m
 
-/-- The remark after Eq. (8) of Section 1.2.11.2: for `m ≥ 2` the polynomial `B_m` takes the same value `B_m` at `0` and `1`. -/
+/-- The remark after Eq. (8) of Section 1.2.11.2: for `m ≥ 2`, `B_m(1) = B_m = B_m(0)`. -/
 theorem bernoulli_poly_zero_one (m : ℕ) (hm : 2 ≤ m) :
-    (Polynomial.bernoulli m).eval 1 = (Polynomial.bernoulli m).eval 0 := by
-  rw [Polynomial.bernoulli_eval_one, Polynomial.bernoulli_eval_zero,
-    bernoulli_eq_bernoulli'_of_ne_one (by omega)]
+    (Polynomial.bernoulli m).eval 1 = _root_.bernoulli m ∧
+      (Polynomial.bernoulli m).eval 0 = _root_.bernoulli m := by
+  refine ⟨?_, Polynomial.bernoulli_eval_zero m⟩
+  rw [Polynomial.bernoulli_eval_one, bernoulli_eq_bernoulli'_of_ne_one (by omega)]
+
+/-- Eq. (19) of Section 1.2.11.2, leading term only (Stirling's approximation): `n! ~ √(2 π n) (n/e)^n`, that is, the ratio tends to `1`. -/
+theorem eq19_stirling :
+    (fun n : ℕ => (n.factorial : ℝ)) ~[atTop]
+      fun n : ℕ => Real.sqrt (2 * Real.pi * n) * ((n : ℝ) / Real.exp 1) ^ n := by
+  refine Stirling.factorial_isEquivalent_stirling.congr_right ?_
+  filter_upwards with n
+  rw [mul_right_comm 2 (n : ℝ) Real.pi]
 
 /-! ### 1.2.11.3: some asymptotic calculations -/
 
@@ -362,9 +470,11 @@ noncomputable def Q (n : ℕ) : ℝ := ∑ k ∈ Icc 1 n, (n.descFactorial k : �
 /-- Eq. (3) of Section 1.2.11.3: `R(n) = ∑_(k ≥ 0) n! n^k / (n+k)!`. -/
 noncomputable def R (n : ℕ) : ℝ := ∑' k : ℕ, (n.factorial : ℝ) * (n : ℝ) ^ k / ((n + k).factorial : ℝ)
 
+/-- A check of Eq. (1) of Section 1.2.11.3: `P(2) = 3/2`. -/
 theorem P_two : P 2 = 3 / 2 := by
   norm_num [P, Finset.sum_range_succ, Nat.factorial]
 
+/-- A check of Eq. (2) of Section 1.2.11.3: `Q(2) = 3/2`. -/
 theorem Q_two : Q 2 = 3 / 2 := by
   have : Icc 1 2 = {1, 2} := by decide
   rw [Q, this]
