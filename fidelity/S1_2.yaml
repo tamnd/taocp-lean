@@ -926,3 +926,178 @@ items:
     F2: n/a. Part (c) is itself a counterexample.
     F3: n/a
     F4: n/a
+  - id: "1.2.7-1"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex1.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex1_f2
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is three values.
+  - id: "1.2.7-2"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex2.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex2_f2, for m from 0 to 6.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-3"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex3.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a, the check is the proof.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-4"
+    kind: K2
+    name: TAOCP.S1_2_7.Ex4.a.statement, TAOCP.S1_2_7.Ex4.b.statement, TAOCP.S1_2_7.Ex4.c.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answers are Booleans.
+  - id: "1.2.7-5"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex5.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex5_f2, the bounds on the value.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is one integer.
+  - id: "1.2.7-6"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex6.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex6_f2, for n from 0 to 8.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-7"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex7.a.statement, TAOCP.S1_2_7.Ex7.b.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-8"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex8.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a, the check is the proof.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-9"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex9.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex9_f2, for n from 1 to 8.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-10"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex10.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-11"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex11.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex11_f2, for n from 1 to 8.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-12"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex12.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a, the check is the proof.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-13"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex13.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-14"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex14.a.statement, TAOCP.S1_2_7.Ex14.b.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex14_f2, for n from 0 to 8.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-15"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex15.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex15_f2, for n from 0 to 8.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-16"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex16.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex16_f2, for n from 0 to 8.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-17"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex17.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex17_f2, for the primes 3 to 13.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-18"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex18.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex18_f2, for n from 1 to 20.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-19"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex19.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex19_f2, for n from 0 to 30.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is the set {0, 1}.
+  - id: "1.2.7-20"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex20.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-21"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex21.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex21_f2, for n from 1 to 8.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-22"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex22.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex22_f2, for n from 0 to 8.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-23"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex23.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a, the check is the proof.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.7-24"
+    kind: K1
+    name: TAOCP.S1_2_7.Ex24.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.7-25"
+    kind: K3
+    name: TAOCP.S1_2_7.Ex25.a.statement, TAOCP.S1_2_7.Ex25.b.statement, TAOCP.S1_2_7.Ex25.c.statement
+    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F2: ex25_f2, for u and v from -1 to 2 and n from 0 to 5.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
