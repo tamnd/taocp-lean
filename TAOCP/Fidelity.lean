@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import TAOCP.Fidelity.S1_2_1
 import TAOCP.Fidelity.S1_2_2
+import TAOCP.Fidelity.S1_2_3
 
 /-!
 # The fidelity checks

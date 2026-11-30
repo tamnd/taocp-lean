@@ -22,6 +22,24 @@ skipped:
     reason: The question asks for the rounding analysis of the method of the section. It is stated with the algorithm of exercise 24.
   - id: "1.2.2-28"
     reason: Rated M30. It asks for the design of a new method and its analysis. It is stated with exercise 25.
+  - id: "1.2.3-3"
+    reason: The text of the exercise and its answer in the local copy do not agree. A person checks the printed book before the project states it.
+  - id: "1.2.3-9"
+    reason: The question asks which step of a derivation is wrong. The result of the derivation is true, so it has no formal statement. The note is for the handbook.
+  - id: "1.2.3-10"
+    reason: The question asks which step of a derivation is wrong, as in exercise 9. The note is for the handbook.
+  - id: "1.2.3-18"
+    reason: The question asks for two relations that give an exchange of the order of summation. It is stated with the exchange rule of Eq. (9) in a later pull request.
+  - id: "1.2.3-21"
+    reason: The question asks for a derivation of one rule from two others. The rule itself is a lemma of Mathlib. The derivation is for the handbook.
+  - id: "1.2.3-22"
+    reason: The question asks for the rules for products. The answer is a set of rules, not one value. They are stated with exercise 26 in a later pull request.
+  - id: "1.2.3-23"
+    reason: The question asks for a reason in words.
+  - id: "1.2.3-26"
+    reason: The question asks for a calculation with the rules of exercise 22. It is stated with exercise 22 in a later pull request.
+  - id: "1.2.3-29"
+    reason: Rated M30. Part (a) uses the notation for multiple sums at the end of the section. Both parts are stated in a later pull request.
 items:
   - id: "1.2.1-1"
     kind: K1
@@ -284,3 +302,150 @@ items:
     F2: n/a, the statement is about real numbers.
     F3: agrees. The book gives x.
     F4: closed form.
+  - id: "1.2.3-1"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex1.statement
+    F1: ex1_f1, the function F p q = q + 1 - p meets the two hypotheses.
+    F2: n/a, the answer is a formula in a.
+    F3: agrees. The book gives -a_1.
+    F4: closed form.
+  - id: "1.2.3-2"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex2.statement
+    F1: no hypothesis.
+    F2: n/a, the answer is one finite set.
+    F3: agrees. The book gives the terms a_1, a_2 and a_3.
+    F4: the answer is a finite set.
+  - id: "1.2.3-4"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex4.statement
+    F1: no hypothesis.
+    F2: n/a
+    F3: n/a, the statement is the grouping that the book writes out.
+    F4: n/a
+  - id: "1.2.3-5"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex5.statement
+    F1: the zero sequences are summable, so the hypotheses have a model.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-6"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex6.statement
+    F1: the zero sequence is summable on every set, so the hypotheses have a model.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-7"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex7.statement
+    F1: the zero sequence and c = 0 are in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-8"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex8.statement
+    F1: n/a, the statement is an existence claim.
+    F2: n/a
+    F3: n/a, the book gives one example. The statement asks for any example.
+    F4: n/a
+  - id: "1.2.3-11"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex11.statement
+    F1: every a and n are allowed.
+    F2: ex11_f2
+    F3: agrees. The book gives (n + 1) a.
+    F4: closed form.
+  - id: "1.2.3-12"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex12.statement
+    F1: every n is allowed.
+    F2: ex12_f2
+    F3: agrees with 7/6 (1 - 1/7^(n+1)). The local copy shows the factor 2/3, which is a scan error. For n = 0 the sum is 1, and 2/3 (1 - 1/7) is 4/7.
+    F4: closed form.
+  - id: "1.2.3-13"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex13.statement
+    F1: m = n = 0 is in range.
+    F2: ex13_f2
+    F3: agrees. The book gives n (n + 1)/2 - m (m - 1)/2.
+    F4: closed form.
+  - id: "1.2.3-14"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex14.statement
+    F1: m = n = r = s = 0 is in range.
+    F2: ex14_f2
+    F3: agrees. The book gives the product of the two sums of exercise 13.
+    F4: closed form.
+  - id: "1.2.3-15"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex15.statement
+    F1: every n is allowed.
+    F2: ex15_f2
+    F3: agrees. The book gives the steps of exercise 16, and they give this closed form for x = 2.
+    F4: closed form.
+  - id: "1.2.3-16"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex16.statement
+    F1: x = 2 is in range.
+    F2: ex16_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-17"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex17.statement
+    F1: every finite set is allowed.
+    F2: n/a, the answer is the size of the set.
+    F3: agrees. The book gives the number of elements of S.
+    F4: the answer is Finset.card, not a sum.
+  - id: "1.2.3-19"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex19.statement
+    F1: every a, m and n are allowed.
+    F2: ex19_f2
+    F3: agrees. The book gives (a_n - a_(m-1)) [m ≤ n].
+    F4: closed form.
+  - id: "1.2.3-20"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex20.statement
+    F1: every b and n are allowed.
+    F2: ex20_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-24"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex24.statement
+    F1: one index with a = 1 and b = 2 is in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-25"
+    kind: K2
+    name: TAOCP.S1_2_3.Ex25.statement
+    F1: n = 1 and a_1 = 1 are in range.
+    F2: ex25_f2, a case where the claim fails.
+    F3: agrees. The book shows that the derivation has an error.
+    F4: the answer is a Boolean.
+  - id: "1.2.3-27"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex27.statement
+    F1: ex27_f1, n = 2 and a_1 = a_2 = 1/2.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-28"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex28.statement
+    F1: every n ≥ 1 is allowed.
+    F2: ex28_f2
+    F3: agrees. The book gives (n + 1)/(2 n).
+    F4: closed form.
+  - id: "1.2.3-30"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex30.statement
+    F1: every commutative ring is allowed.
+    F2: ex30_f2
+    F3: n/a
+    F4: n/a
