@@ -47,8 +47,8 @@ theorem ex3_f2 : ∀ n ∈ Finset.Icc (-2 : ℤ) 2, ∀ x ∈ ({-3 / 2, -1, -1 /
     (n ≤ ⌊x⌋ ↔ (n : ℚ) ≤ x) ∧
     (⌊x⌋ ≤ n ↔ x < n + 1) ∧
     (n < ⌈x⌉ ↔ (n : ℚ) < x) ∧
-    ((⌊x⌋ = n ↔ (n : ℚ) ≤ x ∧ x < n + 1) ∧ (⌊x⌋ = n ↔ (n : ℚ) - 1 < x ∧ x ≤ n)) ∧
-    ((⌈x⌉ = n ↔ x - 1 < n ∧ (n : ℚ) ≤ x) ∧ (⌈x⌉ = n ↔ x ≤ n ∧ (n : ℚ) < x + 1)) := by
+    ((⌊x⌋ = n ↔ (n : ℚ) ≤ x ∧ x < n + 1) ∧ (⌊x⌋ = n ↔ x - 1 < n ∧ (n : ℚ) ≤ x)) ∧
+    ((⌈x⌉ = n ↔ (n : ℚ) - 1 < x ∧ x ≤ n) ∧ (⌈x⌉ = n ↔ x ≤ n ∧ (n : ℚ) < x + 1)) := by
   decide +kernel
 
 /-! ### Exercise 4 -/
@@ -90,8 +90,8 @@ theorem ex6_f2c : ⌈Real.sqrt ⌊(2 : ℝ)⌋⌉ ≠ ⌊Real.sqrt (2 : ℝ)⌋ 
   have h3 : ⌊Real.sqrt (2 : ℝ)⌋ = 1 := by
     rw [Int.floor_eq_iff]
     constructor
-    · rw [show ((1 : ℤ) : ℝ) = 1 by norm_num, Real.le_sqrt (by norm_num)]
-      norm_num
+    · rw [show ((1 : ℤ) : ℝ) = Real.sqrt 1 by simp]
+      exact Real.sqrt_le_sqrt (by norm_num)
     · exact (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
   rw [h1, h3]
   push_cast
