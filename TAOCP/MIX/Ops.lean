@@ -9,7 +9,7 @@ import TAOCP.MIX.Instr
 
 The word level operations behind ADD, MUL, DIV, the shifts, NUM and CHAR. They do not touch the machine state.
 
-Undefined cases. The book says that DIV with a zero divisor or with `|rA| ≥ |V|` fills rA and rX with undefined information. The function `Word.div` returns `none` in that case and the machine leaves rA and rX unchanged and turns the overflow toggle on. This is one allowed behaviour, chosen so that the state stays a function of the program.
+Undefined cases. The book says that DIV with a zero divisor or with `|rA| ≥ |V|` fills rA and rX with undefined information. The function `Word.div` returns `none` in that case and the machine leaves rA and rX unchanged and turns the overflow toggle on. Keeping rA and rX is a choice of the model, made so that the state stays a function of the program. A proof must not depend on it.
 -/
 
 namespace TAOCP.MIX
@@ -80,7 +80,9 @@ def Word.numeric (a x : Word b) : ℕ :=
   horner5 10 (a.b1 % 10) (a.b2 % 10) (a.b3 % 10) (a.b4 % 10) (a.b5 % 10) * 10 ^ 5
     + horner5 10 (x.b1 % 10) (x.b2 % 10) (x.b3 % 10) (x.b4 % 10) (x.b5 % 10)
 
-/-- NUM: the new rA, and the overflow flag. The magnitude is cut modulo `b ^ 5`. The sign stays. -/
+/-- NUM: the new rA, and the overflow flag. The magnitude is cut modulo `b ^ 5`. The sign stays.
+The flag is true when the number is `b ^ 5` or more. The book says that overflow is possible here;
+the model reads this as the toggle going on, as for ADD. -/
 def Word.num (a x : Word b) : Word b × Bool :=
   (Word.ofMag a.sign (Word.numeric a x), decide (b ^ 5 ≤ Word.numeric a x))
 

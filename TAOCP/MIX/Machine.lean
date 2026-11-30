@@ -31,11 +31,13 @@ inductive Fault where
   /-- The sum of the address and the index register does not fit in two bytes, or the index
   specification is more than 6. -/
   | index
-  /-- The field specification `F` is not `(L:R)` with `L ≤ R ≤ 5` where one is needed. -/
+  /-- The field specification `F` is not `(L:R)` with `L ≤ R ≤ 5` where one is needed. This
+  includes `F = 6`, the floating point operations, which the model does not run. -/
   | field
   /-- The operation code with its `F` is not an instruction of MIX. -/
   | opcode
-  /-- The value for an index register does not fit in two bytes (LDi, INCi, DECi, ENTi). -/
+  /-- The value for an index register does not fit in two bytes (LDi, LDiN, INCi, DECi, and
+  rI1 after MOVE). -/
   | register
   /-- A shift count is negative. -/
   | shift
