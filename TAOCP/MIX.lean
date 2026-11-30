@@ -10,6 +10,7 @@ import TAOCP.MIX.Timing
 import TAOCP.MIX.Ops
 import TAOCP.MIX.Semantics
 import TAOCP.MIX.Examples
+import TAOCP.MIX.Assembler
 
 /-!
 # The MIX machine
