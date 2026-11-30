@@ -1,0 +1,13 @@
+# Changelog
+
+All changes that a user can see are in this file. The format follows Keep a Changelog, and the versions follow Semantic Versioning.
+
+## Unreleased
+
+### Added
+
+- The Lake package `TAOCP` on Lean v4.36.0 and Mathlib v4.36.0, with the workflows `build` (the Mathlib cache, the build, the record `lean-record` and the axiom check), `check` (the writing rules, the escape hatches, the hashes of the pinned files and the workflow lint) and `scorecard`.
+
+### Changed
+
+### Fixed

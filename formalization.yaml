@@ -1,0 +1,51 @@
+# The metadata of this formalization. The keys follow the formalization.yaml schema of version 0.4 that resolutionorg/hironaka uses.
+version: "0.4"
+project:
+  name: taocp-lean
+  description: Statements and proofs in Lean 4 of the definitions, theorems, algorithms, programs and exercises of The Art of Computer Programming, Volumes 1 to 4B, with an honest status for the research problems of the book.
+  authors:
+    - The taocp authors
+  responsible_maintainers:
+    - tamnd
+  license: Apache-2.0
+sources:
+  - title: "The Art of Computer Programming, Volume 1: Fundamental Algorithms"
+    authors: [Donald E. Knuth]
+    id: "taocp:V1"
+    type: book
+    location: Third edition, Addison-Wesley (1997)
+    relationship: formalizes
+    note: The source of Chapter 1 and Chapter 2. The printing and the errata date of each reference are in the node of the map (spec 07.3).
+    author_endorsement: false
+  - title: "The Art of Computer Programming, Volume 2: Seminumerical Algorithms"
+    authors: [Donald E. Knuth]
+    id: "taocp:V2"
+    type: book
+    location: Third edition, Addison-Wesley (1997)
+    relationship: formalizes
+    note: The source of Chapter 3 and Chapter 4.
+    author_endorsement: false
+  - title: "The Art of Computer Programming, Volume 3: Sorting and Searching"
+    authors: [Donald E. Knuth]
+    id: "taocp:V3"
+    type: book
+    location: Second edition, Addison-Wesley (1998)
+    relationship: formalizes
+    note: The source of Chapter 5 and Chapter 6.
+    author_endorsement: false
+  - title: "The Art of Computer Programming, Volume 4A: Combinatorial Algorithms, Part 1"
+    authors: [Donald E. Knuth]
+    id: "taocp:V4A"
+    type: book
+    location: Addison-Wesley (2011)
+    relationship: formalizes
+    note: The source of Sections 7 to 7.2.1.6.
+    author_endorsement: false
+  - title: "The Art of Computer Programming, Volume 4B: Combinatorial Algorithms, Part 2"
+    authors: [Donald E. Knuth]
+    id: "taocp:V4B"
+    type: book
+    location: Addison-Wesley (2022)
+    relationship: formalizes
+    note: The source of the Mathematical Preliminaries Redux and of Sections 7.2.2 to 7.2.2.2.
+    author_endorsement: false

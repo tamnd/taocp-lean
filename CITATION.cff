@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this package, cite it as below.
+title: "taocp-lean: The Art of Computer Programming in Lean 4"
+authors:
+  - name: The taocp authors
+repository-code: https://github.com/tamnd/taocp-lean
+url: https://taocp.tamnd.com
+license: Apache-2.0
+keywords:
+  - lean4
+  - mathlib
+  - formalization
+  - algorithms
+  - art-of-computer-programming
