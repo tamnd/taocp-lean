@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Solutions of exercises 1.2.1-1 to 1.2.1-13 in `TAOCP/Solutions/S1_2_1`.
+
 ## v0.0.3 - 2026-12-01
 
 ## v0.0.2 - 2026-12-01
