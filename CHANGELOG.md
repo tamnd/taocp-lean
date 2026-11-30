@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solutions of exercises 1.2.2-19 to 1.2.2-23, 1.2.2-29 and 1.2.2-30 in `TAOCP/Solutions/S1_2_2`.
 - Solutions of exercises 1.2.2-11 to 1.2.2-18 in `TAOCP/Solutions/S1_2_2`.
 - `TAOCP/V1/S1_2_9.lean`: the operations on generating functions of Section 1.2.9 (Eqs. (2) to (8), (11) to (20)), the series (22) to (24), (26) to (29) with Stirling numbers and Bernoulli numbers, and the complete homogeneous sums with the recurrence (39).
 - Solutions of exercises 1.2.1-15 and 1.2.2-1 to 1.2.2-10 in `TAOCP/Solutions`.
