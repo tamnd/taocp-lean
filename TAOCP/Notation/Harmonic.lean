@@ -12,7 +12,7 @@ The book writes `H_n` for `1 + 1/2 + ... + 1/n` and `H_n^(r)` for `1 + 1/2^r + .
 
 namespace TAOCP
 
-/-- Knuth's `H_n^(r)` of Section 1.2.7, Eq. (5), for a natural exponent `r`. -/
+/-- Knuth's `H_n^(r)` of Section 1.2.7, Eq. (4), for a natural exponent `r`. -/
 def harmonicPow (r n : ℕ) : ℚ := ∑ i ∈ Finset.range n, ((i + 1 : ℚ) ^ r)⁻¹
 
 @[simp]

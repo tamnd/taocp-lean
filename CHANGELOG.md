@@ -14,6 +14,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Solutions of exercises 1.2.4-20 to 1.2.4-23 and 1.2.4-25 to 1.2.4-30 in `TAOCP/Solutions/S1_2_4`.
 - Solutions of exercises 1.2.4-31 to 1.2.4-34 in `TAOCP/Solutions/S1_2_4`.
 
+### Fixed
+
+- The docstring of `TAOCP.harmonicPow` now cites Eq. (4) of Section 1.2.7.
+
 ## v0.0.3 - 2026-12-01
 
 ## v0.0.2 - 2026-12-01
