@@ -55,13 +55,13 @@ theorem eq2 (m : ℕ) : 1 + (m : ℚ) / 2 ≤ harmonic (2 ^ m) := by
     push_cast at hs ⊢
     linarith
 
-/-- Eq. (3) of Section 1.2.7, in its limit form: `H_n - ln n` tends to Euler's constant `γ`. -/
+/-- Eq. (3) of Section 1.2.7, in a weak limit form: `H_n - ln n` tends to Euler's constant `γ`. The terms `1/(2n) - 1/(12n^2) + 1/(120n^4)` and the error bound of the book are not stated. -/
 theorem eq3_tendsto :
     Filter.Tendsto (fun n : ℕ => (harmonic n : ℝ) - Real.log n) Filter.atTop
       (nhds Real.eulerMascheroniConstant) :=
   Real.tendsto_harmonic_sub_log
 
-/-- Eq. (3) of Section 1.2.7, one-sided form: `H_n > ln n + γ` for `n ≥ 1`. -/
+/-- A weak one-sided consequence of Eq. (3) of Section 1.2.7: `H_n > ln n + γ` for `n ≥ 1`. -/
 theorem eq3_lower (n : ℕ) (hn : 1 ≤ n) :
     Real.log n + Real.eulerMascheroniConstant < (harmonic n : ℝ) := by
   have h := Real.eulerMascheroniConstant_lt_eulerMascheroniSeq' n
@@ -69,7 +69,7 @@ theorem eq3_lower (n : ℕ) (hn : 1 ≤ n) :
   simp only [Real.eulerMascheroniSeq', hn', ite_false] at h
   linarith
 
-/-- Eq. (3) of Section 1.2.7, one-sided form: `H_n < ln (n + 1) + γ` for every `n`. -/
+/-- A weak one-sided consequence of Eq. (3) of Section 1.2.7: `H_n < ln (n + 1) + γ` for every `n`. -/
 theorem eq3_upper (n : ℕ) :
     (harmonic n : ℝ) < Real.log (n + 1) + Real.eulerMascheroniConstant := by
   have h := Real.eulerMascheroniSeq_lt_eulerMascheroniConstant n
@@ -84,7 +84,7 @@ theorem eq4 (r n : ℕ) : harmonicPow r n = ∑ k ∈ Icc 1 n, ((k : ℚ) ^ r)�
     rw [harmonicPow_succ, ih, sum_Icc_succ_top (by omega)]
     push_cast; rfl
 
-/-- Section 1.2.7, after Eq. (4): for `r ≥ 2` the sums `H_n^(r)` stay below `2`. -/
+/-- Section 1.2.7, after Eq. (4): the sums `H_n^(r)` are bounded, here by `2`. The book says this for every real `r > 1`; this statement covers the natural numbers `r ≥ 2`. -/
 theorem harmonicPow_lt_two (r n : ℕ) (hr : 2 ≤ r) : harmonicPow r n < 2 := by
   have h2 : ∀ n : ℕ, harmonicPow 2 (n + 1) ≤ 2 - 1 / ((n : ℚ) + 1) := by
     intro n
@@ -116,7 +116,7 @@ theorem harmonicPow_lt_two (r n : ℕ) (hr : 2 ≤ r) : harmonicPow r n < 2 := b
     linarith
 
 open Filter Topology in
-/-- Eq. (5) of Section 1.2.7: for `r ≥ 2` the sums `H_n^(r)` tend to the sum of the series `∑ 1 / k^r`. -/
+/-- Eq. (5) of Section 1.2.7: for a natural number `r ≥ 2` the sums `H_n^(r)` tend to the sum of the series `∑ 1 / k^r`. The term for `k = 0` of the series is `1 / 0 = 0` in Lean. -/
 theorem eq5 (r : ℕ) (hr : 2 ≤ r) :
     Tendsto (fun n => (harmonicPow r n : ℝ)) atTop (𝓝 (∑' k : ℕ, 1 / (k : ℝ) ^ r)) := by
   have hs : Summable (fun k : ℕ => 1 / (k : ℝ) ^ r) :=
@@ -172,11 +172,50 @@ theorem eq6 (j : ℕ) (hj : j ≠ 0) :
     rw [abs_of_neg hB, ← hfin]
     ring
 
-/-- Eq. (7) of Section 1.2.7: the values of `ζ(2)` and `ζ(4)`. -/
+/-- The Bernoulli number `B_6 = 1/42`, in Mathlib's convention `bernoulli'`. -/
+theorem bernoulli'_six : bernoulli' 6 = 1 / 42 := by
+  have h5 : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
+  have c1 : Nat.choose 6 1 = 6 := by decide
+  have c2 : Nat.choose 6 2 = 15 := by decide
+  have c3 : Nat.choose 6 3 = 20 := by decide
+  have c4 : Nat.choose 6 4 = 15 := by decide
+  have c5 : Nat.choose 6 5 = 6 := by decide
+  rw [bernoulli'_def]
+  norm_num [sum_range_succ, h5, c1, c2, c3, c4, c5]
+
+/-- The Bernoulli number `B_8 = -1/30`, in Mathlib's convention `bernoulli'`. -/
+theorem bernoulli'_eight : bernoulli' 8 = -1 / 30 := by
+  have h5 : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
+  have h7 : bernoulli' 7 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
+  have c1 : Nat.choose 8 1 = 8 := by decide
+  have c2 : Nat.choose 8 2 = 28 := by decide
+  have c3 : Nat.choose 8 3 = 56 := by decide
+  have c4 : Nat.choose 8 4 = 70 := by decide
+  have c5 : Nat.choose 8 5 = 56 := by decide
+  have c6 : Nat.choose 8 6 = 28 := by decide
+  have c7 : Nat.choose 8 7 = 8 := by decide
+  rw [bernoulli'_def]
+  norm_num [sum_range_succ, h5, h7, bernoulli'_six, c1, c2, c3, c4, c5, c6, c7]
+
+/-- Eq. (7) of Section 1.2.7: the values `ζ(2) = π^2/6`, `ζ(4) = π^4/90`, `ζ(6) = π^6/945` and `ζ(8) = π^8/9450`. -/
 theorem eq7 :
     (∑' k : ℕ, 1 / (k : ℝ) ^ 2 = Real.pi ^ 2 / 6) ∧
-      (∑' k : ℕ, 1 / (k : ℝ) ^ 4 = Real.pi ^ 4 / 90) :=
-  ⟨hasSum_zeta_two.tsum_eq, hasSum_zeta_four.tsum_eq⟩
+      (∑' k : ℕ, 1 / (k : ℝ) ^ 4 = Real.pi ^ 4 / 90) ∧
+      (∑' k : ℕ, 1 / (k : ℝ) ^ 6 = Real.pi ^ 6 / 945) ∧
+      (∑' k : ℕ, 1 / (k : ℝ) ^ 8 = Real.pi ^ 8 / 9450) := by
+  refine ⟨hasSum_zeta_two.tsum_eq, hasSum_zeta_four.tsum_eq, ?_, ?_⟩
+  · have h := eq6 3 (by norm_num)
+    rw [show 2 * 3 = 6 from rfl, bernoulli_eq_bernoulli'_of_ne_one (by norm_num),
+      bernoulli'_six] at h
+    rw [h]
+    norm_num [Nat.factorial]
+    ring
+  · have h := eq6 4 (by norm_num)
+    rw [show 2 * 4 = 8 from rfl, bernoulli_eq_bernoulli'_of_ne_one (by norm_num),
+      bernoulli'_eight] at h
+    rw [h]
+    norm_num [Nat.factorial]
+    ring
 
 /-- Eq. (8) of Section 1.2.7: the sum of `H_1, ..., H_n` is `(n + 1) H_n - n`. -/
 theorem eq8 (n : ℕ) : ∑ k ∈ Icc 1 n, harmonic k = (n + 1) * harmonic n - n := by
@@ -223,6 +262,7 @@ theorem eq9 (m n : ℕ) :
 noncomputable def S (x : ℝ) (n : ℕ) : ℝ :=
   ∑ k ∈ range (n + 1), (n.choose k : ℝ) * x ^ k * (harmonic k : ℝ)
 
+/-- The recurrence for `S_n` in the proof of Theorem A of Section 1.2.7: `S_(n+1) = (x+1) S_n + ((x+1)^(n+1) - 1) / (n+1)`. -/
 theorem S_succ (x : ℝ) (n : ℕ) :
     S x (n + 1) = (x + 1) * S x n + ((x + 1) ^ (n + 1) - 1) / (n + 1) := by
   have hn : ((n : ℝ) + 1) ≠ 0 := by positivity
@@ -290,6 +330,7 @@ theorem eq10 (x : ℝ) (hx : x + 1 ≠ 0) (n : ℕ) :
     field_simp
     ring
 
+/-- The term `k = 0` of `S_n` is zero, so the sum may start at `k = 1`. -/
 theorem S_eq_Icc (x : ℝ) (n : ℕ) :
     S x n = ∑ k ∈ Icc 1 n, (n.choose k : ℝ) * x ^ k * (harmonic k : ℝ) := by
   unfold S
