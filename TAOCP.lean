@@ -13,3 +13,4 @@ import TAOCP.V1.S1_2_9
 import TAOCP.Problems
 import TAOCP.Fidelity
 import TAOCP.Solutions
+import TAOCP.MIX
