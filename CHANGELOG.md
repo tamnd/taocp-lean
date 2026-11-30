@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.2 - 2026-12-01
+
 ### Added
 
 - `TAOCP/Solutions.lean` and one file for each section from 1.2.1 to 1.2.6, which import the solution files of the section (spec 06.8). `TAOCP.lean` imports them.
