@@ -6,6 +6,8 @@ import TAOCP.Fidelity.S1_2_1
 import TAOCP.Fidelity.S1_2_2
 import TAOCP.Fidelity.S1_2_3
 import TAOCP.Fidelity.S1_2_4
+import TAOCP.Fidelity.S1_2_5
+import TAOCP.Fidelity.S1_2_7
 
 /-!
 # The fidelity checks

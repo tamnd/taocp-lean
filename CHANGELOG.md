@@ -7,6 +7,14 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - `TAOCP/MIX/Logic`: STJ with the field `(0:2)` as a record update (`State.exec_stj_addr`, from `Word.store_zero_two`), and the rule `Triple.code_pre` for code that the precondition puts in memory, such as the return jump that a subroutine stores before it runs.
+
+## v0.0.5 - 2026-12-01
+
+### Added
+
+- Statements of the 25 exercises of Section 1.2.7 (harmonic numbers) in `TAOCP/Problems/S1_2_7/`, with the fidelity checks in `TAOCP/Fidelity/S1_2_7.lean` and the records in `fidelity/S1_2.yaml`.
+- Statements of the 25 exercises of Section 1.2.5 (factorials) in `TAOCP/Problems/S1_2_5/`, with the fidelity checks in `TAOCP/Fidelity/S1_2_5.lean` and the records in `fidelity/S1_2.yaml`.
+- `TAOCP/MIX/Assembler/Syntax.lean`: the `mixal NAME where` block, which parses MIXAL lines (`LABEL OP A,I(F)`, expressions, W-values, literal `=...=`, `ALF "..."`, local symbols as `«2H»`, `«2B»`, `«2F»`, and `*`) into a `Source`, runs the passes for byte size 64 and reports errors at the line. Checks in `SyntaxTests.lean` with own programs: sum of an array, maximum search, literals, local symbols, fields, and errors.
 - `TAOCP/MIX/Logic/Example.lean`: a worked example of the MIX program logic, a program of our own that finds the largest of `n` words and its last place. `maxSpec` proves it correct with the exact time `6 n + 3 A` from entry to the HLT, where `A` is the number of changes of the maximum, and `maxHalts` gives the halted state after `6 n + 3 A + 1` units, for every byte size.
 - `TAOCP/MIX/Logic/Simulation.lean`: the cost of a run of a computational method as a sum of step times, its form as a sum of step counts (`cost_eq_sum_visits`, `cost_steps_eq_sum_count`), and the simulation lemma: if each block of MIX code does some steps of the method with their time, the code goes from an input to the output with the cost of the whole computation.
 - `TAOCP/MIX/Logic/Hoare.lean` and `Common.lean`: Hoare triples with exact time for MIX code, `Triple c W P e t x Q`, with the rules for sequencing, one instruction, jumps, conditional jumps, a loop with an invariant and a variant (the times of the iterations are summed), consequence, cases, existentials and a frame rule, each proved sound with respect to `State.run`; the proof system `Derives` with `Derives.sound`; `Triple.halts` for an exit at HLT; short forms for ENTi, INCi, DECi, LDA and CMPA.
@@ -20,11 +28,13 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- `TAOCP/V1/S1_2_11.lean`: Eq. (10) of Section 1.2.11.1 was stated in the reverse direction; it now says that a quantity `O(f(n) g(n))` is `f(n)` times a quantity `O(g(n))`, and the old statement is kept as `eq10_rev`. Eqs. (12) and (13) are now stated for complex `z` (the real forms are `eq12_real` and `eq13_real`). Added Eqs. (11) and (14) of Section 1.2.11.1, Eq. (4) and the leading term of Stirling's formula (19) of Section 1.2.11.2, and `B_m(1) = B_m` in `bernoulli_poly_zero_one`; the module docstring lists the items left out.
 - `TAOCP/V1/S1_2_10.lean`: the model of Algorithm M is checked against the book. Added the general Eqs. (2) and (3) for a generating function, Eqs. (2) and (3) for the count of Algorithm M (mean `H_n - 1`, variance `H_n - H_n^(2)`), the product form (8), Eqs. (17) and (20), and the tail bounds (24) and (25); the docstrings now say which statements are partial.
 - `TAOCP/V1/S1_2_9.lean`: the sum `hh` is Eq. (35), not Eq. (33); Eq. (33) is now stated as a sum over exponent vectors. Added operation D, Eq. (19) for a real exponent and Eq. (25), and the module docstring now lists the partial forms and the items left out.
 - `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
 - `TAOCP/V1/S1_2_1.lean`: the assertion of Algorithm E now names the assertions A1 to A6 of Fig. 4. Added Eqs. (1) and (4), the method of inductive assertions, and the proof that Algorithm E is an algorithm that is valid for every input state. Docstrings now give each item its book number.
 - `TAOCP/V1/S1_2_2.lean`: added Eqs. (2) and (3), the integer form of Eq. (5), the uniqueness of roots with Eq. (6) as a definition, Eq. (7) with the decimal bounds, the powers with base below 1, and Eq. (19) in the book's form. The digit count lemmas no longer claim to be items of the section.
+- `TAOCP/V1/S1_2_3.lean`: Eqs. (13) to (15) now cite Examples 2 to 4, not 1 to 3, and the module names the four rules (a) to (d). Added Example 1, Eqs. (16), (18) and (20), Eq. (5) with the book's condition on `p`, Eq. (17) over all integers, and rules (b), (c) and (d) for products. Removed a stray `DecidableEq ℤ` argument of `eq11`.
 
 ## v0.0.4 - 2026-12-01
 
