@@ -46,6 +46,8 @@ skipped:
     reason: The question asks for the inverse of the matrix of exercise 37. It is stated with exercises 43 to 45 in a later pull request.
   - id: "1.2.3-41"
     reason: The question asks for the inverse of the matrix of exercise 38. It is stated with exercises 43 to 45 in a later pull request.
+  - id: "1.2.4-24"
+    reason: The question asks how far the laws of the section hold for real numbers. The answer is a discussion, not one statement. The laws for real numbers are stated in a later pull request.
 items:
   - id: "1.2.1-1"
     kind: K1
@@ -595,3 +597,157 @@ items:
     F2: ex11_f2, a proof of the statement.
     F3: n/a, the local copy has no answer page for this section.
     F4: the answer is equality.
+  - id: "1.2.4-12"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex12.statement
+    F1: no hypothesis.
+    F2: ex12_f2
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is the set of all integers.
+  - id: "1.2.4-13"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex13.statement
+    F1: no hypothesis.
+    F2: ex13_f2
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is a set of two integers.
+  - id: "1.2.4-14"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex14.statement
+    F1: x = 8 is in range.
+    F2: ex14_f2
+    F3: n/a, the local copy has no answer page for this section. ex14_f2 checks the value.
+    F4: the answer is one integer.
+  - id: "1.2.4-15"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex15.statement
+    F1: every x, y and z are allowed.
+    F2: ex15_f2, in ℚ.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-16"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex16.statement
+    F1: x = z = 0 and y = 1 are in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-17"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex17.statement
+    F1: every modulus is allowed.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-18"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex18.statement
+    F1: r = 2, s = 3 and a = b are in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-19"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex19.statement
+    F1: n = m = 1 is in range.
+    F2: ex19_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-20"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex20.statement
+    F1: m = 2, a = b = 1 and x = y are in range.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-21"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex21.statement
+    F1: ex21_f1, n = 12.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-22"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex22.statement
+    F1: n/a, the statement is an existence claim.
+    F2: ex22_f2, a proof of the statement.
+    F3: n/a, the statement asks for any example.
+    F4: n/a
+  - id: "1.2.4-23"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex23.statement
+    F1: n/a, the statement is an existence claim.
+    F2: ex23_f2, a proof of the statement.
+    F3: n/a, the statement asks for any example.
+    F4: n/a
+  - id: "1.2.4-25"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex25.statement
+    F1: p = 2 is in range.
+    F2: ex25_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-26"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex26.statement
+    F1: p = 3 is in range.
+    F2: ex26_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-27"
+    kind: K1, K3
+    name: TAOCP.S1_2_4.Ex27.statement
+    F1: p = 2 and e = 1 are in range.
+    F2: ex27_f2
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.4-28"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex28.statement
+    F1: m = 1 and a = 1 are in range.
+    F2: ex28_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-29"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex29.statement
+    F1: every c is allowed.
+    F2: n/a, the functions have real values.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-30"
+    kind: K1, K3
+    name: TAOCP.S1_2_4.Ex30.statement
+    F1: no hypothesis.
+    F2: ex30_f2, the first part on small pairs.
+    F3: n/a, the local copy has no answer page for this section. The value is 10^6 (1/2) (4/5).
+    F4: the answer is one number.
+  - id: "1.2.4-31"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex31.statement
+    F1: f = 1 is multiplicative, so the hypothesis has a model.
+    F2: n/a
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-32"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex32.statement
+    F1: n = 1 is in range.
+    F2: ex32_f2, in ℕ.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-33"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex33.statement
+    F1: every m and n are allowed.
+    F2: ex33_f2
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.4-34"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex34.statement
+    F1: b = 2 is in range.
+    F2: ex34_f2, a value of b that is not in the answer.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is the set of the natural numbers in ℝ.
