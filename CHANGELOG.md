@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.5 - 2026-12-01
+
 ### Added
 
 - Statements of the 25 exercises of Section 1.2.7 (harmonic numbers) in `TAOCP/Problems/S1_2_7/`, with the fidelity checks in `TAOCP/Fidelity/S1_2_7.lean` and the records in `fidelity/S1_2.yaml`.
