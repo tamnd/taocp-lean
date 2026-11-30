@@ -26,3 +26,12 @@ import TAOCP.Problems.S1_2_6.Ex22
 import TAOCP.Problems.S1_2_6.Ex23
 import TAOCP.Problems.S1_2_6.Ex24
 import TAOCP.Problems.S1_2_6.Ex25
+import TAOCP.Problems.S1_2_6.Ex26
+import TAOCP.Problems.S1_2_6.Ex27
+import TAOCP.Problems.S1_2_6.Ex28
+import TAOCP.Problems.S1_2_6.Ex29
+import TAOCP.Problems.S1_2_6.Ex30
+import TAOCP.Problems.S1_2_6.Ex31
+import TAOCP.Problems.S1_2_6.Ex32
+import TAOCP.Problems.S1_2_6.Ex33
+import TAOCP.Problems.S1_2_6.Ex34
