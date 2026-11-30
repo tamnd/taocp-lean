@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- `TAOCP/V1/S1_2_3.lean`: Eqs. (13) to (15) now cite Examples 2 to 4, not 1 to 3, and the module names the four rules (a) to (d). Added Example 1, Eqs. (16), (18) and (20), Eq. (5) with the book's condition on `p`, Eq. (17) over all integers, and rules (b), (c) and (d) for products. Removed a stray `DecidableEq ℤ` argument of `eq11`.
+
 ## v0.0.4 - 2026-12-01
 
 ### Added
