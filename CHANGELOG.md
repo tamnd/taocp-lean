@@ -4,8 +4,15 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
+
+## v0.0.4 - 2026-12-01
+
 ### Added
 
+- Solutions of exercises 1.2.3-1, 1.2.3-6, 1.2.3-7, 1.2.3-8, 1.2.3-11, 1.2.3-12, 1.2.3-13, 1.2.3-14, 1.2.3-19 and 1.2.3-25 in `TAOCP/Solutions/S1_2_3`.
 - `TAOCP/MIX/Instr.lean`, `Timing.lean`, `Ops.lean`, `Semantics.lean`, `Examples.lean`: the instruction format, the times of the table of Section 1.3.1, word level arithmetic, and a one-step function for all instructions except input and output, with example programs.
 - Solutions of exercises 1.2.3-17, 1.2.3-20, 1.2.3-24, 1.2.3-28, 1.2.3-30 and 1.2.3-32 in `TAOCP/Solutions/S1_2_3`.
 - `TAOCP/MIX/Machine.lean`: the state of the MIX machine (registers, toggle, indicator, 4000 words, program counter, clock, status), the faults for undefined cases, and programs as a memory image with a start address.
@@ -13,6 +20,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Solutions of exercises 1.2.3-2, 1.2.3-4, 1.2.3-5, 1.2.3-15 and 1.2.3-16 in `TAOCP/Solutions/S1_2_3`.
 - Solutions of exercises 1.2.2-19 to 1.2.2-23, 1.2.2-29 and 1.2.2-30 in `TAOCP/Solutions/S1_2_2`.
 - Solutions of exercises 1.2.2-11 to 1.2.2-18 in `TAOCP/Solutions/S1_2_2`.
+- `TAOCP/V1/S1_2_11.lean`: the O-notation facts (1) to (10), (12), (13), (18) to (21) of Section 1.2.11.1, Euler's summation formula (2) and (3) with the Bernoulli number facts (5) to (9) of Section 1.2.11.2, and the sums `P`, `Q`, `R` with the identity (4) of Section 1.2.11.3.
 - `TAOCP/V1/S1_2_10.lean`: the analysis of Algorithm M in Section 1.2.10: the count of permutations by the number of changes of the maximum, the probabilities (4), (5) and (9), the generating function (7), mean and variance (12), (13), (14), (16), Theorem A, and the coin and uniform examples (18), (19), (22).
 - `TAOCP/V1/S1_2_9.lean`: the operations on generating functions of Section 1.2.9 (Eqs. (2) to (8), (11) to (20)), the series (22) to (24), (26) to (29) with Stirling numbers and Bernoulli numbers, and the complete homogeneous sums with the recurrence (39).
 - Solutions of exercises 1.2.1-15 and 1.2.2-1 to 1.2.2-10 in `TAOCP/Solutions`.
@@ -31,7 +39,6 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
-- `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u. Conflict markers removed from this file.
 - `TAOCP/V1/S1_2_7.lean`: an audit against the book. Eq. (7) now gives all four zeta values of the book, `ζ(6)` and `ζ(8)` included, with `B_6` and `B_8` proved. `S_succ` and `S_eq_Icc` have docstrings, and the docstrings of Eqs. (3) to (5) now say that (3) is only a weak form and that (4) and (5) cover natural `r ≥ 2`.
 - `TAOCP/V1/S1_2_6.lean`: an audit against the book. `binom_nat` has a docstring, Eq. (13) explains its subtraction on `ℕ`, and the docstrings of Eqs. (15) and (18) say what they leave out. Added Eq. (2) with its example, Eq. (15) for real `r` and `|x| < 1`, Eqs. (37), (38), (41) to (46) and (48) to (50).
 - `TAOCP/V1/S1_2_5.lean`: an audit against the book. Eq. (13) now holds for every real `x` that is not a negative integer, as in the book, instead of only `x > 0`. Eqs. (1) and (3) are added, and so is the step `eq8_step` of the proof of Eq. (8). The docstrings of Eqs. (8), (15) and (16) now explain the division on `ℕ` and the values Lean gives at the poles, and the docstring of the example after Eq. (8) is reworded.
