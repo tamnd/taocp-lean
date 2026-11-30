@@ -1,0 +1,12 @@
+/-
+Copyright (c) 2026 The taocp authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import TAOCP.Solutions.S1_2_1
+import TAOCP.Solutions.S1_2_2
+import TAOCP.Solutions.S1_2_3
+import TAOCP.Solutions.S1_2_4
+import TAOCP.Solutions.S1_2_5
+import TAOCP.Solutions.S1_2_6
+
+/-! # The solutions, one file for each solved exercise (spec 06.8) -/
