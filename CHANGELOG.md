@@ -7,13 +7,18 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Solution of exercise 1.2.3-38 (Cauchy's determinant) in `TAOCP/Solutions/S1_2_3/Ex38.lean`, by induction on the size with one row operation and one column operation per step.
+- `TAOCP/MIX/Assembler/Pass.lean`: the two passes of the MIXAL assembler as functions on a list of lines (`assemble`): location counter, `EQU`, `ORIG`, `CON`, `ALF`, `END`, future references, local symbols, literal constants after the program, and errors with the line index. Checks in `PassTests.lean` for the byte sizes 64 and 100, including a run of an assembled program.
+- `TAOCP/MIX/Assembler/Expr.lean`: the data of a MIXAL line, expressions evaluated from left to right (`+ - * / // :`), and the symbol table with local symbols `nH`, `nB`, `nF`, with checks by `decide`.
 - Solutions of exercises 1.2.3-27, 1.2.3-31, 1.2.3-33, 1.2.3-34, 1.2.3-36, 1.2.3-37, 1.2.3-39 and 1.2.3-42 in `TAOCP/Solutions/S1_2_3`.
 - Solutions of exercises 1.2.3-1, 1.2.3-6, 1.2.3-7, 1.2.3-8, 1.2.3-11, 1.2.3-12, 1.2.3-13, 1.2.3-14, 1.2.3-19 and 1.2.3-25 in `TAOCP/Solutions/S1_2_3`.
 - `TAOCP/MIX/Examples.lean`: checks of single instructions by `decide`: MOVE (with overlap and with `F = 0`), CMPA and CMP1 on fields and on minus zero, the jumps taken and not taken with rJ (JMP, JSJ, JL, JNE, JLE, JOV, JNOV, JAZ, JAP, JANN, J1P, J1N), STJ, ENTA and ENN with `M = 0`, ADD with a zero sum, LDAN of a field without the sign, LD1 of a word that does not fit, and instruction encode and decode round trips.
 
 ### Fixed
 
+- `TAOCP/V1/S1_2_10.lean`: the model of Algorithm M is checked against the book. Added the general Eqs. (2) and (3) for a generating function, Eqs. (2) and (3) for the count of Algorithm M (mean `H_n - 1`, variance `H_n - H_n^(2)`), the product form (8), Eqs. (17) and (20), and the tail bounds (24) and (25); the docstrings now say which statements are partial.
+- `TAOCP/V1/S1_2_9.lean`: the sum `hh` is Eq. (35), not Eq. (33); Eq. (33) is now stated as a sum over exponent vectors. Added operation D, Eq. (19) for a real exponent and Eq. (25), and the module docstring now lists the partial forms and the items left out.
 - `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
+- `TAOCP/V1/S1_2_1.lean`: the assertion of Algorithm E now names the assertions A1 to A6 of Fig. 4. Added Eqs. (1) and (4), the method of inductive assertions, and the proof that Algorithm E is an algorithm that is valid for every input state. Docstrings now give each item its book number.
 
 ## v0.0.4 - 2026-12-01
 

@@ -15,18 +15,21 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Int.GCD
 
 /-!
-# Section 1.2.1: Algorithm E, the extended form
+# Section 1.2.1: Mathematical induction
 
-Section 1.2.1 extends Euclid's algorithm. For positive integers `m` and `n` it finds `d = gcd(m, n)` and integers `a` and `b` with `am + bn = d`. The variables are `a'`, `a`, `b'`, `b`, `c`, `d`, `q` and `r`. The steps are:
+This file states the items of Section 1.2.1.
 
-* E1 (start): `a' ← 1`, `b ← 1`, `a ← 0`, `b' ← 0`, `c ← m`, `d ← n`;
-* E2 (divide): `q` and `r` get the quotient and the remainder of `c` divided by `d`;
-* E3 (test): if `r = 0`, stop; then `am + bn = d`;
-* E4 (next): `c ← d`, `d ← r`, and the pairs `(a', a)` and `(b', b)` become `(a, a' - qa)` and `(b, b' - qb)`; go back to E2.
+* `principleOfInduction` is the method of steps (a) and (b), and `inductionFromOne` is the form with no separate base case.
+* Eqs. (1) and (2) are the sums of odd numbers. Eqs. (3), (4) and (5) are the bound `F_n ≤ φ ^ (n - 1)` and the two facts that its proof uses.
+* Algorithm E is the extended form of Euclid's algorithm. For positive integers `m` and `n` it finds `d = gcd(m, n)` and integers `a` and `b` with `am + bn = d`. The steps are:
+  * E1 (start): `a' ← 1`, `b ← 1`, `a ← 0`, `b' ← 0`, `c ← m`, `d ← n`;
+  * E2 (divide): `q` and `r` get the quotient and the remainder of `c` divided by `d`;
+  * E3 (test): if `r = 0`, stop; then `am + bn = d`;
+  * E4 (next): `c ← d`, `d ← r`, and the pairs `(a', a)` and `(b', b)` become `(a, a' - qa)` and `(b, b' - qb)`; go back to E2.
 
-The book proves the algorithm with the assertions of its Fig. 4. Eqs. (6) are the two equations `a'm + b'n = c` and `am + bn = d`. This file writes the algorithm in step format, with the label `done` for the output states.
+  The algorithm is in step format, with the label `done` for the output states. Eqs. (6) are the two equations `a'm + b'n = c` and `am + bn = d`. `AlgInv` gives the assertions of Fig. 4 at each label, `algInv_step` is condition (7) for each box, and `inductiveAssertions` is the induction on the number of steps that turns (7) into a proof for every computation.
+* `WellOrdering` and `wellOrdering_induction` are the generalization to well-ordered sets.
 -/
-
 namespace TAOCP.S1_2_1
 
 /-- The step labels of the extended Algorithm E, and `done` for the output states. -/
@@ -78,6 +81,7 @@ def algorithmE : CompMethod where
     subst h
     rfl
 
+/-- The step function of `algorithmE` is `step`. -/
 theorem algorithmE_f : algorithmE.f = step := rfl
 
 /-- The book's example `m = 1769`, `n = 551`: the algorithm stops with `d = 29`, `a = 5` and `b = -16`. -/
@@ -89,7 +93,7 @@ example : (step^[20] (start 1769 551)).2.d = 29 ∧ (step^[20] (start 1769 551))
 def Eq6 (s : Store) : Prop :=
   s.a' * s.m + s.b' * s.n = s.c ∧ s.a * s.m + s.b * s.n = s.d
 
-/-- The assertion that holds at each label of Algorithm E, for the inputs `m` and `n`. At E1 only the inputs are known. From E2 on, Eqs. (6) hold and `gcd c d` is `gcd m n`. At E3 and E4 the step E2 has set `q` and `r`. At E4 the remainder is not zero. At the output, `d` is the gcd. -/
+/-- The assertions of Fig. 4 in Section 1.2.1, at each label of Algorithm E, for the inputs `m` and `n`. Before E1 it is A1, without the condition `m > 0`, which the proof does not need. Before E2 it is A6: Eqs. (6) hold, `d > 0`, and `gcd c d` is `gcd m n`. The book's A2 holds the first time and implies A6. Before E3 it is A3, where `q = c / d` and `r = c % d` say `c = qd + r` and `0 ≤ r < d`. Before E4 it is A5, which adds `r ≠ 0`. At the output it is A4: `am + bn = d = gcd m n`. -/
 def AlgInv (m n : ℕ) : Label × Store → Prop
   | (.E1, s) => s.m = m ∧ s.n = n ∧ 0 < n
   | (.E2, s) => s.m = m ∧ s.n = n ∧ Eq6 s ∧ 0 < s.d ∧ Nat.gcd s.c s.d = Nat.gcd m n
@@ -99,7 +103,7 @@ def AlgInv (m n : ℕ) : Label × Store → Prop
       s.q = s.c / s.d ∧ s.r = s.c % s.d ∧ s.r ≠ 0
   | (.done, s) => s.m = m ∧ s.n = n ∧ Eq6 s ∧ s.d = Nat.gcd m n
 
-/-- One step of Algorithm E keeps the assertions of Fig. 4 true. -/
+/-- Condition (7) of Section 1.2.1 for Algorithm E: if the assertion of Fig. 4 on the arrow into a box holds, the assertion on the arrow out of it holds after the step. -/
 theorem algInv_step (m n : ℕ) : ∀ x : Label × Store, AlgInv m n x → AlgInv m n (step x) := by
   rintro ⟨l, s⟩ h
   cases l with
@@ -137,6 +141,14 @@ theorem algInv_step (m n : ℕ) : ∀ x : Label × Store, AlgInv m n x → AlgIn
       rw [← h5, h7, Nat.gcd_comm s.d (s.c % s.d), ← Nat.gcd_rec, Nat.gcd_comm]
   | done => exact h
 
+/-- From any state where the assertions hold, they hold at every later step. -/
+theorem algInv_iterate_of (m n : ℕ) (x : Label × Store) (hx : AlgInv m n x) :
+    ∀ k : ℕ, AlgInv m n (step^[k] x) := by
+  intro k
+  induction k with
+  | zero => exact hx
+  | succ k ih => rw [Function.iterate_succ_apply']; exact algInv_step m n _ ih
+
 /-- Algorithm E on inputs `m` and `n > 0` keeps the assertions at every step. -/
 theorem algInv_iterate (m n : ℕ) (hn : 0 < n) :
     ∀ k : ℕ, AlgInv m n (step^[k] (start m n)) := by
@@ -158,7 +170,7 @@ theorem eq6_invariant (m n : ℕ) (hn : 0 < n) (k : ℕ)
   | E4 => exact h.2.2.1
   | done => exact h.2.2.1
 
-/-- A measure that goes down at each step of Algorithm E after E1. -/
+/-- A measure that goes down at each step of Algorithm E after E1. It is the proof of termination that the book handles apart from the assertions. -/
 def phi : Label × Store → ℕ
   | (.E1, _) => 0
   | (.E2, s) => 4 * s.d + 3
@@ -166,6 +178,7 @@ def phi : Label × Store → ℕ
   | (.E4, s) => 4 * s.d + 1
   | (.done, s) => 4 * s.d
 
+/-- The measure `phi` goes down at each step that is not E1 and does not start at an output. -/
 theorem phi_step_lt (m n : ℕ) : ∀ x : Label × Store, AlgInv m n x → x.1 ≠ Label.E1 →
     x.1 ≠ Label.done → phi (step x) < phi x := by
   rintro ⟨l, s⟩ h h1 h2
@@ -185,8 +198,9 @@ theorem phi_step_lt (m n : ℕ) : ∀ x : Label × Store, AlgInv m n x → x.1 �
     omega
   | done => exact absurd rfl h2
 
-/-- Algorithm E stops for every input `m` and `n > 0`. -/
-theorem algorithmE_halts (m n : ℕ) (hn : 0 < n) : ∃ k, (step^[k] (start m n)).1 = Label.done := by
+/-- From any state where the assertions of Fig. 4 hold, Algorithm E reaches an output. -/
+theorem halts_of_algInv (m n : ℕ) (x : Label × Store) (hx : AlgInv m n x) :
+    ∃ k, (step^[k] x).1 = Label.done := by
   have key : ∀ N : ℕ, ∀ x : Label × Store, phi x < N → AlgInv m n x → x.1 ≠ Label.E1 →
       ∃ k, (step^[k] x).1 = Label.done := by
     intro N
@@ -199,13 +213,23 @@ theorem algorithmE_halts (m n : ℕ) (hn : 0 < n) : ∃ k, (step^[k] (start m n)
       · have hlt := phi_step_lt m n x hI hne hd
         have hne' : (step x).1 ≠ Label.E1 := by
           obtain ⟨l, s⟩ := x
-          cases l <;> simp [step] <;> split_ifs <;> simp
+          cases l <;> simp [step]; split_ifs <;> simp
         obtain ⟨k, hk⟩ := ih (step x) (by omega) (algInv_step m n x hI) hne'
         exact ⟨k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
-  have h1 : AlgInv m n (step (start m n)) := algInv_step m n _ (algInv_iterate m n hn 0)
-  obtain ⟨k, hk⟩ := key (phi (step (start m n)) + 1) (step (start m n)) (Nat.lt_succ_self _) h1
-    (by simp [step, start])
-  exact ⟨k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
+  by_cases h1 : x.1 = Label.E1
+  · have hne : (step x).1 ≠ Label.E1 := by
+      obtain ⟨l, s⟩ := x
+      simp only at h1
+      subst h1
+      simp [step]
+    obtain ⟨k, hk⟩ := key (phi (step x) + 1) (step x) (Nat.lt_succ_self _)
+      (algInv_step m n x hx) hne
+    exact ⟨k + 1, by rw [Function.iterate_succ_apply]; exact hk⟩
+  · exact key (phi x + 1) x (Nat.lt_succ_self _) hx h1
+
+/-- Algorithm E stops for every input `m` and `n > 0`. -/
+theorem algorithmE_halts (m n : ℕ) (hn : 0 < n) : ∃ k, (step^[k] (start m n)).1 = Label.done :=
+  halts_of_algInv m n _ ⟨rfl, rfl, hn⟩
 
 /-- Algorithm E of Section 1.2.1: when it stops, `a m + b n` is the gcd of `m` and `n`, and `d` is the gcd. -/
 theorem algorithmE_correct (m n : ℕ) (hn : 0 < n) (k : ℕ)
@@ -223,6 +247,46 @@ theorem algorithmE_correct (m n : ℕ) (hn : 0 < n) (k : ℕ)
   rw [h1, h2] at this
   simp only
   rw [this, h4]
+
+/-- Algorithm E of Section 1.2.1 is an algorithm in the sense of Section 1.1, and it is valid. From every input state, with any values in the other variables, the computation reaches an output, and there `d = gcd(m, n)` and `am + bn = d`. -/
+theorem algorithmE_valid : algorithmE.IsAlgorithm ∧
+    ∀ x ∈ algorithmE.I, ∀ k, algorithmE.f^[k] x ∈ algorithmE.Ω →
+      (algorithmE.f^[k] x).2.d = Nat.gcd x.2.m x.2.n ∧
+        (algorithmE.f^[k] x).2.a * x.2.m + (algorithmE.f^[k] x).2.b * x.2.n =
+          (Nat.gcd x.2.m x.2.n : ℤ) := by
+  have hI : ∀ x ∈ algorithmE.I, AlgInv x.2.m x.2.n x := by
+    rintro ⟨l, s⟩ ⟨hl, _, hn⟩
+    simp only at hl
+    subst hl
+    exact ⟨rfl, rfl, hn⟩
+  refine ⟨fun x hx => halts_of_algInv _ _ x (hI x hx), fun x hx k hk => ?_⟩
+  have key : ∀ y : Label × Store, AlgInv x.2.m x.2.n y → y ∈ algorithmE.Ω →
+      y.2.d = Nat.gcd x.2.m x.2.n ∧
+        y.2.a * x.2.m + y.2.b * x.2.n = (Nat.gcd x.2.m x.2.n : ℤ) := by
+    rintro ⟨l, s⟩ h (hl : l = Label.done)
+    subst hl
+    obtain ⟨h1, h2, h3, h4⟩ := h
+    refine ⟨h4, ?_⟩
+    have := h3.2
+    rw [h1, h2] at this
+    show s.a * (x.2.m : ℤ) + s.b * x.2.n = Nat.gcd x.2.m x.2.n
+    rw [this, h4]
+  exact key _ (algInv_iterate_of _ _ x (hI x hx) k) hk
+
+/-- The method of inductive assertions of Section 1.2.1. Condition (7) asks that each step maps a state where the assertion holds to a state where it holds again. If the assertion also holds at each input, then induction on the number of steps shows that it holds at every state of every computation. -/
+theorem inductiveAssertions (M : CompMethod) (A : M.Q → Prop) (hI : ∀ x ∈ M.I, A x)
+    (h7 : ∀ x, A x → A (M.f x)) : ∀ x ∈ M.I, ∀ k, A (M.run x k) := by
+  intro x hx k
+  induction k with
+  | zero => exact hI x hx
+  | succ k ih =>
+    simp only [CompMethod.run] at ih ⊢
+    rw [Function.iterate_succ_apply']
+    exact h7 _ ih
+
+/-- Eqs. (1) of Section 1.2.1: the first five cases of Eq. (2), `1 = 1 ^ 2` up to `1 + 3 + 5 + 7 + 9 = 5 ^ 2`. -/
+theorem eq1 : ∀ n ∈ Finset.Icc 1 5, ∑ k ∈ Finset.range n, (2 * k + 1) = n ^ 2 := by
+  decide
 
 /-- Eq. (2) of Section 1.2.1: the sum of the first `n` odd numbers is `n ^ 2`. -/
 theorem eq2 (n : ℕ) : ∑ k ∈ Finset.range n, (2 * k + 1) = n ^ 2 := by
@@ -258,6 +322,25 @@ theorem eq3 (n : ℕ) (hn : 1 ≤ n) : (Nat.fib n : ℝ) ≤ Real.goldenRatio ^ 
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   simpa using (key m).1
 
+/-- Eq. (4) of Section 1.2.1, the inductive step of the proof of Eq. (3): for `n ≥ 2`, `F_(n+1) = F_(n-1) + F_n`, and this is at most `φ ^ (n - 2) * (1 + φ)`. The subtractions in the indices do not truncate because `n ≥ 2`. -/
+theorem eq4 (n : ℕ) (hn : 2 ≤ n) :
+    (Nat.fib (n + 1) : ℝ) = Nat.fib (n - 1) + Nat.fib n ∧
+      (Nat.fib (n + 1) : ℝ) ≤ Real.goldenRatio ^ (n - 2) * (1 + Real.goldenRatio) := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  have e : (Nat.fib (m + 2 + 1) : ℝ) = Nat.fib (m + 2 - 1) + Nat.fib (m + 2) := by
+    rw [show m + 2 - 1 = m + 1 by omega, show m + 2 + 1 = (m + 1) + 2 by omega, Nat.fib_add_two]
+    push_cast
+    ring
+  refine ⟨e, ?_⟩
+  have h1 := eq3 (m + 1) (by omega)
+  have h2 := eq3 (m + 2) (by omega)
+  rw [show m + 1 - 1 = m by omega] at h1
+  rw [show m + 2 - 1 = m + 1 by omega, pow_succ] at h2
+  rw [e, show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega,
+    show Real.goldenRatio ^ m * (1 + Real.goldenRatio) =
+      Real.goldenRatio ^ m + Real.goldenRatio ^ m * Real.goldenRatio by ring]
+  exact add_le_add h1 h2
+
 /-- The principle of induction of Section 1.2.1: if `P 1` holds, and `P (n + 1)` follows from `P 1` up to `P n` for each `n ≥ 1`, then `P n` holds for all `n ≥ 1`. -/
 theorem principleOfInduction (P : ℕ → Prop) (ha : P 1)
     (hb : ∀ n, 1 ≤ n → (∀ k, 1 ≤ k → k ≤ n → P k) → P (n + 1)) : ∀ n, 1 ≤ n → P n := by
@@ -277,13 +360,13 @@ theorem inductionFromOne (P : ℕ → Prop)
   induction n using Nat.strong_induction_on with
   | _ n ih => exact h n hn fun k hk hkn => ih k hkn hk
 
-/-- A well-ordering of a set, as defined in the exercises of Section 1.2.1: the relation is transitive, any two elements satisfy exactly one of `x < y`, `x = y`, `y < x`, and every nonempty subset has a least element. -/
+/-- A well-ordering of a set, as defined in exercise 15 of Section 1.2.1: the relation is transitive, any two elements satisfy exactly one of `x < y`, `x = y`, `y < x`, and every nonempty subset has a least element. -/
 def WellOrdering {S : Type*} (r : S → S → Prop) : Prop :=
   (∀ x y z, r x y → r y z → r x z) ∧
   (∀ x y, (r x y ∧ x ≠ y ∧ ¬ r y x) ∨ (¬ r x y ∧ x = y ∧ ¬ r y x) ∨ (¬ r x y ∧ x ≠ y ∧ r y x)) ∧
   (∀ A : Set S, A.Nonempty → ∃ x ∈ A, ∀ y ∈ A, r x y ∨ x = y)
 
-/-- The positive integers are well-ordered by `<`. -/
+/-- The order `<` is a well-ordering of the positive integers, the first example of exercise 15 of Section 1.2.1. -/
 theorem wellOrdering_posInt : WellOrdering (fun x y : {n : ℕ // 1 ≤ n} => x < y) := by
   refine ⟨fun x y z => lt_trans, fun x y => ?_, fun A hA => ?_⟩
   · rcases lt_trichotomy x y with h | h | h
@@ -293,7 +376,7 @@ theorem wellOrdering_posInt : WellOrdering (fun x y : {n : ℕ // 1 ≤ n} => x 
   · obtain ⟨a, ha, hmin⟩ := wellFounded_lt.has_min A hA
     exact ⟨a, ha, fun y hy => (not_lt.mp (hmin y hy)).lt_or_eq⟩
 
-/-- Induction over a well-ordered set, the generalization promised in Section 1.2.1: if `P x` follows from `P y` for all `y` before `x`, then `P x` holds for every `x`. -/
+/-- Induction over a well-ordered set, the generalized induction of exercise 15 of Section 1.2.1: if `P x` follows from `P y` for all `y` before `x`, then `P x` holds for every `x`. -/
 theorem wellOrdering_induction {S : Type*} {r : S → S → Prop} (hw : WellOrdering r)
     (P : S → Prop) (step : ∀ x, (∀ y, r y x → P y) → P x) : ∀ x, P x := by
   by_contra hcon
