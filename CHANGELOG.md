@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- `TAOCP/MIX/Examples.lean`: checks of single instructions by `decide`: MOVE (with overlap and with `F = 0`), CMPA and CMP1 on fields and on minus zero, the jumps taken and not taken with rJ (JMP, JSJ, JL, JNE, JLE, JOV, JNOV, JAZ, JAP, JANN, J1P, J1N), STJ, ENTA and ENN with `M = 0`, ADD with a zero sum, LDAN of a field without the sign, LD1 of a word that does not fit, and instruction encode and decode round trips.
+
 ### Fixed
 
 - `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
