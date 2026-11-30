@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.4 - 2026-12-01
+
 ### Added
 
 - `TAOCP/MIX/Instr.lean`, `Timing.lean`, `Ops.lean`, `Semantics.lean`, `Examples.lean`: the instruction format, the times of the table of Section 1.3.1, word level arithmetic, and a one-step function for all instructions except input and output, with example programs.
