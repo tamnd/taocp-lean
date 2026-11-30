@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/MIX/Machine.lean`: the state of the MIX machine (registers, toggle, indicator, 4000 words, program counter, clock, status), the faults for undefined cases, and programs as a memory image with a start address.
 <<<<<<< HEAD
 - `TAOCP/MIX/Word.lean` and `TAOCP/MIX/Field.lean`: MIX words for any byte size from 64 to 100, field specifications, and the load and store of a field with their basic lemmas.
 =======
