@@ -16,10 +16,13 @@ Undefined cases of the book are explicit. A case that has no defined result stop
 * the field `F` is not a field specification `(L:R)` where one is needed;
 * a value does not fit in an index register (LDi, INCi, DECi, MOVE) and the register would be changed;
 * a shift count is negative;
-* the operation code, with its `F`, is not a MIX instruction. This includes the floating point operations `(0:6)`, which are not modelled.
+* the operation code, with its `F`, is not a MIX instruction;
+* the floating point operations, with `F = 6` on ADD, SUB, MUL, DIV and CMPA. They stop with `Fault.field`, because the model does not run them;
 * the input and output instructions, which are not modelled yet.
 
-One undefined case does not stop the machine: DIV with a zero divisor or with `|rA| ≥ |V|`. Then the overflow toggle is on and rA and rX do not change.
+One undefined case does not stop the machine: DIV with a zero divisor or with `|rA| ≥ |V|`. The book turns the overflow toggle on and leaves rA and rX undefined. The model turns the toggle on and leaves rA and rX unchanged. This is a choice of the model, not a rule of the book, so a proof about a program must not use the values of rA and rX after such a DIV.
+
+NUM sets the overflow toggle when the number does not fit in five bytes. The book says only that overflow is possible there. The model reads this as the toggle going on, as it does for ADD.
 -/
 
 namespace TAOCP.MIX

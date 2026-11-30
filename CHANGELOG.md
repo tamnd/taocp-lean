@@ -4,8 +4,15 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Solutions of exercises 1.2.3-27, 1.2.3-31, 1.2.3-33, 1.2.3-34, 1.2.3-36, 1.2.3-37, 1.2.3-39 and 1.2.3-42 in `TAOCP/Solutions/S1_2_3`.
+- Solutions of exercises 1.2.3-1, 1.2.3-6, 1.2.3-7, 1.2.3-8, 1.2.3-11, 1.2.3-12, 1.2.3-13, 1.2.3-14, 1.2.3-19 and 1.2.3-25 in `TAOCP/Solutions/S1_2_3`.
+- `TAOCP/MIX/Examples.lean`: checks of single instructions by `decide`: MOVE (with overlap and with `F = 0`), CMPA and CMP1 on fields and on minus zero, the jumps taken and not taken with rJ (JMP, JSJ, JL, JNE, JLE, JOV, JNOV, JAZ, JAP, JANN, J1P, J1N), STJ, ENTA and ENN with `M = 0`, ADD with a zero sum, LDAN of a field without the sign, LD1 of a word that does not fit, and instruction encode and decode round trips.
+
 ### Fixed
 
+- `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
 - `TAOCP/V1/S1_2_1.lean`: the assertion of Algorithm E now names the assertions A1 to A6 of Fig. 4. Added Eqs. (1) and (4), the method of inductive assertions, and the proof that Algorithm E is an algorithm that is valid for every input state. Docstrings now give each item its book number.
 
 ## v0.0.4 - 2026-12-01
