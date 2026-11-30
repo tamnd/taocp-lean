@@ -68,6 +68,11 @@ The subtraction `i - origin` is only used when `origin ≤ i`. -/
 def Mem.ofList [NeZero b] (origin : ℕ) (ws : List (Word b)) : Mem b :=
   fun i => if origin ≤ i.val then ws.getD (i.val - origin) Word.zero else Word.zero
 
+/-- The memory `m` with the words of `ws` written from the cell `origin` on. The subtraction
+`i - origin` is only used when `origin ≤ i`. -/
+def Mem.patch (m : Mem b) (origin : ℕ) (ws : List (Word b)) : Mem b :=
+  fun i => if origin ≤ i.val ∧ i.val < origin + ws.length then ws.getD (i.val - origin) (m i) else m i
+
 /-- A program: a memory image and the address of its first instruction. -/
 structure Program (b : ℕ) where
   /-- The memory before the program runs. -/

@@ -5,6 +5,11 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 import TAOCP.MIX.Word
 import TAOCP.MIX.Field
 import TAOCP.MIX.Machine
+import TAOCP.MIX.Instr
+import TAOCP.MIX.Timing
+import TAOCP.MIX.Ops
+import TAOCP.MIX.Semantics
+import TAOCP.MIX.Examples
 
 /-!
 # The MIX machine
