@@ -39,11 +39,11 @@ decreasing_by exact Nat.mod_lt _ (Nat.pos_of_ne_zero h)
 
 theorem euclidSteps_of_mod_eq_zero {m n : ℕ} (hn : 0 < n) (h : m % n = 0) :
     euclidSteps m n = 1 := by
-  rw [euclidSteps, dif_neg hn.ne', if_pos h]
+  rw [euclidSteps, dite_eq_right hn.ne', ite_eq_left h]
 
 theorem euclidSteps_of_mod_ne_zero {m n : ℕ} (hn : 0 < n) (h : m % n ≠ 0) :
     euclidSteps m n = euclidSteps n (m % n) + 1 := by
-  rw [euclidSteps, dif_neg hn.ne', if_neg h]
+  rw [euclidSteps, dite_eq_right hn.ne', ite_eq_right h]
 
 theorem euclidSteps_pos {m n : ℕ} (hn : 0 < n) : 0 < euclidSteps m n := by
   by_cases h : m % n = 0

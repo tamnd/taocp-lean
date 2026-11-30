@@ -8,6 +8,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - The rest of the notation table of spec 06.1 in `TAOCP/Notation`: `fallingPow` and `risingPow` with their bridges to `Nat.descFactorial` and `Nat.ascFactorial`, the forms with an exponent in `ℤ`, and the Gamma form of the rising power; `lg` with its bridge to `Nat.log 2`; `ogf` and `egf` in `PowerSeries`; `avg` and `prob` over a finite type; `BigOmegaWith` and `ThetaWith` with their bridges to `IsBigO` and `IsTheta`; a note on `finsum` and `Finset.sum`; and a check that the Bernoulli numbers of the book are `bernoulli`.
 - The bridge from `kmod` to `Int.fmod` for every integer divisor, and the bridge from `binom` to `Ring.choose`.
+- The command `knuth_algorithm` of spec 06.2 in `TAOCP/Algorithm/Syntax.lean`. It writes an algorithm in the step format of the book as a `CompMethod`, with one transition for each step, so a step count is a count of transitions. `CompMethod` has the new count `visits` and the lemma `steps_eq`.
+- Algorithm 1.1E is now written with `knuth_algorithm`, with proofs of termination, of correctness (the output is `Nat.gcd m n`), of the number of steps (`3 T - 1`) and of the count of step E1 (`T`, at most `n`).
 
 ## v0.0.1 - 2026-11-30
 

@@ -62,8 +62,9 @@ syntax (name := knuthAlgorithm) "knuth_algorithm " ident kparam* " : " term
   (" requires " term)? " where" ppLine kvar* kstep+ : command
 
 /-- The anonymous constructor of the store, with the current values of the variables. -/
-def storeTerm (vars : Array Ident) (res : Ident) : MacroM Term :=
-  `(⟨$[vars.push res],*⟩)
+def storeTerm (vars : Array Ident) (res : Ident) : MacroM Term := do
+  let elems : Array Term := (vars.push res).map fun v => (v : Term)
+  `(⟨$elems,*⟩)
 
 /-- The label `Label.l` of the generated namespace. -/
 def labelIdent (l : Name) : Ident := mkIdent (`Label ++ l)
@@ -160,10 +161,11 @@ macro_rules
     let inits : Array Term := params.map (fun (x, _) => (x : Term)) ++ locals.map (·.2.2)
     let firstLabel := labelIdent steps[0]!.1.getId
     let dflt ← `(default)
+    let startElems : Array Term := inits.push dflt
     let startCmd ← `(command|
       /-- The input state for the given parameters. -/
       def $startId:ident $paramBinders:bracketedBinder* : $stateId :=
-        ($firstLabel, ⟨$[inits.push dflt],*⟩))
+        ($firstLabel, ⟨$startElems,*⟩))
     let reqTerm : Term ← match req with
       | some r => pure r
       | none => `(True)
