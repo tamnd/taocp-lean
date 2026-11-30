@@ -102,6 +102,31 @@ import TAOCP.Problems.S1_2_4.Ex31
 import TAOCP.Problems.S1_2_4.Ex32
 import TAOCP.Problems.S1_2_4.Ex33
 import TAOCP.Problems.S1_2_4.Ex34
+import TAOCP.Problems.S1_2_5.Ex1
+import TAOCP.Problems.S1_2_5.Ex2
+import TAOCP.Problems.S1_2_5.Ex3
+import TAOCP.Problems.S1_2_5.Ex4
+import TAOCP.Problems.S1_2_5.Ex5
+import TAOCP.Problems.S1_2_5.Ex6
+import TAOCP.Problems.S1_2_5.Ex7
+import TAOCP.Problems.S1_2_5.Ex8
+import TAOCP.Problems.S1_2_5.Ex9
+import TAOCP.Problems.S1_2_5.Ex10
+import TAOCP.Problems.S1_2_5.Ex11
+import TAOCP.Problems.S1_2_5.Ex12
+import TAOCP.Problems.S1_2_5.Ex13
+import TAOCP.Problems.S1_2_5.Ex14
+import TAOCP.Problems.S1_2_5.Ex15
+import TAOCP.Problems.S1_2_5.Ex16
+import TAOCP.Problems.S1_2_5.Ex17
+import TAOCP.Problems.S1_2_5.Ex18
+import TAOCP.Problems.S1_2_5.Ex19
+import TAOCP.Problems.S1_2_5.Ex20
+import TAOCP.Problems.S1_2_5.Ex21
+import TAOCP.Problems.S1_2_5.Ex22
+import TAOCP.Problems.S1_2_5.Ex23
+import TAOCP.Problems.S1_2_5.Ex24
+import TAOCP.Problems.S1_2_5.Ex25
 
 /-!
 # The problems
