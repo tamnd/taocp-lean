@@ -32,6 +32,8 @@ jobs:
         run: lake exe cache get
       - name: build
         run: lake build
+      - name: the Mathlib names of spec 05.1
+        run: lake env lean TAOCP/Base/Check.lean
       - name: write the record of the build
         env:
           COMMIT: ${{ github.sha }}

@@ -8,6 +8,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - The workflow `bump` runs on the first day of each month. It opens a pull request that moves the package to the latest stable Lean release and the Mathlib tag of the same name (spec 09.3).
 - The Lake package `TAOCP` on Lean v4.36.0 and Mathlib v4.36.0, with the workflows `build` (the Mathlib cache, the build, the record `lean-record` and the axiom check), `check` (the writing rules, the escape hatches, the hashes of the pinned files and the workflow lint) and `scorecard`.
+- The notation of spec 06.1 in `TAOCP/Notation`: `kmod` (the mod of Eq. 1.2.4-1 on a floor ring), `binom` (the binomial coefficient with a top index in a ring and a bottom index in `ℤ`), `iverson`, `stirling1` and `stirling2`, `harmonicPow`, `fibInt`, `eulerian` and `BigOWith`. Each one has its bridge to Mathlib, except `kmod`, which has a bridge to `Int.emod` for a positive divisor only.
+- `TAOCP/Algorithm/CompMethod.lean`: the computational method of Section 1.1 as a structure, with `run`, `Terminates`, `IsAlgorithm`, `steps`, `output` and the step count `count`.
+- `TAOCP/V1/S1_1.lean`: Algorithm E of Section 1.1 in the step format, with a kernel check of one run.
+- `TAOCP/Base/Check.lean`: a `#check` of each Mathlib name of spec 05.1 at the pin.
 
 ### Changed
 
