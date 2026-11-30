@@ -6,11 +6,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
-<<<<<<< HEAD
 - `TAOCP/MIX/Instr.lean`, `Timing.lean`, `Ops.lean`, `Semantics.lean`, `Examples.lean`: the instruction format, the times of the table of Section 1.3.1, word level arithmetic, and a one-step function for all instructions except input and output, with example programs.
-=======
 - Solutions of exercises 1.2.3-17, 1.2.3-20, 1.2.3-24, 1.2.3-28, 1.2.3-30 and 1.2.3-32 in `TAOCP/Solutions/S1_2_3`.
->>>>>>> origin/main
 - `TAOCP/MIX/Machine.lean`: the state of the MIX machine (registers, toggle, indicator, 4000 words, program counter, clock, status), the faults for undefined cases, and programs as a memory image with a start address.
 - `TAOCP/MIX/Word.lean` and `TAOCP/MIX/Field.lean`: MIX words for any byte size from 64 to 100, field specifications, and the load and store of a field with their basic lemmas.
 - Solutions of exercises 1.2.3-2, 1.2.3-4, 1.2.3-5, 1.2.3-15 and 1.2.3-16 in `TAOCP/Solutions/S1_2_3`.
@@ -34,6 +31,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u. Conflict markers removed from this file.
 - `TAOCP/V1/S1_2_7.lean`: an audit against the book. Eq. (7) now gives all four zeta values of the book, `ζ(6)` and `ζ(8)` included, with `B_6` and `B_8` proved. `S_succ` and `S_eq_Icc` have docstrings, and the docstrings of Eqs. (3) to (5) now say that (3) is only a weak form and that (4) and (5) cover natural `r ≥ 2`.
 - `TAOCP/V1/S1_2_6.lean`: an audit against the book. `binom_nat` has a docstring, Eq. (13) explains its subtraction on `ℕ`, and the docstrings of Eqs. (15) and (18) say what they leave out. Added Eq. (2) with its example, Eq. (15) for real `r` and `|x| < 1`, Eqs. (37), (38), (41) to (46) and (48) to (50).
 - `TAOCP/V1/S1_2_5.lean`: an audit against the book. Eq. (13) now holds for every real `x` that is not a negative integer, as in the book, instead of only `x > 0`. Eqs. (1) and (3) are added, and so is the step `eq8_step` of the proof of Eq. (8). The docstrings of Eqs. (8), (15) and (16) now explain the division on `ℕ` and the values Lean gives at the poles, and the docstring of the example after Eq. (8) is reworded.
