@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Statements of exercises 1.2.6-26 to 1.2.6-34 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
 - Statements of exercises 1.2.6-18 to 1.2.6-25 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
 - Statements of exercises 1.2.6-10 to 1.2.6-17 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
 - Statements of exercises 1.2.6-1 to 1.2.6-9 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
