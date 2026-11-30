@@ -23,6 +23,10 @@ import TAOCP.Solutions.S1_2_6.Ex18
 import TAOCP.Solutions.S1_2_6.Ex19
 import TAOCP.Solutions.S1_2_6.Ex20
 import TAOCP.Solutions.S1_2_6.Ex21
+import TAOCP.Solutions.S1_2_6.Ex23
+import TAOCP.Solutions.S1_2_6.Ex29
+import TAOCP.Solutions.S1_2_6.Ex32
+import TAOCP.Solutions.S1_2_6.Ex33
 
 /-!
 # Solutions of Section 1.2.6
