@@ -127,6 +127,7 @@ import TAOCP.Problems.S1_2_5.Ex22
 import TAOCP.Problems.S1_2_5.Ex23
 import TAOCP.Problems.S1_2_5.Ex24
 import TAOCP.Problems.S1_2_5.Ex25
+import TAOCP.Problems.S1_2_6
 import TAOCP.Problems.S1_2_7.Ex1
 import TAOCP.Problems.S1_2_7.Ex2
 import TAOCP.Problems.S1_2_7.Ex3
