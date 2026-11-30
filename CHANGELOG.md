@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.1 - 2026-11-30
+
 ### Added
 
 - The workflow `bump` runs on the first day of each month. It opens a pull request that moves the package to the latest stable Lean release and the Mathlib tag of the same name (spec 09.3).
