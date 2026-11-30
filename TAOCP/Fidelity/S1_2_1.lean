@@ -52,8 +52,8 @@ def ex3_brute (n : ℕ) : ℚ :=
 theorem ex3_f1 : ∃ n : ℕ, 1 ≤ n := ⟨1, le_rfl⟩
 
 /-- F2: the statement and the brute force agree with the answer for `1 ≤ n ≤ 8`. -/
-theorem ex3_f2 : ∀ n ∈ Finset.Icc 1 8,
-    ∑ k ∈ Finset.Ico 1 n, (1 : ℚ) / (k * (k + 1)) = Ex3.answer n ∧
+theorem ex3_f2 : ∀ n ∈ Finset.Icc (1 : ℕ) 8,
+    ∑ k ∈ Finset.Ico (1 : ℕ) n, (1 : ℚ) / ((k : ℚ) * (k + 1)) = Ex3.answer n ∧
       ex3_brute n = Ex3.answer n := by
   decide +kernel
 
