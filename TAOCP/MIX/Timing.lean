@@ -15,6 +15,8 @@ The time is counted in units `u`. These are the times of the book's table:
 * Every other instruction takes 1. This includes NOP, HLT, the jumps and the address transfers.
 
 The extra time of IN, OUT, IOC and HLT that the machine waits is not modelled. The machine does not run the input and output instructions yet.
+
+HLT takes 1, as the text of the section says. Table 1 gives the time 10 to the whole row of `C = 5`, which also holds NUM and CHAR, and the simulator of Section 1.4.3.1 charges 10 for every `C = 5`. The text is followed here. A program proof that counts the HLT at its end should say so.
 -/
 
 namespace TAOCP.MIX
