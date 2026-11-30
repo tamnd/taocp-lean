@@ -22,6 +22,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- `TAOCP/V1/S1_2_5.lean`: an audit against the book. Eq. (13) now holds for every real `x` that is not a negative integer, as in the book, instead of only `x > 0`. Eqs. (1) and (3) are added, and so is the step `eq8_step` of the proof of Eq. (8). The docstrings of Eqs. (8), (15) and (16) now explain the division on `ℕ` and the values Lean gives at the poles, and the docstring of the example after Eq. (8) is reworded.
 - `TAOCP/V1/S1_2_4.lean`: an audit against the book. Eq. (6) now names its item and explains why `%` agrees with `mod`, the display before Eq. (4) on `tan` is added as `tan_kmod_pi`, and the docstrings of Law B and the two exercise results are reworded and cite their exercises.
 - The docstring of `TAOCP.harmonicPow` now cites Eq. (4) of Section 1.2.7.
 
