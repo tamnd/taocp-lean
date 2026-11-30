@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/MIX/Logic/Step.lean` and `Frame.lean`: the first part of the MIX program logic. One lemma for the step of each class of instructions, and frame lemmas: the time of a step is the time of its instruction, only a store or MOVE writes memory, only a jump changes the program counter, and only HLT changes the status.
 - Solution of exercise 1.2.3-38 (Cauchy's determinant) in `TAOCP/Solutions/S1_2_3/Ex38.lean`, by induction on the size with one row operation and one column operation per step.
 - `TAOCP/MIX/Assembler/Pass.lean`: the two passes of the MIXAL assembler as functions on a list of lines (`assemble`): location counter, `EQU`, `ORIG`, `CON`, `ALF`, `END`, future references, local symbols, literal constants after the program, and errors with the line index. Checks in `PassTests.lean` for the byte sizes 64 and 100, including a run of an assembled program.
 - `TAOCP/MIX/Assembler/Expr.lean`: the data of a MIXAL line, expressions evaluated from left to right (`+ - * / // :`), and the symbol table with local symbols `nH`, `nB`, `nF`, with checks by `decide`.
