@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/V1/S1_2_7.lean`: the numbered equations of Section 1.2.7 about `harmonic` and `harmonicPow`: the sum form (1), the bound (2), the limit and bounds of (3), (4) and (5), (6) and (7) for the zeta values, the sums (8), (9) and (10), and Theorem A.
 - Solutions of exercises 1.2.1-1 to 1.2.1-13 in `TAOCP/Solutions/S1_2_1`.
 - Solutions of exercises 1.2.4-1 to 1.2.4-9 in `TAOCP/Solutions/S1_2_4`.
 - Solutions of exercises 1.2.4-10 to 1.2.4-19 in `TAOCP/Solutions/S1_2_4`.
