@@ -10,6 +10,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - The bridge from `kmod` to `Int.fmod` for every integer divisor, and the bridge from `binom` to `Ring.choose`.
 - The command `knuth_algorithm` of spec 06.2 in `TAOCP/Algorithm/Syntax.lean`. It writes an algorithm in the step format of the book as a `CompMethod`, with one transition for each step, so a step count is a count of transitions. `CompMethod` has the new count `visits` and the lemma `steps_eq`.
 - Algorithm 1.1E is now written with `knuth_algorithm`, with proofs of termination, of correctness (the output is `Nat.gcd m n`), of the number of steps (`3 T - 1`) and of the count of step E1 (`T`, at most `n`).
+- The CSLib pilot of spec 05.3 in `pilot/cslib`, a separate Lake package that is not part of the main build. It writes Algorithm 1.1E, Algorithm 5.2.1S and Program 1.3.2M in two forms, with `knuth_algorithm` and with the `TimeM` and `FreeM` models of CSLib, and proves the step counts in each form. The workflow `pilot` builds it.
 
 ## v0.0.1 - 2026-11-30
 

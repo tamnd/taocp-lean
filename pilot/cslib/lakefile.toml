@@ -1,0 +1,25 @@
+name = "Pilot"
+version = "0.0.0"
+defaultTargets = ["Pilot"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib"
+rev = "v4.36.0"
+
+[[require]]
+name = "TAOCP"
+path = "../.."
+
+[[lean_lib]]
+name = "Pilot"
