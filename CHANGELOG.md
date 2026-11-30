@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- `TAOCP/V1/S1_2_8.lean`: the numbered equations of Section 1.2.8 about `Nat.fib` and the golden ratio: Cassini (4), the matrix form (5), the addition formula (6), Lucas's gcd theorem (7 to 9), the generating function (11), the closed form (13, 14), rounding (15) and the convolution (17).
+
 ## v0.0.2 - 2026-12-01
 
 ### Added
