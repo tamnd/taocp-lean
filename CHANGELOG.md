@@ -6,6 +6,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/MIX/Logic/Example.lean`: a worked example of the MIX program logic, a program of our own that finds the largest of `n` words and its last place. `maxSpec` proves it correct with the exact time `6 n + 3 A` from entry to the HLT, where `A` is the number of changes of the maximum, and `maxHalts` gives the halted state after `6 n + 3 A + 1` units, for every byte size.
+- `TAOCP/MIX/Logic/Simulation.lean`: the cost of a run of a computational method as a sum of step times, its form as a sum of step counts (`cost_eq_sum_visits`, `cost_steps_eq_sum_count`), and the simulation lemma: if each block of MIX code does some steps of the method with their time, the code goes from an input to the output with the cost of the whole computation.
+- `TAOCP/MIX/Logic/Hoare.lean` and `Common.lean`: Hoare triples with exact time for MIX code, `Triple c W P e t x Q`, with the rules for sequencing, one instruction, jumps, conditional jumps, a loop with an invariant and a variant (the times of the iterations are summed), consequence, cases, existentials and a frame rule, each proved sound with respect to `State.run`; the proof system `Derives` with `Derives.sound`; `Triple.halts` for an exit at HLT; short forms for ENTi, INCi, DECi, LDA and CMPA.
+- `TAOCP/MIX/Logic/Step.lean` and `Frame.lean`: the first part of the MIX program logic. One lemma for the step of each class of instructions, and frame lemmas: the time of a step is the time of its instruction, only a store or MOVE writes memory, only a jump changes the program counter, and only HLT changes the status.
+- Solution of exercise 1.2.3-38 (Cauchy's determinant) in `TAOCP/Solutions/S1_2_3/Ex38.lean`, by induction on the size with one row operation and one column operation per step.
 - `TAOCP/MIX/Assembler/Pass.lean`: the two passes of the MIXAL assembler as functions on a list of lines (`assemble`): location counter, `EQU`, `ORIG`, `CON`, `ALF`, `END`, future references, local symbols, literal constants after the program, and errors with the line index. Checks in `PassTests.lean` for the byte sizes 64 and 100, including a run of an assembled program.
 - `TAOCP/MIX/Assembler/Expr.lean`: the data of a MIXAL line, expressions evaluated from left to right (`+ - * / // :`), and the symbol table with local symbols `nH`, `nB`, `nF`, with checks by `decide`.
 - Solutions of exercises 1.2.3-27, 1.2.3-31, 1.2.3-33, 1.2.3-34, 1.2.3-36, 1.2.3-37, 1.2.3-39 and 1.2.3-42 in `TAOCP/Solutions/S1_2_3`.
@@ -19,6 +24,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - `TAOCP/V1/S1_2_9.lean`: the sum `hh` is Eq. (35), not Eq. (33); Eq. (33) is now stated as a sum over exponent vectors. Added operation D, Eq. (19) for a real exponent and Eq. (25), and the module docstring now lists the partial forms and the items left out.
 - `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
 - `TAOCP/V1/S1_2_1.lean`: the assertion of Algorithm E now names the assertions A1 to A6 of Fig. 4. Added Eqs. (1) and (4), the method of inductive assertions, and the proof that Algorithm E is an algorithm that is valid for every input state. Docstrings now give each item its book number.
+- `TAOCP/V1/S1_2_2.lean`: added Eqs. (2) and (3), the integer form of Eq. (5), the uniqueness of roots with Eq. (6) as a definition, Eq. (7) with the decimal bounds, the powers with base below 1, and Eq. (19) in the book's form. The digit count lemmas no longer claim to be items of the section.
 
 ## v0.0.4 - 2026-12-01
 
