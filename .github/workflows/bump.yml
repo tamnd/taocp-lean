@@ -1,0 +1,79 @@
+name: bump
+
+# Once a month, move the package to the latest stable Lean release and the Mathlib tag of the same name (spec 09.3). The workflow opens a pull request with the new lean-toolchain, lakefile.toml and lake-manifest.json. The porter role fixes what breaks, and a person merges. A pull request that the GITHUB_TOKEN opens does not start the other workflows, so close and reopen it to run them.
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    name: move to the latest Lean and Mathlib
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: find the latest stable release
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api repos/leanprover/lean4/releases/latest --jq .tag_name)
+          current=$(cut -d: -f2 lean-toolchain)
+          echo "current $current, latest $latest"
+          if [ "$latest" = "$current" ]; then
+            echo "the package is on the latest release"
+            exit 0
+          fi
+          if ! gh api "repos/leanprover-community/mathlib4/git/ref/tags/$latest" >/dev/null 2>&1; then
+            echo "Mathlib has no tag $latest yet, so the bump waits for the next month"
+            exit 0
+          fi
+          if gh pr list --state open --head "bump-$latest" --json number --jq '.[0].number' | grep -q .; then
+            echo "the pull request for $latest is open already"
+            exit 0
+          fi
+          echo "tag=$latest" >> "$GITHUB_OUTPUT"
+          echo "from=$current" >> "$GITHUB_OUTPUT"
+      - name: install elan
+        if: steps.find.outputs.tag != ''
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: change the pin
+        if: steps.find.outputs.tag != ''
+        env:
+          TAG: ${{ steps.find.outputs.tag }}
+        run: |
+          echo "leanprover/lean4:$TAG" > lean-toolchain
+          sed -i "s/^rev = \"v[0-9.]*\"$/rev = \"$TAG\"/" lakefile.toml
+          lake update mathlib
+          rm -f elan-init.sh
+      - name: open the pull request
+        if: steps.find.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.find.outputs.tag }}
+          FROM: ${{ steps.find.outputs.from }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "bump-$TAG"
+          git add lean-toolchain lakefile.toml lake-manifest.json
+          git commit -m "Move to Lean $TAG and Mathlib $TAG"
+          git push -u origin "bump-$TAG"
+          printf '## Summary\n\nThis PR moves the package from Lean %s to Lean %s, with the Mathlib tag %s (spec 09.3).\n\n## Checks\n\n- The workflow bump made this PR. Close and reopen it to run the build.\n- If the build breaks more than 2%% of the solution modules, the bump waits one month, and CHANGELOG.md says why.\n- A problem file that changes goes back to stated, unless the change is a rename only (spec 06.6).\n' "$FROM" "$TAG" "$TAG" > body.md
+          gh pr create --title "Move to Lean $TAG and Mathlib $TAG" --label dependencies --label area/lean --body-file body.md
