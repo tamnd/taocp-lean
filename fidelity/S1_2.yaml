@@ -40,6 +40,12 @@ skipped:
     reason: The question asks for a calculation with the rules of exercise 22. It is stated with exercise 22 in a later pull request.
   - id: "1.2.3-29"
     reason: Rated M30. Part (a) uses the notation for multiple sums at the end of the section. Both parts are stated in a later pull request.
+  - id: "1.2.3-35"
+    reason: The question asks for the rules of the section for the least upper bound. The answer is a set of rules, not one value. They are stated in a later pull request.
+  - id: "1.2.3-40"
+    reason: The question asks for the inverse of the matrix of exercise 37. It is stated with exercises 43 to 45 in a later pull request.
+  - id: "1.2.3-41"
+    reason: The question asks for the inverse of the matrix of exercise 38. It is stated with exercises 43 to 45 in a later pull request.
 items:
   - id: "1.2.1-1"
     kind: K1
@@ -449,3 +455,143 @@ items:
     F2: ex30_f2
     F3: n/a
     F4: n/a
+  - id: "1.2.3-31"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex31.statement
+    F1: every n, u and v are allowed.
+    F2: ex31_f2
+    F3: agrees. The book gives n times the sum of u_j v_j, less the product of the two other sums.
+    F4: closed form in the three sums.
+  - id: "1.2.3-32"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex32.statement
+    F1: m = n = 1 is in range.
+    F2: ex32_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-33"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex33.statement
+    F1: n = 1 and any x is in range.
+    F2: ex33_f2
+    F3: n/a, the book proves the law by induction, and the statement is the law.
+    F4: n/a
+  - id: "1.2.3-34"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex34.statement
+    F1: n = m = 1 is in range.
+    F2: ex34_f2, in ℚ.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-36"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex36.statement
+    F1: n = 1 is in range.
+    F2: ex36_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-37"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex37.statement
+    F1: every x is allowed.
+    F2: ex37_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-38"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex38.statement
+    F1: x = y = 1 for n = 1 is in range.
+    F2: ex38_f2
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-39"
+    kind: K1
+    name: TAOCP.S1_2_3.Ex39.statement
+    F1: x = 1 and y = 0 are in range.
+    F2: ex39_f2, the product with the matrix of the statement is the identity for n = 3.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.3-42"
+    kind: K3
+    name: TAOCP.S1_2_3.Ex42.statement
+    F1: x = 1 and y = 0 are in range.
+    F2: ex42_f2
+    F3: agrees. The book gives n/(x + n y).
+    F4: closed form.
+  - id: "1.2.4-1"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex1.statement
+    F1: no hypothesis.
+    F2: ex1_f2, the first four values.
+    F3: n/a, the local copy has no answer page for this section. The values follow from the definitions, and ex1_f2 proves four of them.
+    F4: the answer is five integers.
+  - id: "1.2.4-2"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex2.statement
+    F1: every x is allowed.
+    F2: ex2_f2, the same law in ℚ.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form.
+  - id: "1.2.4-3"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex3.statement
+    F1: every n and x are allowed.
+    F2: ex3_f2, in ℚ.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-4"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex4.statement
+    F1: every x is allowed.
+    F2: ex4_f2, in ℚ.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-5"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex5.statement
+    F1: x = 1 is in range.
+    F2: ex5_f2, the same formula in ℚ.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: closed form, one floor.
+  - id: "1.2.4-6"
+    kind: K2
+    name: TAOCP.S1_2_4.Ex6.statement
+    F1: x = 1 is in range.
+    F2: ex6_f2b and ex6_f2c, cases where (b) and (c) fail.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is three Booleans.
+  - id: "1.2.4-7"
+    kind: K1
+    name: TAOCP.S1_2_4.Ex7.statement
+    F1: every x and y are allowed.
+    F2: ex7_f2, in ℚ.
+    F3: n/a
+    F4: n/a
+  - id: "1.2.4-8"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex8.statement
+    F1: no hypothesis.
+    F2: ex8_f2, a proof of the statement.
+    F3: n/a, the local copy has no answer page for this section. ex8_f2 proves the values.
+    F4: the answer is four numbers.
+  - id: "1.2.4-9"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex9.statement
+    F1: no hypothesis.
+    F2: ex9_f2, a proof of the statement.
+    F3: n/a, the local copy has no answer page for this section. ex9_f2 proves the values.
+    F4: the answer is three numbers.
+  - id: "1.2.4-10"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex10.statement
+    F1: no hypothesis.
+    F2: ex10_f2, a proof of the statement.
+    F3: n/a, the local copy has no answer page for this section. ex10_f2 proves the values.
+    F4: the answer is three numbers.
+  - id: "1.2.4-11"
+    kind: K3
+    name: TAOCP.S1_2_4.Ex11.statement
+    F1: every x and y are allowed.
+    F2: ex11_f2, a proof of the statement.
+    F3: n/a, the local copy has no answer page for this section.
+    F4: the answer is equality.

@@ -24,6 +24,15 @@ import TAOCP.Problems.S1_2_3.Ex25
 import TAOCP.Problems.S1_2_3.Ex27
 import TAOCP.Problems.S1_2_3.Ex28
 import TAOCP.Problems.S1_2_3.Ex30
+import TAOCP.Problems.S1_2_3.Ex31
+import TAOCP.Problems.S1_2_3.Ex32
+import TAOCP.Problems.S1_2_3.Ex33
+import TAOCP.Problems.S1_2_3.Ex34
+import TAOCP.Problems.S1_2_3.Ex36
+import TAOCP.Problems.S1_2_3.Ex37
+import TAOCP.Problems.S1_2_3.Ex38
+import TAOCP.Problems.S1_2_3.Ex39
+import TAOCP.Problems.S1_2_3.Ex42
 /-!
 # Fidelity checks F1, F2 and F7 for Section 1.2.3
 
@@ -131,6 +140,85 @@ theorem ex30_f2 :
     (∑ j ∈ Finset.Icc 1 3, a j * x j) * (∑ j ∈ Finset.Icc 1 3, b j * y j) =
       (∑ j ∈ Finset.Icc 1 3, a j * y j) * (∑ j ∈ Finset.Icc 1 3, b j * x j) +
         ∑ j ∈ Finset.Icc 1 3, ∑ k ∈ Finset.Ioc j 3, (a j * b k - a k * b j) * (x j * y k - x k * y j) := by
+  decide +kernel
+
+/-! ### Exercise 31 -/
+
+/-- F2: the statement agrees with the answer for `u j = j`, `v j = j²` and `n ≤ 6`. -/
+theorem ex31_f2 : ∀ n ∈ Finset.range 7,
+    ∑ j ∈ Finset.Icc 1 n, ∑ k ∈ Finset.Ioc j n, ((j : ℚ) - k) * ((j : ℚ) ^ 2 - (k : ℚ) ^ 2) =
+      Ex31.answer n (∑ j ∈ Finset.Icc 1 n, (j : ℚ) * (j : ℚ) ^ 2) (∑ j ∈ Finset.Icc 1 n, (j : ℚ))
+        (∑ j ∈ Finset.Icc 1 n, (j : ℚ) ^ 2) := by
+  decide +kernel
+
+/-! ### Exercise 32 -/
+
+/-- F2: the statement holds for `m = n = 2` and `a i j = 10 i + j` in `ℤ`. -/
+theorem ex32_f2 :
+    ∏ j ∈ Finset.Icc (1 : ℕ) 2, ∑ i ∈ Finset.Icc (1 : ℕ) 2, ((10 * i + j : ℕ) : ℤ) =
+      ∑ f ∈ Fintype.piFinset (fun _ : Fin 2 => Finset.Icc (1 : ℕ) 2),
+        ∏ j : Fin 2, ((10 * f j + (j.val + 1) : ℕ) : ℤ) := by
+  decide +kernel
+
+/-! ### Exercise 33 -/
+
+/-- F2: the law holds for `n = 3` and the numbers 1, 2 and 4, with `r` from 0 to 3. -/
+theorem ex33_f2 :
+    let x : Fin 3 → ℚ := ![1, 2, 4]
+    let s := fun r : ℕ => ∑ j, x j ^ r / ∏ k ∈ Finset.univ.erase j, (x j - x k)
+    s 0 = 0 ∧ s 1 = 0 ∧ s 2 = 1 ∧ s 3 = 7 := by
+  decide +kernel
+
+/-! ### Exercise 34 -/
+
+/-- F2: the same sum in `ℚ` is 1 for `1 ≤ m ≤ n ≤ 4` and three values of `x`. -/
+theorem ex34_f2 : ∀ n ∈ Finset.range 5, ∀ m ∈ Finset.Icc 1 n, ∀ x ∈ ({0, 1 / 2, 5} : Finset ℚ),
+    ∑ k ∈ Finset.Icc 1 n,
+      (∏ r ∈ (Finset.Icc 1 n).erase m, (x + k - r)) / (∏ r ∈ (Finset.Icc 1 n).erase k, ((k : ℚ) - r)) = 1 := by
+  decide +kernel
+
+/-! ### Exercise 36 -/
+
+/-- F2: the statement holds for `n = 2`, `x = 3` and `y = 5`. -/
+theorem ex36_f2 : (Ex36.comb ℚ 2 3 5).det = 3 ^ (2 - 1) * (3 + (2 : ℕ) * 5) := by
+  rw [Matrix.det_fin_two]
+  decide +kernel
+
+/-! ### Exercise 37 -/
+
+/-- F2: the statement holds for `n = 2` and the numbers 2 and 3. -/
+theorem ex37_f2 :
+    (Matrix.of fun i j : Fin 2 => (![2, 3] : Fin 2 → ℚ) j ^ (i.val + 1)).det =
+      (∏ j, (![2, 3] : Fin 2 → ℚ) j) *
+        ∏ j, ∏ i ∈ Finset.univ.filter (· < j), ((![2, 3] : Fin 2 → ℚ) j - (![2, 3] : Fin 2 → ℚ) i) := by
+  rw [Matrix.det_fin_two]
+  decide +kernel
+
+/-! ### Exercise 38 -/
+
+/-- F2: the statement holds for `n = 2`, `x = (1, 2)` and `y = (3, 5)`. -/
+theorem ex38_f2 :
+    (Matrix.of fun i j : Fin 2 => 1 / ((![1, 2] : Fin 2 → ℚ) i + (![3, 5] : Fin 2 → ℚ) j)).det =
+      (∏ j, ∏ i ∈ Finset.univ.filter (· < j),
+          ((![1, 2] : Fin 2 → ℚ) j - (![1, 2] : Fin 2 → ℚ) i) * ((![3, 5] : Fin 2 → ℚ) j - (![3, 5] : Fin 2 → ℚ) i)) /
+        ∏ i, ∏ j, ((![1, 2] : Fin 2 → ℚ) i + (![3, 5] : Fin 2 → ℚ) j) := by
+  rw [Matrix.det_fin_two]
+  decide +kernel
+
+/-! ### Exercise 39 -/
+
+/-- F2: for `n = 3`, `x = 2` and `y = 1`, the matrix of the answer is a right inverse of the combinatorial matrix. -/
+theorem ex39_f2 :
+    Ex39.comb ℚ 3 2 1 *
+      (Matrix.of fun i j : Fin 3 => (-1 + if i = j then 2 + (3 : ℕ) * 1 else 0) / (2 * (2 + (3 : ℕ) * 1))) = 1 := by
+  decide +kernel
+
+/-! ### Exercise 42 -/
+
+/-- F2: for `n = 3`, `x = 2` and `y = 1`, the entries of the inverse of exercise 39 add up to the answer. -/
+theorem ex42_f2 :
+    ∑ i : Fin 3, ∑ j : Fin 3, ((-1 + if i = j then 2 + (3 : ℕ) * 1 else 0) / (2 * (2 + (3 : ℕ) * 1)) : ℚ) =
+      Ex42.answer ℚ 3 2 1 := by
   decide +kernel
 
 end TAOCP.Fidelity.S1_2_3
