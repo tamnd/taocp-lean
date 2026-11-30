@@ -56,12 +56,12 @@ theorem fallingPow_natCast (n k : ℕ) : fallingPow (n : R) k = (n.descFactorial
   rw [fallingPow, descPochhammer_eval_eq_descFactorial]
 
 /-- A falling power is a rising power that starts at its last factor. -/
-theorem fallingPow_eq_risingPow (x : R) (k : ℕ) : fallingPow x k = risingPow (x - k + 1) k :=
-  descPochhammer_eval_eq_ascPochhammer x k
+theorem fallingPow_eq_risingPow (x : R) (k : ℕ) : fallingPow x k = risingPow (x - k + 1) k := by
+  rw [fallingPow, risingPow, descPochhammer_eval_eq_ascPochhammer]
 
 /-- The book's Eq. 1.2.5-(20) read from right to left: a rising power at `-x` is a signed falling power at `x`. -/
-theorem risingPow_neg (x : R) (k : ℕ) : risingPow (-x) k = (-1) ^ k * fallingPow x k :=
-  ascPochhammer_eval_neg_eq_descPochhammer x k
+theorem risingPow_neg (x : R) (k : ℕ) : risingPow (-x) k = (-1) ^ k * fallingPow x k := by
+  rw [risingPow, fallingPow, ascPochhammer_eval_neg_eq_descPochhammer]
 
 end Ring
 
