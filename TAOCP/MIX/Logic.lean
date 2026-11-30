@@ -7,6 +7,7 @@ import TAOCP.MIX.Logic.Frame
 import TAOCP.MIX.Logic.Common
 import TAOCP.MIX.Logic.Hoare
 import TAOCP.MIX.Logic.Simulation
+import TAOCP.MIX.Logic.Example
 
 /-!
 # The MIX program logic
@@ -18,4 +19,5 @@ A Hoare logic with exact time for MIX programs, proved sound with respect to `St
 * `TAOCP.MIX.Logic.Common`: short forms for ENTi, INCi, DECi, LDA and CMPA.
 * `TAOCP.MIX.Logic.Hoare`: the triples, the rules and their soundness.
 * `TAOCP.MIX.Logic.Simulation`: a MIX program that simulates an algorithm in step format.
+* `TAOCP.MIX.Logic.Example`: the largest of `n` words, with its exact time.
 -/
