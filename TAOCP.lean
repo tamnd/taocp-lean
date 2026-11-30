@@ -4,6 +4,7 @@ import TAOCP.Algorithm
 import TAOCP.V1.S1_1
 import TAOCP.V1.S1_2_1
 import TAOCP.V1.S1_2_2
+import TAOCP.V1.S1_2_3
 import TAOCP.V1.S1_2_5
 import TAOCP.V1.S1_2_4
 import TAOCP.V1.S1_2_6
