@@ -6,14 +6,17 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
-- `TAOCP/MIX/Instr.lean`, `Timing.lean`, `Ops.lean`, `Semantics.lean`, `Examples.lean`: the instruction format, the times of the table of Section 1.3.1, word level arithmetic, and a one-step function for all instructions except input and output, with example programs.
-- `TAOCP/MIX/Machine.lean`: the state of the MIX machine (registers, toggle, indicator, 4000 words, program counter, clock, status), the faults for undefined cases, and programs as a memory image with a start address.
 <<<<<<< HEAD
-- `TAOCP/MIX/Word.lean` and `TAOCP/MIX/Field.lean`: MIX words for any byte size from 64 to 100, field specifications, and the load and store of a field with their basic lemmas.
+- `TAOCP/MIX/Instr.lean`, `Timing.lean`, `Ops.lean`, `Semantics.lean`, `Examples.lean`: the instruction format, the times of the table of Section 1.3.1, word level arithmetic, and a one-step function for all instructions except input and output, with example programs.
 =======
+- Solutions of exercises 1.2.3-17, 1.2.3-20, 1.2.3-24, 1.2.3-28, 1.2.3-30 and 1.2.3-32 in `TAOCP/Solutions/S1_2_3`.
+>>>>>>> origin/main
+- `TAOCP/MIX/Machine.lean`: the state of the MIX machine (registers, toggle, indicator, 4000 words, program counter, clock, status), the faults for undefined cases, and programs as a memory image with a start address.
+- `TAOCP/MIX/Word.lean` and `TAOCP/MIX/Field.lean`: MIX words for any byte size from 64 to 100, field specifications, and the load and store of a field with their basic lemmas.
+- Solutions of exercises 1.2.3-2, 1.2.3-4, 1.2.3-5, 1.2.3-15 and 1.2.3-16 in `TAOCP/Solutions/S1_2_3`.
 - Solutions of exercises 1.2.2-19 to 1.2.2-23, 1.2.2-29 and 1.2.2-30 in `TAOCP/Solutions/S1_2_2`.
 - Solutions of exercises 1.2.2-11 to 1.2.2-18 in `TAOCP/Solutions/S1_2_2`.
->>>>>>> origin/main
+- `TAOCP/V1/S1_2_10.lean`: the analysis of Algorithm M in Section 1.2.10: the count of permutations by the number of changes of the maximum, the probabilities (4), (5) and (9), the generating function (7), mean and variance (12), (13), (14), (16), Theorem A, and the coin and uniform examples (18), (19), (22).
 - `TAOCP/V1/S1_2_9.lean`: the operations on generating functions of Section 1.2.9 (Eqs. (2) to (8), (11) to (20)), the series (22) to (24), (26) to (29) with Stirling numbers and Bernoulli numbers, and the complete homogeneous sums with the recurrence (39).
 - Solutions of exercises 1.2.1-15 and 1.2.2-1 to 1.2.2-10 in `TAOCP/Solutions`.
 - `TAOCP/V1/S1_2_3.lean`: the numbered equations of Section 1.2.3: the rules for sums, change of variable, interchange of order, domain manipulation, and the arithmetic and geometric progressions.
