@@ -16,6 +16,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - `TAOCP/V1/S1_2_4.lean`: the statements of Section 1.2.4 with their proofs, imported by `TAOCP.lean`.
 - `TAOCP/V1/S1_2_5.lean`: the statements of Section 1.2.5 with their proofs, imported by `TAOCP.lean`.
 
+### Fixed
+
+- The docstring of `TAOCP.harmonicPow` now cites Eq. (4) of Section 1.2.7.
+
 ## v0.0.3 - 2026-12-01
 
 ## v0.0.2 - 2026-12-01
