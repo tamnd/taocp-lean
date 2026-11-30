@@ -13,6 +13,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Solutions of exercises 1.2.4-10 to 1.2.4-19 in `TAOCP/Solutions/S1_2_4`.
 - Solutions of exercises 1.2.4-20 to 1.2.4-23 and 1.2.4-25 to 1.2.4-30 in `TAOCP/Solutions/S1_2_4`.
 - Solutions of exercises 1.2.4-31 to 1.2.4-34 in `TAOCP/Solutions/S1_2_4`.
+- `TAOCP/V1/S1_2_4.lean`: the statements of Section 1.2.4 with their proofs, imported by `TAOCP.lean`.
 
 ## v0.0.3 - 2026-12-01
 
