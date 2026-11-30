@@ -18,3 +18,11 @@ import TAOCP.Problems.S1_2_6.Ex14
 import TAOCP.Problems.S1_2_6.Ex15
 import TAOCP.Problems.S1_2_6.Ex16
 import TAOCP.Problems.S1_2_6.Ex17
+import TAOCP.Problems.S1_2_6.Ex18
+import TAOCP.Problems.S1_2_6.Ex19
+import TAOCP.Problems.S1_2_6.Ex20
+import TAOCP.Problems.S1_2_6.Ex21
+import TAOCP.Problems.S1_2_6.Ex22
+import TAOCP.Problems.S1_2_6.Ex23
+import TAOCP.Problems.S1_2_6.Ex24
+import TAOCP.Problems.S1_2_6.Ex25
