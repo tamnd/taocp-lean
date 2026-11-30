@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solution of exercise 1.2.3-38 (Cauchy's determinant) in `TAOCP/Solutions/S1_2_3/Ex38.lean`, by induction on the size with one row operation and one column operation per step.
 - `TAOCP/MIX/Assembler/Pass.lean`: the two passes of the MIXAL assembler as functions on a list of lines (`assemble`): location counter, `EQU`, `ORIG`, `CON`, `ALF`, `END`, future references, local symbols, literal constants after the program, and errors with the line index. Checks in `PassTests.lean` for the byte sizes 64 and 100, including a run of an assembled program.
 - `TAOCP/MIX/Assembler/Expr.lean`: the data of a MIXAL line, expressions evaluated from left to right (`+ - * / // :`), and the symbol table with local symbols `nH`, `nB`, `nF`, with checks by `decide`.
 - Solutions of exercises 1.2.3-27, 1.2.3-31, 1.2.3-33, 1.2.3-34, 1.2.3-36, 1.2.3-37, 1.2.3-39 and 1.2.3-42 in `TAOCP/Solutions/S1_2_3`.

@@ -29,6 +29,7 @@ import TAOCP.Solutions.S1_2_3.Ex33
 import TAOCP.Solutions.S1_2_3.Ex34
 import TAOCP.Solutions.S1_2_3.Ex36
 import TAOCP.Solutions.S1_2_3.Ex37
+import TAOCP.Solutions.S1_2_3.Ex38
 import TAOCP.Solutions.S1_2_3.Ex39
 import TAOCP.Solutions.S1_2_3.Ex42
 /-!
