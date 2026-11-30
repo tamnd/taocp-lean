@@ -15,6 +15,28 @@ import TAOCP.Problems.S1_2_4.Ex8
 import TAOCP.Problems.S1_2_4.Ex9
 import TAOCP.Problems.S1_2_4.Ex10
 import TAOCP.Problems.S1_2_4.Ex11
+import TAOCP.Problems.S1_2_4.Ex12
+import TAOCP.Problems.S1_2_4.Ex13
+import TAOCP.Problems.S1_2_4.Ex14
+import TAOCP.Problems.S1_2_4.Ex15
+import TAOCP.Problems.S1_2_4.Ex16
+import TAOCP.Problems.S1_2_4.Ex17
+import TAOCP.Problems.S1_2_4.Ex18
+import TAOCP.Problems.S1_2_4.Ex19
+import TAOCP.Problems.S1_2_4.Ex20
+import TAOCP.Problems.S1_2_4.Ex21
+import TAOCP.Problems.S1_2_4.Ex22
+import TAOCP.Problems.S1_2_4.Ex23
+import TAOCP.Problems.S1_2_4.Ex25
+import TAOCP.Problems.S1_2_4.Ex26
+import TAOCP.Problems.S1_2_4.Ex27
+import TAOCP.Problems.S1_2_4.Ex28
+import TAOCP.Problems.S1_2_4.Ex29
+import TAOCP.Problems.S1_2_4.Ex30
+import TAOCP.Problems.S1_2_4.Ex31
+import TAOCP.Problems.S1_2_4.Ex32
+import TAOCP.Problems.S1_2_4.Ex33
+import TAOCP.Problems.S1_2_4.Ex34
 /-!
 # Fidelity checks F1, F2 and F7 for Section 1.2.4
 
@@ -134,5 +156,117 @@ theorem ex10_f2 : Ex10.statement := by
 theorem ex11_f2 : Ex11.statement := by
   intro x y
   simp [Ex11.answer]
+
+/-! ### Exercise 12 -/
+
+/-- F2: the statement holds for `n` from -10 to 10. -/
+theorem ex12_f2 : ∀ n ∈ Finset.Icc (-10 : ℤ) 10, Int.gcd n 1 = 1 := by
+  decide +kernel
+
+/-! ### Exercise 13 -/
+
+/-- F2: for `n` from -10 to 10, `n` is relatively prime to 0 if and only if `n` is 1 or -1. -/
+theorem ex13_f2 : ∀ n ∈ Finset.Icc (-10 : ℤ) 10, Int.gcd n 0 = 1 ↔ n = 1 ∨ n = -1 := by
+  decide +kernel
+
+/-! ### Exercise 14 -/
+
+/-- F2: the statement holds for `x` from -60 to 60. -/
+theorem ex14_f2 : ∀ x ∈ Finset.Icc (-60 : ℤ) 60, x % 3 = 2 → x % 5 = 3 → x % 15 = Ex14.answer := by
+  decide +kernel
+
+/-! ### Exercise 15 -/
+
+/-- F2: the law holds in `ℚ` for `x`, `y` and `z` in a set of six values, also when `y = 0` or `z = 0`. -/
+theorem ex15_f2 : ∀ x ∈ ({-3 / 2, -1, 0, 1 / 2, 2, 7 / 3} : Finset ℚ),
+    ∀ y ∈ ({-3 / 2, -1, 0, 1 / 2, 2, 7 / 3} : Finset ℚ), ∀ z ∈ ({-3 / 2, -1, 0, 1 / 2, 2, 7 / 3} : Finset ℚ),
+    z * kmod x y = kmod (z * x) (z * y) := by
+  decide +kernel
+
+/-! ### Exercise 19 -/
+
+/-- F2: for `n` and `m` from 1 to 12, an inverse exists in `0..12`. -/
+theorem ex19_f2 : ∀ n ∈ Finset.Icc (1 : ℤ) 12, ∀ m ∈ Finset.Icc (1 : ℤ) 12, Int.gcd n m = 1 →
+    ∃ n' ∈ Finset.Icc (0 : ℤ) 12, n * n' ≡ 1 [ZMOD m] := by
+  decide +kernel
+
+/-! ### Exercise 21 -/
+
+/-- F1: for `n = 12` the list `[2, 2, 3]` has the three properties. -/
+theorem ex21_f1 : (∀ p ∈ [2, 2, 3], Nat.Prime p) ∧ [2, 2, 3].Pairwise (· ≤ ·) ∧ [2, 2, 3].prod = 12 := by
+  refine ⟨?_, by decide, by decide⟩
+  intro p hp
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+  rcases hp with rfl | rfl | rfl <;> norm_num
+
+/-! ### Exercise 22 -/
+
+/-- F2: a proof of the statement with `m = a = b = 2`, `x = 0` and `y = 1`. -/
+theorem ex22_f2 : Ex22.statement :=
+  ⟨2, 2, 2, 0, 1, by decide⟩
+
+/-! ### Exercise 23 -/
+
+/-- F2: a proof of the statement with `r = s = 2`, `a = 0` and `b = 2`. -/
+theorem ex23_f2 : Ex23.statement :=
+  ⟨2, 2, 0, 2, by decide⟩
+
+/-! ### Exercise 25 -/
+
+/-- F2: the statement holds for the primes 2, 3, 5 and 7 and for `a` from -10 to 10. -/
+theorem ex25_f2 : ∀ p ∈ ({2, 3, 5, 7} : Finset ℕ), ∀ a ∈ Finset.Icc (-10 : ℤ) 10,
+    a ^ (p - 1) % p = iverson (¬ (p : ℤ) ∣ a) := by
+  decide +kernel
+
+/-! ### Exercise 26 -/
+
+/-- F2: the statement holds for the odd primes up to 13 and for `a` from -15 to 15. -/
+theorem ex26_f2 : ∀ p ∈ ({3, 5, 7, 11, 13} : Finset ℕ), ∀ a ∈ Finset.Icc (-15 : ℤ) 15,
+    a ^ ((p - 1) / 2) % p = 0 ∨ a ^ ((p - 1) / 2) % p = 1 ∨ a ^ ((p - 1) / 2) % p = p - 1 := by
+  decide +kernel
+
+/-! ### Exercise 27 -/
+
+/-- F2: the statement holds for the primes 2, 3, 5 and 7 and for `e` from 1 to 3. -/
+theorem ex27_f2 : ∀ p ∈ ({2, 3, 5, 7} : Finset ℕ),
+    Ex27.phi p = p - 1 ∧ ∀ e ∈ Finset.Icc (1 : ℕ) 3, Ex27.phi (p ^ e) = Ex27.answer p e := by
+  decide +kernel
+
+/-! ### Exercise 28 -/
+
+/-- F2: the statement holds for `m` from 1 to 12 and for `a` from -12 to 12. -/
+theorem ex28_f2 : ∀ m ∈ Finset.Icc (1 : ℕ) 12, ∀ a ∈ Finset.Icc (-12 : ℤ) 12, Int.gcd a m = 1 →
+    a ^ Ex28.phi m ≡ 1 [ZMOD m] := by
+  decide +kernel
+
+/-! ### Exercise 30 -/
+
+/-- F2: `phi` is multiplicative on the pairs from 1 to 20. -/
+theorem ex30_f2 : ∀ r ∈ Finset.Icc (1 : ℕ) 20, ∀ s ∈ Finset.Icc (1 : ℕ) 20, Nat.Coprime r s →
+    Ex30.phi (r * s) = Ex30.phi r * Ex30.phi s := by
+  decide +kernel
+
+/-! ### Exercise 32 -/
+
+/-- F2: the identity holds in `ℕ` for `f c d = c + 10 d` and `n` from 1 to 30. -/
+theorem ex32_f2 : ∀ n ∈ Finset.Icc (1 : ℕ) 30,
+    ∑ d ∈ n.divisors, ∑ c ∈ d.divisors, (c + 10 * d) = ∑ c ∈ n.divisors, ∑ d ∈ (n / c).divisors, (c + 10 * (c * d)) := by
+  decide +kernel
+
+/-! ### Exercise 33 -/
+
+/-- F2: the statement agrees with the answer for `m` and `n` from -6 to 6. -/
+theorem ex33_f2 : ∀ m ∈ Finset.Icc (-6 : ℤ) 6, ∀ n ∈ Finset.Icc (-6 : ℤ) 6,
+    ⌊((n + m : ℤ) : ℚ) / 2⌋ + ⌊((n - m + 1 : ℤ) : ℚ) / 2⌋ = (Ex33.answer m n).1 ∧
+      ⌈((n + m : ℤ) : ℚ) / 2⌉ + ⌈((n - m + 1 : ℤ) : ℚ) / 2⌉ = (Ex33.answer m n).2 := by
+  decide +kernel
+
+/-! ### Exercise 34 -/
+
+/-- F2: `b = 3/2` is not in the answer, and `x = 3/2` is a case where the equation fails for it. -/
+theorem ex34_f2 : ⌊Real.logb (3 / 2) (3 / 2)⌋ ≠ ⌊Real.logb (3 / 2) ⌊(3 / 2 : ℝ)⌋⌋ := by
+  have h1 : ⌊(3 / 2 : ℝ)⌋ = 1 := by norm_num [Int.floor_eq_iff]
+  rw [Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 3 / 2), h1]
+  norm_num
 
 end TAOCP.Fidelity.S1_2_4

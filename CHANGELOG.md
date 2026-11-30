@@ -14,6 +14,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - The statements of 17 more exercises of Section 1.2.2 in `TAOCP/Problems`: 1.2.2-9 to 1.2.2-23, 29 and 30, with the checks F1, F2 and F7 in `TAOCP/Fidelity/S1_2_2.lean` and the record in `fidelity/S1_2.yaml`. Exercises 1.2.2-24 to 28 are in the record as skipped, with the reason.
 - The statements of 21 exercises of Section 1.2.3 in `TAOCP/Problems`: 1.2.3-1, 2, 4 to 8, 11 to 17, 19, 20, 24, 25, 27, 28 and 30, with the checks F1 and F2 in `TAOCP/Fidelity/S1_2_3.lean` and the record in `fidelity/S1_2.yaml`. The exercises of 1.2.3 up to 30 that are not stated are in the record as skipped, with the reason.
 - The statements of 9 more exercises of Section 1.2.3 (31 to 34, 36 to 39 and 42) and of the exercises 1.2.4-1 to 11 in `TAOCP/Problems`, with the checks F1 and F2 in `TAOCP/Fidelity/S1_2_3.lean` and the new `TAOCP/Fidelity/S1_2_4.lean`, and the record in `fidelity/S1_2.yaml`. Exercises 1.2.3-35, 40 and 41 are in the record as skipped, with the reason.
+- The statements of the exercises 1.2.4-12 to 23 and 25 to 34 in `TAOCP/Problems`, with the checks F1 and F2 in `TAOCP/Fidelity/S1_2_4.lean` and the record in `fidelity/S1_2.yaml`. Exercise 1.2.4-24 is in the record as skipped, with the reason. With this change the project states 100 exercises of Section 1.2.
 
 ## v0.0.1 - 2026-11-30
 
