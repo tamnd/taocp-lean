@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- `TAOCP/V1/S1_2_2.lean`: added Eqs. (2) and (3), the integer form of Eq. (5), the uniqueness of roots with Eq. (6) as a definition, Eq. (7) with the decimal bounds, the powers with base below 1, and Eq. (19) in the book's form. The digit count lemmas no longer claim to be items of the section.
+
 ## v0.0.4 - 2026-12-01
 
 ### Added
