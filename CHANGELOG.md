@@ -6,7 +6,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+<<<<<<< HEAD
+- `TAOCP/MIX/Instr.lean`, `Timing.lean`, `Ops.lean`, `Semantics.lean`, `Examples.lean`: the instruction format, the times of the table of Section 1.3.1, word level arithmetic, and a one-step function for all instructions except input and output, with example programs.
+=======
 - Solutions of exercises 1.2.3-17, 1.2.3-20, 1.2.3-24, 1.2.3-28, 1.2.3-30 and 1.2.3-32 in `TAOCP/Solutions/S1_2_3`.
+>>>>>>> origin/main
 - `TAOCP/MIX/Machine.lean`: the state of the MIX machine (registers, toggle, indicator, 4000 words, program counter, clock, status), the faults for undefined cases, and programs as a memory image with a start address.
 - `TAOCP/MIX/Word.lean` and `TAOCP/MIX/Field.lean`: MIX words for any byte size from 64 to 100, field specifications, and the load and store of a field with their basic lemmas.
 - Solutions of exercises 1.2.3-2, 1.2.3-4, 1.2.3-5, 1.2.3-15 and 1.2.3-16 in `TAOCP/Solutions/S1_2_3`.
