@@ -14,6 +14,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Fixed
 
 - `TAOCP/MIX`: the docstrings now say plainly which results the model chooses where the book leaves them undefined (DIV overflow, NUM overflow), that the floating point operations stop with `Fault.field`, and why HLT takes 1u.
+- `TAOCP/V1/S1_2_1.lean`: the assertion of Algorithm E now names the assertions A1 to A6 of Fig. 4. Added Eqs. (1) and (4), the method of inductive assertions, and the proof that Algorithm E is an algorithm that is valid for every input state. Docstrings now give each item its book number.
 
 ## v0.0.4 - 2026-12-01
 
