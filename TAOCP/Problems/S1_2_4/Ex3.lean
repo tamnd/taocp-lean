@@ -21,7 +21,7 @@ def statement : Prop :=
     (n ≤ ⌊x⌋ ↔ (n : ℝ) ≤ x) ∧
     (⌊x⌋ ≤ n ↔ x < n + 1) ∧
     (n < ⌈x⌉ ↔ (n : ℝ) < x) ∧
-    ((⌊x⌋ = n ↔ (n : ℝ) ≤ x ∧ x < n + 1) ∧ (⌊x⌋ = n ↔ (n : ℝ) - 1 < x ∧ x ≤ n)) ∧
-    ((⌈x⌉ = n ↔ x - 1 < n ∧ (n : ℝ) ≤ x) ∧ (⌈x⌉ = n ↔ x ≤ n ∧ (n : ℝ) < x + 1))
+    ((⌊x⌋ = n ↔ (n : ℝ) ≤ x ∧ x < n + 1) ∧ (⌊x⌋ = n ↔ x - 1 < n ∧ (n : ℝ) ≤ x)) ∧
+    ((⌈x⌉ = n ↔ (n : ℝ) - 1 < x ∧ x ≤ n) ∧ (⌈x⌉ = n ↔ x ≤ n ∧ (n : ℝ) < x + 1))
 
 end TAOCP.S1_2_4.Ex3

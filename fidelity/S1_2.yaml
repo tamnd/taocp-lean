@@ -537,7 +537,7 @@ items:
     name: TAOCP.S1_2_4.Ex3.statement
     F1: every n and x are allowed.
     F2: ex3_f2, in ℚ.
-    F3: n/a
+    F3: n/a. The local copy of the text swaps the second condition of (e) with the first condition of (f). The statement uses the correct forms, and ex3_f2 checks them.
     F4: n/a
   - id: "1.2.4-4"
     kind: K1

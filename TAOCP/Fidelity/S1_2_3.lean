@@ -210,7 +210,7 @@ theorem ex38_f2 :
 /-- F2: for `n = 3`, `x = 2` and `y = 1`, the matrix of the answer is a right inverse of the combinatorial matrix. -/
 theorem ex39_f2 :
     Ex39.comb ℚ 3 2 1 *
-      (Matrix.of fun i j : Fin 3 => (-1 + if i = j then 2 + (3 : ℕ) * 1 else 0) / (2 * (2 + (3 : ℕ) * 1))) = 1 := by
+      (Matrix.of fun i j : Fin 3 => ((-1 + if i = j then 2 + (3 : ℕ) * 1 else 0) / (2 * (2 + (3 : ℕ) * 1)) : ℚ)) = 1 := by
   decide +kernel
 
 /-! ### Exercise 42 -/
