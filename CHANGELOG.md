@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/MIX/Assembler/Expr.lean`: the data of a MIXAL line, expressions evaluated from left to right (`+ - * / // :`), and the symbol table with local symbols `nH`, `nB`, `nF`, with checks by `decide`.
 - Solutions of exercises 1.2.3-27, 1.2.3-31, 1.2.3-33, 1.2.3-34, 1.2.3-36, 1.2.3-37, 1.2.3-39 and 1.2.3-42 in `TAOCP/Solutions/S1_2_3`.
 - Solutions of exercises 1.2.3-1, 1.2.3-6, 1.2.3-7, 1.2.3-8, 1.2.3-11, 1.2.3-12, 1.2.3-13, 1.2.3-14, 1.2.3-19 and 1.2.3-25 in `TAOCP/Solutions/S1_2_3`.
 - `TAOCP/MIX/Examples.lean`: checks of single instructions by `decide`: MOVE (with overlap and with `F = 0`), CMPA and CMP1 on fields and on minus zero, the jumps taken and not taken with rJ (JMP, JSJ, JL, JNE, JLE, JOV, JNOV, JAZ, JAP, JANN, J1P, J1N), STJ, ENTA and ENN with `M = 0`, ADD with a zero sum, LDAN of a field without the sign, LD1 of a word that does not fit, and instruction encode and decode round trips.
