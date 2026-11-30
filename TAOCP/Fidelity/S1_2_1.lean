@@ -34,7 +34,7 @@ open TAOCP.S1_2_1
 
 /-- F1: the value `a = 1` meets the hypotheses. -/
 theorem ex2_f1 : (1 : ℝ) ∈ {a : ℝ | 0 < a ∧ ∀ n : ℕ, 1 ≤ n → a ^ (n - 1) = 1} :=
-  ⟨one_pos, fun _ _ => one_pow _⟩
+  show 0 < (1 : ℝ) ∧ ∀ n : ℕ, 1 ≤ n → (1 : ℝ) ^ (n - 1) = 1 from ⟨one_pos, fun _ _ => one_pow _⟩
 
 /-- F2: with `a = 2` the claim fails at `n = 2`, so the set is not all positive reals. On the rationals, `a = 1` passes and `a = 2`, `a = 1/2` fail for `n ≤ 8`. -/
 theorem ex2_f2 : (∀ n ∈ Finset.Icc 1 8, (1 : ℚ) ^ (n - 1) = 1) ∧
@@ -61,6 +61,7 @@ theorem ex3_f2 : ∀ n ∈ Finset.Icc 1 8,
 
 /-- F7: the exercise's definition of a prime is `Nat.Prime`. -/
 theorem ex5_isPrime_iff (p : ℕ) : Ex5.IsPrime p ↔ p.Prime := by
+  unfold Ex5.IsPrime
   rw [Nat.prime_def]
   constructor
   · rintro ⟨hp, h⟩
@@ -70,13 +71,13 @@ theorem ex5_isPrime_iff (p : ℕ) : Ex5.IsPrime p ↔ p.Prime := by
 
 /-! ### Exercise 6 -/
 
-instance : DecidablePred Eq6 := fun s => inferInstanceAs (Decidable (_ ∧ _))
+instance : DecidablePred Eq6 := fun _ => instDecidableAnd
 
-/-- F1: the store before E4 in the run for `m = 1769` and `n = 551` meets the hypotheses. -/
-theorem ex6_f1 : (step^[4] (start 1769 551)).1 = .E4 ∧ Eq6 (step^[4] (start 1769 551)).2 ∧
-    ((step^[4] (start 1769 551)).2.c : ℤ) =
-      (step^[4] (start 1769 551)).2.q * (step^[4] (start 1769 551)).2.d +
-        (step^[4] (start 1769 551)).2.r := by
+/-- F1: the store before E4 in the run for `m = 1769` and `n = 551` meets the hypotheses. The steps E1, E2 and E3 come first, so the label is E4 after three steps. -/
+theorem ex6_f1 : (step^[3] (start 1769 551)).1 = .E4 ∧ Eq6 (step^[3] (start 1769 551)).2 ∧
+    ((step^[3] (start 1769 551)).2.c : ℤ) =
+      (step^[3] (start 1769 551)).2.q * (step^[3] (start 1769 551)).2.d +
+        (step^[3] (start 1769 551)).2.r := by
   decide +kernel
 
 /-- F2: for `1 ≤ m, n ≤ 6`, Eqs. (6) hold at every state after E1 in the first 40 steps. -/
@@ -160,6 +161,7 @@ theorem ex13_sharp : (Ex13.stepT^[3] (start 1 1, 0)).2 = 3 := by
 /-- F1: the natural numbers with `<` meet the hypothesis `IsWellOrdering` of parts (d) to (g). -/
 theorem ex15_f1 : Ex15.IsWellOrdering (fun x y : ℕ => x < y) := by
   classical
+  unfold Ex15.IsWellOrdering Ex15.Transitive' Ex15.Trichotomous' Ex15.HasLeast
   refine ⟨fun _ _ _ => lt_trans, fun x y => ?_, fun A ⟨a, ha⟩ => ?_⟩
   · rcases lt_trichotomy x y with h | h | h
     · exact Or.inl ⟨h, ne_of_lt h, lt_asymm h⟩
@@ -172,6 +174,7 @@ theorem ex15_f1 : Ex15.IsWellOrdering (fun x y : ℕ => x < y) := by
 /-- F2 for (b): the answer puts `0, -1, 1, -2, 2, -3, 3` in this order. -/
 theorem ex15b_f2 : Ex15.b.answer 0 (-1) ∧ Ex15.b.answer (-1) 1 ∧ Ex15.b.answer 1 (-2) ∧
     Ex15.b.answer (-2) 2 ∧ Ex15.b.answer 2 (-3) ∧ Ex15.b.answer (-3) 3 := by
+  simp only [Ex15.b.answer]
   decide +kernel
 
 end TAOCP.Fidelity.S1_2_1
