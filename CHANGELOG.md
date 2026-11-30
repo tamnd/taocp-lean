@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - `TAOCP/V1/S1_2_9.lean`: the operations on generating functions of Section 1.2.9 (Eqs. (2) to (8), (11) to (20)), the series (22) to (24), (26) to (29) with Stirling numbers and Bernoulli numbers, and the complete homogeneous sums with the recurrence (39).
+- Solutions of exercises 1.2.1-15 and 1.2.2-1 to 1.2.2-10 in `TAOCP/Solutions`.
 - `TAOCP/V1/S1_2_3.lean`: the numbered equations of Section 1.2.3: the rules for sums, change of variable, interchange of order, domain manipulation, and the arithmetic and geometric progressions.
 - `TAOCP/V1/S1_2_2.lean`: the numbered equations of Section 1.2.2: integer powers, the laws of exponents, logarithms, change of base, the digit expansion and the digit count bound.
 - `TAOCP/V1/S1_2_6.lean`: the general binomial coefficient equations of Section 1.2.6: the product form (3), the cases of (4), the factorial form (5), symmetry (6), the absorption rules (7) and (8), the addition formula (9), the sums (10), (11), (12) and (18), the binomial theorem (13) to (15), negated upper index (17) and (19), (20), and Vandermonde convolution (21).

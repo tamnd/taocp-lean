@@ -15,6 +15,7 @@ import TAOCP.Solutions.S1_2_1.Ex10
 import TAOCP.Solutions.S1_2_1.Ex11
 import TAOCP.Solutions.S1_2_1.Ex12
 import TAOCP.Solutions.S1_2_1.Ex13
+import TAOCP.Solutions.S1_2_1.Ex15
 
 /-!
 # Solutions of Section 1.2.1
