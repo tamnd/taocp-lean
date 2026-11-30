@@ -39,6 +39,27 @@ import TAOCP.Problems.S1_2_2.Ex22
 import TAOCP.Problems.S1_2_2.Ex23
 import TAOCP.Problems.S1_2_2.Ex29
 import TAOCP.Problems.S1_2_2.Ex30
+import TAOCP.Problems.S1_2_3.Ex1
+import TAOCP.Problems.S1_2_3.Ex2
+import TAOCP.Problems.S1_2_3.Ex4
+import TAOCP.Problems.S1_2_3.Ex5
+import TAOCP.Problems.S1_2_3.Ex6
+import TAOCP.Problems.S1_2_3.Ex7
+import TAOCP.Problems.S1_2_3.Ex8
+import TAOCP.Problems.S1_2_3.Ex11
+import TAOCP.Problems.S1_2_3.Ex12
+import TAOCP.Problems.S1_2_3.Ex13
+import TAOCP.Problems.S1_2_3.Ex14
+import TAOCP.Problems.S1_2_3.Ex15
+import TAOCP.Problems.S1_2_3.Ex16
+import TAOCP.Problems.S1_2_3.Ex17
+import TAOCP.Problems.S1_2_3.Ex19
+import TAOCP.Problems.S1_2_3.Ex20
+import TAOCP.Problems.S1_2_3.Ex24
+import TAOCP.Problems.S1_2_3.Ex25
+import TAOCP.Problems.S1_2_3.Ex27
+import TAOCP.Problems.S1_2_3.Ex28
+import TAOCP.Problems.S1_2_3.Ex30
 
 /-!
 # The problems
