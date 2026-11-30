@@ -1,5 +1,5 @@
 #!/bin/sh
-# Write the manifests of the pinned files of spec 09.6. manifests/problems.sha256 covers TAOCP/Problems and TAOCP/Open. manifests/notation.sha256 covers TAOCP/Notation, TAOCP/Algorithm, TAOCP/MIX and TAOCP/MMIX, because a change there changes the meaning of many problems. Run it after a change to a pinned file, and commit the manifests in the same pull request.
+# Write the manifests of the pinned files of spec 09.6. manifests/problems.sha256 covers TAOCP/Problems and TAOCP/Open. manifests/notation.sha256 covers TAOCP/Notation, TAOCP/Algorithm, TAOCP/V1 to TAOCP/V4, TAOCP/MIX and TAOCP/MMIX, because a change there changes the meaning of many problems. Run it after a change to a pinned file, and commit the manifests in the same pull request.
 set -eu
 write() {
   out=$1
@@ -18,5 +18,5 @@ write() {
   done > "$out"
 }
 write manifests/problems.sha256 TAOCP/Problems TAOCP/Open
-write manifests/notation.sha256 TAOCP/Notation TAOCP/Algorithm TAOCP/MIX TAOCP/MMIX
+write manifests/notation.sha256 TAOCP/Notation TAOCP/Algorithm TAOCP/V1 TAOCP/V2 TAOCP/V3 TAOCP/V4 TAOCP/MIX TAOCP/MMIX
 echo "the manifests are written"
