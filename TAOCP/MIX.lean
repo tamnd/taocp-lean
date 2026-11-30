@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import TAOCP.MIX.Word
 import TAOCP.MIX.Field
+import TAOCP.MIX.Machine
 
 /-!
 # The MIX machine
