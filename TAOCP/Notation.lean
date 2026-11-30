@@ -10,6 +10,12 @@ import TAOCP.Notation.Harmonic
 import TAOCP.Notation.Fibonacci
 import TAOCP.Notation.Eulerian
 import TAOCP.Notation.BigO
+import TAOCP.Notation.Pochhammer
+import TAOCP.Notation.Sum
+import TAOCP.Notation.Bernoulli
+import TAOCP.Notation.Logs
+import TAOCP.Notation.GenFun
+import TAOCP.Notation.Average
 
 /-!
 # Knuth's notation

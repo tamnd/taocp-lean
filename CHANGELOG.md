@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- The rest of the notation table of spec 06.1 in `TAOCP/Notation`: `fallingPow` and `risingPow` with their bridges to `Nat.descFactorial` and `Nat.ascFactorial`, the forms with an exponent in `ℤ`, and the Gamma form of the rising power; `lg` with its bridge to `Nat.log 2`; `ogf` and `egf` in `PowerSeries`; `avg` and `prob` over a finite type; `BigOmegaWith` and `ThetaWith` with their bridges to `IsBigO` and `IsTheta`; a note on `finsum` and `Finset.sum`; and a check that the Bernoulli numbers of the book are `bernoulli`.
+- The bridge from `kmod` to `Int.fmod` for every integer divisor, and the bridge from `binom` to `Ring.choose`.
+
 ## v0.0.1 - 2026-11-30
 
 ### Added
