@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solutions of exercises 1.2.6-16 to 1.2.6-21 in `TAOCP/Solutions/S1_2_6/`, with the helper file `Basic.lean` for sums over the integers.
 - Solutions of exercises 1.2.6-10 to 1.2.6-15 (Lucas congruences, Kummer's theorem, sums of powers, Eq. (13)) in `TAOCP/Solutions/S1_2_6/`.
 - Solutions of exercises 1.2.6-1 to 1.2.6-9 in `TAOCP/Solutions/S1_2_6/`.
 - Statements of exercises 1.2.6-26 to 1.2.6-34 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
