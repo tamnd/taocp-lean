@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- The missing aggregator `TAOCP/Problems/S1_2_6.lean`, which `TAOCP/Problems.lean` imports. Main did not build without it.
+
 ### Added
 
 - `TAOCP/V1/S1_3_2.lean`: Program M of Section 1.3.2, the book's ten instructions, proved correct as a subroutine with its exact time `5 + 5 n + 3 A` from the call to the return (`programM_correct`, `programM_time`, `programM_call`), for every byte size. `A` is linked to the count of Section 1.2.10 (`changes_eq_chg`), which gives the mean time `5 n + 2 + 3 H_n` over the orders of `n` distinct values (`programM_mean_time`). The MIXAL text assembles to the same words for the byte sizes 64 and 100.
