@@ -21,7 +21,7 @@ theorem succ_mul_binom (s : ℝ) (i : ℕ) :
   have h : (i.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero i
   have h2 : (i : ℝ) + 1 ≠ 0 := by positivity
   push_cast
-  field_simp <;> ring
+  field_simp
 
 /-- The rule `j C(s, j) = (s - j + 1) C(s, j - 1)` for every integer `j`. -/
 theorem int_mul_binom (s : ℝ) (j : ℤ) :

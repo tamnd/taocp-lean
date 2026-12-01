@@ -39,7 +39,7 @@ theorem solved : statement := by
   · have hG : Real.Gamma x ≠ 0 := (Real.Gamma_pos_of_pos hx).ne'
     rw [beta_eq_Gamma hx one_pos, beta_eq_Gamma one_pos hx, add_comm 1 x, Real.Gamma_one,
       Real.Gamma_add_one hx.ne']
-    constructor <;> (field_simp; try ring)
+    constructor <;> field_simp
   · have hG : Real.Gamma (x + y) ≠ 0 := (Real.Gamma_pos_of_pos (by linarith)).ne'
     have hxy : x + y ≠ 0 := (by linarith : 0 < x + y).ne'
     have e1 : Real.Gamma (x + 1 + y) = (x + y) * Real.Gamma (x + y) := by
@@ -50,6 +50,6 @@ theorem solved : statement := by
       beta_eq_Gamma hx hy, e1, e2,
       Real.Gamma_add_one hx.ne', Real.Gamma_add_one hy.ne']
     have hy' : y ≠ 0 := hy.ne'
-    constructor <;> (field_simp; try ring)
+    constructor <;> field_simp
 
 end TAOCP.S1_2_6.Ex40
