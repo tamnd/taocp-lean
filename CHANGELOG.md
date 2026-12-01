@@ -15,6 +15,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Statement of exercise 1.2.9-23 (Carlitz's sums) and the solutions of exercises 1.2.9-7, 15 and 25, with the helper file `TAOCP/Solutions/S1_2_9/Basic.lean` for sequences given by sums over partitions. The solutions of exercises 10 and 17 follow their new statements.
+- Solutions of exercises 1.2.5-16, 1.2.5-22, 1.2.7-3, 1.2.7-5, 1.2.7-9 and 1.2.7-13. Exercise 1.2.7-5 bounds `H_10000` by two sums of integers that the kernel computes.
 - Solution of exercise 1.2.6-34 in `TAOCP/Solutions/S1_2_6/`: Abel's formula for rising powers, from Eq. (26).
 - Solutions of exercises 1.2.7-14, 15, 16, 19, 23 and 25 in `TAOCP/Solutions/S1_2_7/`.
 - Solutions of exercises 1.2.7-1, 2, 4, 6, 10 and 11 in `TAOCP/Solutions/S1_2_7/`.
