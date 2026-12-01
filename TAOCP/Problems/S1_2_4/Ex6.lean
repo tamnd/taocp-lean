@@ -8,18 +8,18 @@ import TAOCP.Notation
 /-!
 # Exercise 1.2.4-6 [20]
 
-Which of these equations hold for all positive real `x`: (a) `⌊√⌊x⌋⌋ = ⌊√x⌋`, (b) `⌈√⌊x⌋⌉ = ⌈√x⌉`, (c) `⌈√⌊x⌋⌉ = ⌊√x⌋`? The answer has one Boolean for each equation.
+Which of these equations hold for all real `x ≥ 0`: (a) `⌊√⌊x⌋⌋ = ⌊√x⌋`, (b) `⌈√⌈x⌉⌉ = ⌈√x⌉`, (c) `⌈√⌊x⌋⌉ = ⌈√x⌉`? The answer has one Boolean for each equation.
 
 Kind: K2.
 -/
 
 namespace TAOCP.S1_2_4.Ex6
 
-def answer : Bool × Bool × Bool := (true, false, false)
+def answer : Bool × Bool × Bool := (true, true, false)
 
 def statement : Prop :=
-  ((∀ x : ℝ, 0 < x → ⌊Real.sqrt ⌊x⌋⌋ = ⌊Real.sqrt x⌋) ↔ answer.1 = true) ∧
-    ((∀ x : ℝ, 0 < x → ⌈Real.sqrt ⌊x⌋⌉ = ⌈Real.sqrt x⌉) ↔ answer.2.1 = true) ∧
-    ((∀ x : ℝ, 0 < x → ⌈Real.sqrt ⌊x⌋⌉ = ⌊Real.sqrt x⌋) ↔ answer.2.2 = true)
+  ((∀ x : ℝ, 0 ≤ x → ⌊Real.sqrt ⌊x⌋⌋ = ⌊Real.sqrt x⌋) ↔ answer.1 = true) ∧
+    ((∀ x : ℝ, 0 ≤ x → ⌈Real.sqrt ⌈x⌉⌉ = ⌈Real.sqrt x⌉) ↔ answer.2.1 = true) ∧
+    ((∀ x : ℝ, 0 ≤ x → ⌈Real.sqrt ⌊x⌋⌉ = ⌈Real.sqrt x⌉) ↔ answer.2.2 = true)
 
 end TAOCP.S1_2_4.Ex6

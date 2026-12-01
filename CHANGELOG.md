@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- Statement of exercise 1.2.4-6: part (b) is `⌈√⌈x⌉⌉ = ⌈√x⌉`, part (c) is `⌈√⌊x⌋⌉ = ⌈√x⌉`, `x` is any real with `x ≥ 0`, and the answer is (true, true, false). The solution follows the new statement. The docstring of exercise 1.2.5-20 has the bound `t^2 e^(-t) / m`.
+
 ## v0.0.7 - 2026-12-01
 
 ### Fixed
