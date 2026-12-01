@@ -77,20 +77,27 @@ theorem solved : statement := by
       exact h
   refine ⟨main, ?_⟩
   intro k
-  have h := (main (-1 / 2) k)
-  rw [h.1, h.2]
-  rw [show 2 * (-1 / 2 : ℝ) = -1 by norm_num, answer]
   rcases lt_or_ge k 0 with hk | hk
-  · rw [binom_of_neg _ (by omega : 2 * k < 0), binom_of_neg _ hk]
-    simp
-  · have h1 : binom (-1 : ℝ) (2 * k) = 1 := by
-      rw [eq17 (-1 : ℝ) (2 * k)]
-      have e : (((2 * k : ℤ) : ℝ) - -1 - 1) = ((2 * k : ℤ) : ℝ) := by ring
+  · rw [answer, binom_of_neg _ hk, binom_of_neg _ hk, mul_zero]
+  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
+    have hneg : ∀ m : ℕ, binom (-1 : ℝ) m = (-1) ^ m := by
+      intro m
+      rw [eq17 (-1 : ℝ) m]
+      have e : (((m : ℤ) : ℝ) - -1 - 1) = (m : ℝ) := by push_cast; ring
       rw [e]
-      obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (by omega : 0 ≤ 2 * k)
-      rw [hn, Int.cast_natCast, binom_natCast, Nat.choose_self, zpow_natCast, Even.neg_one_pow]
-      · simp
-      · have : (n : ℤ) = 2 * k := hn.symm
-        exact ⟨k.toNat, by omega⟩
-    rw [h1]
-    simp
+      simp [binom_natCast, zpow_natCast]
+    have h := main (-1 / 2) n
+    have e1 := h.1.trans h.2
+    rw [show (-1 / 2 : ℝ) - 1 / 2 = -1 by norm_num, show 2 * (-1 / 2 : ℝ) = -1 by norm_num,
+      show (2 : ℤ) * (n : ℤ) = ((2 * n : ℕ) : ℤ) by push_cast; ring, hneg (2 * n), hneg n,
+      pow_mul, neg_one_sq, one_pow, one_mul] at e1
+    have hs : ((-1 : ℝ) ^ n) * (-1) ^ n = 1 := by rw [← mul_pow]; simp
+    rw [answer]
+    calc binom (-1 / 2 : ℝ) n = binom (-1 / 2 : ℝ) n * (-1) ^ n * (-1) ^ n := by
+          rw [mul_assoc, hs, mul_one]
+      _ = _ := by
+          rw [e1, zpow_natCast, zpow_natCast,
+            show (-1 / 4 : ℝ) = (-1) * 4⁻¹ by norm_num, mul_pow, inv_pow, div_eq_mul_inv]
+          ring
+
+end TAOCP.S1_2_6.Ex47

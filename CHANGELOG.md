@@ -4,6 +4,14 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Fixed
+
+- Statements of exercises 1.2.6-39, 47, 49 and 56. Exercise 39 asks only for the plain row sum and the sum with signs `(-1) ^ k`. Exercise 47 has the simpler formula `C(-1/2, k) = (-1/4) ^ k C(2k, k)` as its answer. Exercise 49 is the identity of the exercise, a sum of products of `C(r, k)` and `C(-r, m - 2k)`, in place of a different identity. Exercise 56 no longer claims that each triple is unique, which the exercise does not ask. The docstring of exercise 68 explains why the ceiling of `n p` is used. The solutions of exercises 39, 47 and 56 follow the new statements.
+
+### Added
+
+- Statement of exercise 1.2.6-65, Eqs. (59) and (60) for complex `r` and `z` with `Re z > 0`.
+
 ## v0.0.6 - 2026-12-01
 
 ### Fixed

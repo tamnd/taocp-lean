@@ -65,6 +65,7 @@ import TAOCP.Problems.S1_2_6.Ex61
 import TAOCP.Problems.S1_2_6.Ex62
 import TAOCP.Problems.S1_2_6.Ex63
 import TAOCP.Problems.S1_2_6.Ex64
+import TAOCP.Problems.S1_2_6.Ex65
 import TAOCP.Problems.S1_2_6.Ex66
 import TAOCP.Problems.S1_2_6.Ex67
 import TAOCP.Problems.S1_2_6.Ex68

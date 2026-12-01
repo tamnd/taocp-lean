@@ -50,7 +50,7 @@ theorem solved : statement := by
     have : ((-1 : ℝ) ^ j * (-1) ^ j) = 1 := by rw [← pow_add, ← two_mul, pow_mul]; simp
     linear_combination (-((-1 : ℝ) ^ k * (stirling1 (k + j) k : ℝ))) * this
   simp only [answer, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · exact_mod_cast h1
   · by_cases hn : n ≤ 1
     · rw [if_pos hn] at h2 ⊢
@@ -59,10 +59,5 @@ theorem solved : statement := by
     · rw [if_neg hn] at h2 ⊢
       rw [mul_zero] at h2
       exact_mod_cast h2
-  · by_cases hn : n ≤ 1
-    · rw [if_pos hn] at h3 ⊢
-      exact_mod_cast h3
-    · rw [if_neg hn] at h3 ⊢
-      exact_mod_cast h3
 
 end TAOCP.S1_2_6.Ex39
