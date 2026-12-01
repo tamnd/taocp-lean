@@ -8,7 +8,7 @@ import TAOCP.Notation
 /-!
 # Exercise 1.2.9-22 [M21]
 
-Find a generating function `G(z)` with `[z^n] G(z) = ∑ C(r, k_0) C(r, k_1) C(r, k_2) ...` over all `k_0 + 2 k_1 + 4 k_2 + 8 k_3 + ... = n`. This is about formal power series with a natural `r`. The generating function is `1 / (1 - z)^r`, because the product of `(1 + z^(2^j))` is `1 / (1 - z)`. The statement gives the series by its coefficients, `C(n + r - 1, n)` as `Nat.multichoose r n`, says that it times `(1 - z)^r` is `1`, and says that its coefficient is the sum. Only the `k_j` with `j ≤ n` can be nonzero, and each is at most `n`.
+Find a generating function `G(z)` with `[z^n] G(z) = ∑ C(r, k_0) C(r, k_1) C(r, k_2) ...`, where the sum is over all `k_0 + 2 k_1 + 4 k_2 + 8 k_3 + ... = n`. Here `r` is any complex number. This is about formal power series. The sum is the coefficient of `z^n` in the product of the series `(1 + z^(2^j))^r` for `j ≥ 0`, and the product of the `1 + z^(2^j)` is `1 / (1 - z)`. So the answer is `1 / (1 - z)^r`. It is given as the binomial series of `(1 + u)^(-r)` with `u = -z`, whose coefficients are `C(-r, n) (-1)^n`. Only the `k_j` with `j ≤ n` can be nonzero, and each is at most `n`, so the statement takes the sum over these.
 
 Kind: K3.
 -/
@@ -17,13 +17,13 @@ open PowerSeries
 
 namespace TAOCP.S1_2_9.Ex22
 
-noncomputable def answer (r : ℕ) : ℚ⟦X⟧ := ogf (fun n => (Nat.multichoose r n : ℚ))
+/-- The series `(1 - z)^(-r)`. -/
+noncomputable def answer (r : ℂ) : ℂ⟦X⟧ := rescale (-1 : ℂ) (binomialSeries ℂ (-r))
 
 def statement : Prop :=
-  ∀ r : ℕ, answer r * (1 - X) ^ r = 1 ∧
-    ∀ n : ℕ, coeff n (answer r) =
-      ∑ k ∈ (Fintype.piFinset fun _ : Fin (n + 1) => Finset.range (n + 1)).filter
-          (fun k => ∑ j : Fin (n + 1), 2 ^ (j : ℕ) * k j = n),
-        ∏ j : Fin (n + 1), (r.choose (k j) : ℚ)
+  ∀ (r : ℂ) (n : ℕ), coeff n (answer r) =
+    ∑ k ∈ (Fintype.piFinset fun _ : Fin (n + 1) => Finset.range (n + 1)).filter
+        (fun k => ∑ j : Fin (n + 1), 2 ^ (j : ℕ) * k j = n),
+      ∏ j : Fin (n + 1), Ring.choose r (k j)
 
 end TAOCP.S1_2_9.Ex22

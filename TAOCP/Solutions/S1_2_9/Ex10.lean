@@ -4,6 +4,7 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 -/
 import Mathlib
 import TAOCP.V1.S1_2_9
+import TAOCP.Solutions.S1_2_9.Basic
 import TAOCP.Problems.S1_2_9.Ex10
 
 /-! # Exercise 1.2.9-10: a solution -/
@@ -61,8 +62,15 @@ theorem solved : statement := by
     simp only [coeff_mk, coeff_answer] at h
     rw [mul_comm ((m : ℚ) + 1), h]
     exact Finset.sum_congr rfl fun p _ => by ring
-  refine ⟨fun m => coeff_answer s x m, newton, ?_⟩
   have e0 : e s x 0 = 1 := by simp [e]
+  have formula : ∀ m : ℕ, e s x m = ∑ p : Nat.Partition m, answerTerm s x p := by
+    intro m
+    refine (partition_formula (fun j => (-1 : ℚ) ^ (j + 1) * powSum s x j) (e s x) e0
+      (fun m => ?_) m).trans rfl
+    rw [newton m]
+    refine Finset.sum_congr rfl fun p _ => ?_
+    ring
+  refine ⟨fun m => coeff_answer s x m, formula, ?_⟩
   have n0 := newton 0
   have n1 := newton 1
   have n2 := newton 2

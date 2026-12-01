@@ -9,7 +9,7 @@ import TAOCP.V1.S1_2_9
 /-!
 # Exercise 1.2.9-10 [M25]
 
-The elementary symmetric function `e_m` is the sum of `x_(j_1) ... x_(j_m)` over `1 ≤ j_1 < ... < j_m ≤ n`. Find its generating function and express `e_m` in terms of the power sums `S_j` of Eq. (34). Write out `e_1, e_2, e_3, e_4`. The generating function is `(1 + x_1 z) ... (1 + x_n z)`. The statement says that its coefficients are the `e_m`, that the `e_m` obey the recurrence `(m + 1) e_(m+1) = ∑_(i + j = m) (-1)^j e_i S_(j+1)`, and that `e_1, ..., e_4` have the stated formulas in the power sums. The sum for `e_m` runs over the subsets of size `m` of the index set.
+The elementary symmetric function `e_m` is the sum of `x_(j_1) ... x_(j_m)` over `1 ≤ j_1 < ... < j_m ≤ n`. Find its generating function and express `e_m` in terms of the power sums `S_j` of Eq. (34). Write out `e_1, e_2, e_3, e_4`. The generating function is `(1 + x_1 z) ... (1 + x_n z)`, which is `exp(S_1 z - S_2 z^2 / 2 + S_3 z^3 / 3 - ...)`. So `e_m` is a sum over the partitions of `m` like Eq. (38): the partition with `k_j` parts equal to `j` gives the product of `((-1)^(j+1) S_j)^(k_j) / (j^(k_j) k_j!)`. The statement says that the coefficients of the generating function are the `e_m`, that `e_m` is this sum, and that `e_1, ..., e_4` have the stated formulas in the power sums. The sum for `e_m` runs over the subsets of size `m` of the index set.
 
 Kind: K3.
 -/
@@ -26,6 +26,11 @@ def e {ι : Type} (s : Finset ι) (x : ι → ℚ) (m : ℕ) : ℚ :=
 noncomputable def answer {ι : Type} (s : Finset ι) (x : ι → ℚ) : ℚ⟦X⟧ :=
   ∏ i ∈ s, (1 + C (x i) * X)
 
+/-- The term of the formula for `e_m` that belongs to the partition `p` of `m`. -/
+def answerTerm {ι : Type} (s : Finset ι) (x : ι → ℚ) {m : ℕ} (p : Nat.Partition m) : ℚ :=
+  ∏ j ∈ p.parts.toFinset, ((-1 : ℚ) ^ (j + 1) * powSum s x j) ^ p.parts.count j /
+    ((j : ℚ) ^ p.parts.count j * (p.parts.count j).factorial)
+
 /-- The formulas for `e_1, e_2, e_3, e_4` in the power sums. -/
 def answerE (S₁ S₂ S₃ S₄ : ℚ) : ℚ × ℚ × ℚ × ℚ :=
   (S₁, (S₁ ^ 2 - S₂) / 2, (S₁ ^ 3 - 3 * S₁ * S₂ + 2 * S₃) / 6,
@@ -34,8 +39,7 @@ def answerE (S₁ S₂ S₃ S₄ : ℚ) : ℚ × ℚ × ℚ × ℚ :=
 def statement : Prop :=
   ∀ (ι : Type) (s : Finset ι) (x : ι → ℚ),
     (∀ m : ℕ, coeff m (answer s x) = e s x m) ∧
-    (∀ m : ℕ, ((m : ℚ) + 1) * e s x (m + 1) =
-      ∑ p ∈ Finset.HasAntidiagonal.antidiagonal m, (-1 : ℚ) ^ p.2 * e s x p.1 * powSum s x (p.2 + 1)) ∧
+    (∀ m : ℕ, e s x m = ∑ p : Nat.Partition m, answerTerm s x p) ∧
     (e s x 1, e s x 2, e s x 3, e s x 4) =
       answerE (powSum s x 1) (powSum s x 2) (powSum s x 3) (powSum s x 4)
 

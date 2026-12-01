@@ -8,7 +8,7 @@ import TAOCP.Notation
 /-!
 # Exercise 1.2.9-15 [M28]
 
-Find a closed form for `G_n(z) = ∑_(0 ≤ k ≤ n) C(n - k, k) z^k`, which is also `∑_(0 ≤ k ≤ n) C(2k - n - 1, k) (-z)^k`, by studying `∑ G_n(z) w^n`. The statement is for complex `z`. Let `w` be a nonzero square root of `1 + 4 z`. Then `G_n(z) = ((1 + w)^(n+1) - (1 - w)^(n+1)) / (2^(n+1) w)`, and `G_n(z)` is also given by the second sum, whose binomial coefficients have an integer upper index that can be negative.
+Find a closed form for `G_n(z) = ∑_(0 ≤ k ≤ n) C(n - k, k) z^k`, which is also `∑_(0 ≤ k ≤ n) C(2k - n - 1, k) (-z)^k`, by studying `∑ G_n(z) w^n`. The statement is for every complex `z`. If `w` is a nonzero square root of `1 + 4 z`, then `G_n(z) = ((1 + w)^(n+1) - (1 - w)^(n+1)) / (2^(n+1) w)`. If `1 + 4 z = 0`, that is `z = -1/4`, then `G_n(z) = (n + 1) / 2^n`. The statement also says that `G_n(z)` is given by the second sum, whose binomial coefficients have an integer upper index that can be negative.
 
 Kind: K3.
 -/
@@ -22,9 +22,13 @@ def G (n : ℕ) (z : ℂ) : ℂ := ∑ k ∈ Finset.range (n + 1), ((n - k).choo
 noncomputable def answer (n : ℕ) (w : ℂ) : ℂ :=
   ((1 + w) ^ (n + 1) - (1 - w) ^ (n + 1)) / (2 ^ (n + 1) * w)
 
+/-- The value at `z = -1/4`, where `1 + 4 z` has no nonzero square root. -/
+noncomputable def answerZero (n : ℕ) : ℂ := ((n : ℂ) + 1) / 2 ^ n
+
 def statement : Prop :=
-  ∀ (n : ℕ) (z w : ℂ), w ^ 2 = 1 + 4 * z → w ≠ 0 →
-    G n z = answer n w ∧
+  ∀ (n : ℕ) (z : ℂ),
+    (∀ w : ℂ, w ^ 2 = 1 + 4 * z → w ≠ 0 → G n z = answer n w) ∧
+      (1 + 4 * z = 0 → G n z = answerZero n) ∧
       G n z = ∑ k ∈ Finset.range (n + 1), (Ring.choose (2 * (k : ℤ) - n - 1) k : ℂ) * (-z) ^ k
 
 end TAOCP.S1_2_9.Ex15
