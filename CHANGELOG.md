@@ -14,6 +14,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Statements of exercises 1.2.6-51 to 1.2.6-58 and solutions of exercises 52, 54, 55 and 56 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`. Exercises 51, 53, 57 and 58 are stated and not yet proved.
 - Statements of exercises 1.2.6-43 to 1.2.6-50 and solutions of exercises 47, 48 and 50 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`. Exercises 43 to 46 and 49 are stated and not yet proved.
 - Statements of exercises 1.2.6-35 to 1.2.6-42 and solutions of exercises 35, 36, 37 and 39 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`, with the helper file `TAOCP/Solutions/S1_2_6/Helpers.lean`. Exercises 38, 40, 41 and 42 are stated and not yet proved.
 - Solution of exercise 1.2.9-18: the sums of products over strictly and weakly increasing sequences are Stirling numbers, by recurrences on `n`.
