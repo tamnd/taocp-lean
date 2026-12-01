@@ -26,7 +26,7 @@ theorem solved : statement := by
       have h2 : ((⌊√x⌋ : ℤ) : ℝ) ^ 2 ≤ x := by
         calc ((⌊√x⌋ : ℤ) : ℝ) ^ 2 ≤ (√x) ^ 2 :=
               pow_le_pow_left₀ (by exact_mod_cast h0) h1 2
-          _ = x := Real.sq_sqrt hx.le
+          _ = x := Real.sq_sqrt hx
       have h3 : (⌊√x⌋ : ℤ) ^ 2 ≤ ⌊x⌋ := Int.le_floor.2 (by exact_mod_cast h2)
       apply Real.le_sqrt_of_sq_le
       exact_mod_cast h3
