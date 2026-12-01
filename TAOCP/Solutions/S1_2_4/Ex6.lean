@@ -26,10 +26,21 @@ theorem solved : statement := by
       have h2 : ((⌊√x⌋ : ℤ) : ℝ) ^ 2 ≤ x := by
         calc ((⌊√x⌋ : ℤ) : ℝ) ^ 2 ≤ (√x) ^ 2 :=
               pow_le_pow_left₀ (by exact_mod_cast h0) h1 2
-          _ = x := Real.sq_sqrt hx.le
+          _ = x := Real.sq_sqrt hx
       have h3 : (⌊√x⌋ : ℤ) ^ 2 ≤ ⌊x⌋ := Int.le_floor.2 (by exact_mod_cast h2)
       apply Real.le_sqrt_of_sq_le
       exact_mod_cast h3
+  · intro x hx
+    apply le_antisymm
+    · have h1 : √x ≤ ((⌈√x⌉ : ℤ) : ℝ) := Int.le_ceil _
+      obtain ⟨h2, h3⟩ := Real.sqrt_le_iff.1 h1
+      apply Int.ceil_le.2
+      apply Real.sqrt_le_iff.2
+      refine ⟨h2, ?_⟩
+      have h4 : ⌈x⌉ ≤ (⌈√x⌉ : ℤ) ^ 2 := Int.ceil_le.2 (by exact_mod_cast h3)
+      exact_mod_cast h4
+    · apply Int.ceil_mono
+      exact Real.sqrt_le_sqrt (Int.le_ceil x)
   · intro h
     have := h (3 / 2) (by norm_num)
     have e1 : ⌊(3 / 2 : ℝ)⌋ = 1 := by rw [Int.floor_eq_iff]; norm_num
@@ -42,22 +53,6 @@ theorem solved : statement := by
           rw [Real.lt_sqrt (by norm_num)]; norm_num
         push_cast; linarith
       · apply Real.sqrt_le_iff.2; constructor <;> norm_num
-    omega
-  · intro h
-    have := h 2 (by norm_num)
-    have e1 : ⌊(2 : ℝ)⌋ = 2 := by simp
-    rw [e1] at this
-    have e3 : ⌊√(2 : ℝ)⌋ = 1 := by
-      rw [Int.floor_eq_iff]; constructor
-      · push_cast
-        apply Real.le_sqrt_of_sq_le; norm_num
-      · push_cast; rw [Real.sqrt_lt' (by norm_num)]; norm_num
-    have e4 : ⌈√((2 : ℤ) : ℝ)⌉ = 2 := by
-      rw [Int.ceil_eq_iff]; constructor
-      · push_cast
-        rw [Real.lt_sqrt (by norm_num)]; norm_num
-      · push_cast; apply Real.sqrt_le_iff.2; constructor <;> norm_num
-    rw [e3, e4] at this
     omega
 
 end TAOCP.S1_2_4.Ex6
