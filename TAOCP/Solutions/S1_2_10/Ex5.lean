@@ -16,7 +16,8 @@ theorem solved : statement := by
   refine ⟨by rw [h1]; norm_num [answer], ?_⟩
   rw [h2]
   simp only [answer]
-  have : (((3 / 5 : ℚ) * (1 - 3 / 5) * 12 : ℚ) : ℝ) = (6 / 5) ^ 2 * 2 := by norm_num
+  have : (((3 / 5 : ℚ) * (1 - 3 / 5) * ((12 : ℕ) : ℚ) : ℚ) : ℝ) = (6 / 5) ^ 2 * 2 := by
+    push_cast; norm_num
   rw [this, Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]
   ring
 

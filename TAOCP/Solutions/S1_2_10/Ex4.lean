@@ -22,8 +22,9 @@ theorem solved : statement := by
     rw [hs]
     rcases k with _ | k
     · simp [ih, answer, pow_succ]
+      ring
     · simp only [ih, answer, Nat.add_one_ne_zero, if_false, Nat.add_sub_cancel]
-      rw [Nat.choose_succ_succ_eq]
+      rw [Nat.choose_succ_succ]
       push_cast
       rcases Nat.lt_or_ge n k with h | h
       · have h1 : n.choose (k + 1) = 0 := Nat.choose_eq_zero_of_lt (by omega)

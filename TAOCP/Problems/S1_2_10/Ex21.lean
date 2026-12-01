@@ -16,9 +16,9 @@ namespace TAOCP.S1_2_10.Ex21
 
 def statement : Prop :=
   ∀ (p : ℝ) (n : ℕ) (ε : ℝ), 0 < p → p < 1 → 0 ≤ ε →
-    (∑ k ∈ (Finset.range (n + 1)).filter (fun k => (n : ℝ) * (p + ε) ≤ k),
+    (∑ k ∈ (Finset.range (n + 1)).filter (fun k : ℕ => (n : ℝ) * (p + ε) ≤ k),
         (n.choose k : ℝ) * p ^ k * (1 - p) ^ (n - k) ≤ Real.exp (-(ε ^ 2 * n) / (2 * (1 - p)))) ∧
-    (∑ k ∈ (Finset.range (n + 1)).filter (fun k => (k : ℝ) ≤ n * (p - ε)),
+    (∑ k ∈ (Finset.range (n + 1)).filter (fun k : ℕ => (k : ℝ) ≤ n * (p - ε)),
         (n.choose k : ℝ) * p ^ k * (1 - p) ^ (n - k) ≤ Real.exp (-(ε ^ 2 * n) / (2 * p)))
 
 end TAOCP.S1_2_10.Ex21
