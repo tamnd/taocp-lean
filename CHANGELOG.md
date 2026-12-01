@@ -14,6 +14,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Statements of exercises 1.2.6-59 to 1.2.6-64 and 1.2.6-66 to 1.2.6-68 and solutions of exercises 59, 60 and 67 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`. Exercises 61 to 64, 66 and 68 are stated and not yet proved. Exercise 65 is not stated.
 - Statements of exercises 1.2.6-51 to 1.2.6-58 and solutions of exercises 52, 54, 55 and 56 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`. Exercises 51, 53, 57 and 58 are stated and not yet proved.
 - Statements of exercises 1.2.6-43 to 1.2.6-50 and solutions of exercises 47, 48 and 50 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`. Exercises 43 to 46 and 49 are stated and not yet proved.
 - Statements of exercises 1.2.6-35 to 1.2.6-42 and solutions of exercises 35, 36, 37 and 39 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`, with the helper file `TAOCP/Solutions/S1_2_6/Helpers.lean`. Exercises 38, 40, 41 and 42 are stated and not yet proved.
