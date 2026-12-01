@@ -41,6 +41,10 @@ import TAOCP.Solutions.S1_2_6.Ex39
 import TAOCP.Solutions.S1_2_6.Ex47
 import TAOCP.Solutions.S1_2_6.Ex48
 import TAOCP.Solutions.S1_2_6.Ex50
+import TAOCP.Solutions.S1_2_6.Ex52
+import TAOCP.Solutions.S1_2_6.Ex54
+import TAOCP.Solutions.S1_2_6.Ex55
+import TAOCP.Solutions.S1_2_6.Ex56
 
 /-!
 # Solutions of Section 1.2.6
