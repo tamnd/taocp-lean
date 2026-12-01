@@ -38,16 +38,25 @@ import TAOCP.Solutions.S1_2_6.Ex35
 import TAOCP.Solutions.S1_2_6.Ex36
 import TAOCP.Solutions.S1_2_6.Ex37
 import TAOCP.Solutions.S1_2_6.Ex39
+import TAOCP.Solutions.S1_2_6.Ex40
+import TAOCP.Solutions.S1_2_6.Ex41
+import TAOCP.Solutions.S1_2_6.Ex42
+import TAOCP.Solutions.S1_2_6.Ex43
+import TAOCP.Solutions.S1_2_6.Ex44
 import TAOCP.Solutions.S1_2_6.Ex47
 import TAOCP.Solutions.S1_2_6.Ex48
 import TAOCP.Solutions.S1_2_6.Ex50
 import TAOCP.Solutions.S1_2_6.Ex52
+import TAOCP.Solutions.S1_2_6.Ex53
 import TAOCP.Solutions.S1_2_6.Ex54
 import TAOCP.Solutions.S1_2_6.Ex55
 import TAOCP.Solutions.S1_2_6.Ex56
+import TAOCP.Solutions.S1_2_6.Ex58
 import TAOCP.Solutions.S1_2_6.Ex59
 import TAOCP.Solutions.S1_2_6.Ex60
+import TAOCP.Solutions.S1_2_6.Ex61
 import TAOCP.Solutions.S1_2_6.Ex67
+import TAOCP.Solutions.S1_2_6.Ex68
 
 /-!
 # Solutions of Section 1.2.6
