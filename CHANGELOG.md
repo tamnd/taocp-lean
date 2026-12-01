@@ -19,6 +19,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Statements of exercises 1.2.6-18 to 1.2.6-25 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
 - Statements of exercises 1.2.6-10 to 1.2.6-17 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
 - Statements of exercises 1.2.6-1 to 1.2.6-9 (binomial coefficients) in `TAOCP/Problems/S1_2_6/`.
+- Statements of the exercises 1, 2, 3, 5, 6, 7, 8 and 9 of Section 1.2.9 (generating functions) in `TAOCP/Problems/S1_2_9/`, and the solutions of 1, 2, 3, 5, 6, 8 and 9 in `TAOCP/Solutions/S1_2_9/`.
 - `TAOCP/MIX/Logic`: STJ with the field `(0:2)` as a record update (`State.exec_stj_addr`, from `Word.store_zero_two`), and the rule `Triple.code_pre` for code that the precondition puts in memory, such as the return jump that a subroutine stores before it runs.
 
 ## v0.0.5 - 2026-12-01

@@ -8,5 +8,6 @@ import TAOCP.Solutions.S1_2_3
 import TAOCP.Solutions.S1_2_4
 import TAOCP.Solutions.S1_2_5
 import TAOCP.Solutions.S1_2_6
+import TAOCP.Solutions.S1_2_9
 
 /-! # The solutions, one file for each solved exercise (spec 06.8) -/
