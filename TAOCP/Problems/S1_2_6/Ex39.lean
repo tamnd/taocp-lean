@@ -8,7 +8,7 @@ import TAOCP.Notation
 /-!
 # Exercise 1.2.6-39 [M10]
 
-What is the sum of the numbers in each row of Stirling's first triangle, `∑ [n, k]`, and what is the sum `∑ [n, k] (-1) ^ k` with alternating signs? The answer is `n!`, and `[n = 0] - [n = 1]`, that is `(-1) ^ n` for `n ≤ 1` and `0` otherwise. The terms with `k > n` are zero.
+Find the row sums of the Stirling numbers of the first kind `[n, k]`, first plain and then with the signs `(-1) ^ k`. The answer is `n!` for the plain sum. The signed sum is `[n = 0] - [n = 1]`, that is `(-1) ^ n` for `n ≤ 1` and `0` otherwise. The terms with `k > n` are zero.
 
 Kind: K3.
 -/

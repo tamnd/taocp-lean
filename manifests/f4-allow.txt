@@ -1,0 +1,5 @@
+# Answers of kind K3 or K4 that F4 lets through. Each line is a path and a reason. A reviewer reads every line.
+TAOCP/Problems/S1_2_9/Ex10.lean The generating function is the product of the n factors (1 + x_i z), and e_m is a sum over the partitions of m, the form of Eq. (38). Neither is the sum over the subsets that defines e_m.
+TAOCP/Problems/S1_2_9/Ex11.lean The product runs over the distinct parts of a partition and gives k_1! ... k_m!. It is not the quantity.
+TAOCP/Problems/S1_2_9/Ex13.lean The answer is G(e^(-s)) / s, and G is the generating function that the exercise gives. The tsum is the definition of G, not the integral.
+TAOCP/Problems/S1_2_9/Ex16.lean The sum 1 + z + ... + z^r has fixed length r + 1, and the statement also gives the form ((1 - z^(r+1)) / (1 - z))^n without division.
