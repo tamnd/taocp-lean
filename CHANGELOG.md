@@ -11,6 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solution of exercise 1.2.6-34 in `TAOCP/Solutions/S1_2_6/`: Abel's formula for rising powers, from Eq. (26).
 - Solutions of exercises 1.2.7-14, 15, 16, 19, 23 and 25 in `TAOCP/Solutions/S1_2_7/`.
 - Solutions of exercises 1.2.7-1, 2, 4, 6, 10 and 11 in `TAOCP/Solutions/S1_2_7/`.
 - Solutions of exercises 1.2.5-10 to 1.2.5-25 (the ones that are proved) in `TAOCP/Solutions/S1_2_5/`.
