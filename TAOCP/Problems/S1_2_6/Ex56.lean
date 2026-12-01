@@ -8,7 +8,7 @@ import TAOCP.Notation
 /-!
 # Exercise 1.2.6-56 [20]
 
-(The combinatorial number system.) For each `n = 0, 1, ..., 20`, find three integers `a, b, c` with `n = C(a, 3) + C(b, 2) + C(c, 1)` and `a > b > c ≥ 0`. The statement gives the triples, and says that each one works and is the only one.
+(The combinatorial number system.) For each `n = 0, 1, ..., 20`, find three integers `a, b, c` with `n = C(a, 3) + C(b, 2) + C(c, 1)` and `a > b > c ≥ 0`. The statement gives a triple for each `n` and says that it works. (Each triple is in fact the only one, but the exercise does not ask for that.)
 
 Kind: K3.
 -/
@@ -43,8 +43,6 @@ def answer : ℕ → ℕ × ℕ × ℕ
 def statement : Prop :=
   ∀ n : ℕ, n ≤ 20 →
     (answer n).2.2 < (answer n).2.1 ∧ (answer n).2.1 < (answer n).1 ∧
-      n = (answer n).1.choose 3 + (answer n).2.1.choose 2 + (answer n).2.2.choose 1 ∧
-      ∀ t : ℕ × ℕ × ℕ, t.2.2 < t.2.1 → t.2.1 < t.1 →
-        n = t.1.choose 3 + t.2.1.choose 2 + t.2.2.choose 1 → t = answer n
+      n = (answer n).1.choose 3 + (answer n).2.1.choose 2 + (answer n).2.2.choose 1
 
 end TAOCP.S1_2_6.Ex56

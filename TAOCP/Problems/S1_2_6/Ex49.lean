@@ -8,19 +8,15 @@ import TAOCP.Notation
 /-!
 # Exercise 1.2.6-49 [M20]
 
-Show that the identity `(1 + x) ^ r = (1 - x ^ 2) ^ r (1 - x) ^ (-r)` implies a relation on binomial coefficients. The relation is obtained by comparing coefficients of `x ^ n` in `(1 + x) ^ r (1 - x) ^ r = (1 - x ^ 2) ^ r`: `∑_k (-1) ^ k C(r, k) C(r, n - k)` is `(-1) ^ (n / 2) C(r, n / 2)` for even `n` and `0` for odd `n`. It is stated for real `r` and natural `n`.
+Show that the identity `(1 + x) ^ r = (1 - x ^ 2) ^ r (1 - x) ^ (-r)` implies a relation on binomial coefficients. The relation comes from the coefficients of `x ^ m` on both sides: `C(r, m) = ∑_k C(r, k) C(-r, m - 2k) (-1) ^ (m + k)`, for real `r` and integer `m`. The sum is over all integers `k`, and only the terms with `0 ≤ 2k ≤ m` can be nonzero.
 
-Kind: K3.
+Kind: K1.
 -/
 
 namespace TAOCP.S1_2_6.Ex49
 
-/-- The value of the alternating convolution. -/
-noncomputable def answer (r : ℝ) (n : ℕ) : ℝ :=
-  if Even n then (-1 : ℝ) ^ (n / 2) * binom r ((n / 2 : ℕ) : ℤ) else 0
-
 def statement : Prop :=
-  ∀ (r : ℝ) (n : ℕ),
-    ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * binom r k * binom r ((n : ℤ) - k) = answer r n
+  ∀ (r : ℝ) (m : ℤ),
+    binom r m = ∑ᶠ k : ℤ, binom r k * binom (-r) (m - 2 * k) * (-1 : ℝ) ^ (m + k)
 
 end TAOCP.S1_2_6.Ex49
