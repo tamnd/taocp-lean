@@ -1062,7 +1062,7 @@ items:
   - id: "1.2.7-20"
     kind: K1
     name: TAOCP.S1_2_7.Ex20.statement
-    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F1: a_k = 1/2^k and x₀ = 1 meet the hypotheses, with F = 2 and S the sum of H_k/2^k. The case a = 0 with F = S = 0 is also in range.
     F2: n/a
     F3: n/a
     F4: n/a

@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Fixed
 
 - Statements of exercises 1.2.5-10 and 1.2.5-22. Exercise 10 now says that `Γ(x + 1) = x Γ(x)` holds wherever `Γ(x)` is finite. The old statement said that the identity fails for some real `x`, and it held only because Mathlib sets `Γ(0) = 0`. Exercise 22 gets part (c), which says that the hypothesis forces `x!` to be the limit of Eq. (13). The solution of exercise 10 is proved again.
+- Statement of exercise 1.2.7-20: the series may converge only conditionally and the integral is improper at 1, as in the book. The old statement assumed absolute convergence with the weights `H_k`. The new one assumes that the sum on the left converges, since it can diverge when `f(x₀)` converges.
 - The missing aggregator `TAOCP/Problems/S1_2_6.lean`, which `TAOCP/Problems.lean` imports. Main did not build without it.
 - Statements of exercises 1.2.6-21 to 1.2.6-24, 1.2.6-27 and 1.2.6-30: exercise 21 now says that the identity fails as a polynomial identity for every `r`, `m`, `n`, exercise 22 has the right special value of `s`, Eq. (26) holds without the condition `r ≠ t k`, and exercise 30 has the closed form for all `n` and `m`.
 
