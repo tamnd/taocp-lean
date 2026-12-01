@@ -10,14 +10,7 @@ import TAOCP.Problems.S1_2_5.Ex10
 namespace TAOCP.S1_2_5.Ex10
 
 /-- The solution of exercise 1.2.5-10. -/
-theorem solved : statement := by
-  unfold statement answer
-  constructor
-  · intro h
-    exfalso
-    have := h 0
-    simp at this
-  · intro h
-    exact absurd h (by simp)
+theorem solved : statement := fun x hx =>
+  Real.Gamma_add_one (by simpa using hx 0)
 
 end TAOCP.S1_2_5.Ex10

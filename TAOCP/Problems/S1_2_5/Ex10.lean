@@ -8,16 +8,14 @@ import TAOCP.Notation
 /-!
 # Exercise 1.2.5-10 [HM20]
 
-Does `Γ(x + 1) = x Γ(x)` hold for all real `x`? The book treats `Γ` as infinite at zero and at the negative integers, and Mathlib sets it to 0 there. At `x = 0` the identity fails in both conventions (`Γ(1) = 1`, while the right side is 0 or undefined). The statement is the claim for all real `x`, with the answer `false`. Contrast the termial function of exercise 7, for which the identity holds for all `x`.
+Does `Γ(x + 1) = x Γ(x)` hold for all real `x`? It holds at every real `x` where `Γ(x)` is finite, that is, when `x` is not 0 or a negative integer. At those points the book takes `Γ(x)` to be infinite, so the identity has no value there. Mathlib sets `Γ` to 0 at these points, which is a convention and not part of the exercise, so the statement says nothing about them. Contrast the termial function of exercise 7, for which the identity holds for all `x`.
 
-Kind: K2.
+Kind: K1.
 -/
 
 namespace TAOCP.S1_2_5.Ex10
 
-def answer : Bool := false
-
 def statement : Prop :=
-  (∀ x : ℝ, Real.Gamma (x + 1) = x * Real.Gamma x) ↔ answer = true
+  ∀ x : ℝ, (∀ n : ℕ, x ≠ -(n : ℝ)) → Real.Gamma (x + 1) = x * Real.Gamma x
 
 end TAOCP.S1_2_5.Ex10
