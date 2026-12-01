@@ -5,10 +5,14 @@ Released under the Apache 2.0 licence as described in the file LICENSE.
 
 import TAOCP.Solutions.S1_2_7.Ex1
 import TAOCP.Solutions.S1_2_7.Ex2
+import TAOCP.Solutions.S1_2_7.Ex3
 import TAOCP.Solutions.S1_2_7.Ex4
+import TAOCP.Solutions.S1_2_7.Ex5
 import TAOCP.Solutions.S1_2_7.Ex6
+import TAOCP.Solutions.S1_2_7.Ex9
 import TAOCP.Solutions.S1_2_7.Ex10
 import TAOCP.Solutions.S1_2_7.Ex11
+import TAOCP.Solutions.S1_2_7.Ex13
 import TAOCP.Solutions.S1_2_7.Ex14
 import TAOCP.Solutions.S1_2_7.Ex15
 import TAOCP.Solutions.S1_2_7.Ex16
