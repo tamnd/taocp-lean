@@ -13,7 +13,14 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Statement of exercise 1.2.9-23 (Carlitz's sums) and the solutions of exercises 1.2.9-7, 15 and 25, with the helper file `TAOCP/Solutions/S1_2_9/Basic.lean` for sequences given by sums over partitions. The solutions of exercises 10 and 17 follow their new statements.
+- Solution of exercise 1.2.6-34 in `TAOCP/Solutions/S1_2_6/`: Abel's formula for rising powers, from Eq. (26).
+- Solutions of exercises 1.2.7-14, 15, 16, 19, 23 and 25 in `TAOCP/Solutions/S1_2_7/`.
+- Solutions of exercises 1.2.7-1, 2, 4, 6, 10 and 11 in `TAOCP/Solutions/S1_2_7/`.
+- Solutions of exercises 1.2.5-10 to 1.2.5-25 (the ones that are proved) in `TAOCP/Solutions/S1_2_5/`.
+- Solutions of exercises 1.2.5-1 to 1.2.5-9 in `TAOCP/Solutions/S1_2_5/`.
+- Solution of exercise 1.2.6-31 in `TAOCP/Solutions/S1_2_6/`, by three Vandermonde convolutions.
 - Statements of the exercises 18, 19, 20, 22, 24 and 25 of Section 1.2.9 in `TAOCP/Problems/S1_2_9/`, and the solutions of 20 and 24 in `TAOCP/Solutions/S1_2_9/`.
+- Solutions of exercises 1.2.6-22, 1.2.6-24, 1.2.6-27, 1.2.6-28 and 1.2.6-30 in `TAOCP/Solutions/S1_2_6/`. Exercise 24 proves Eq. (26) in full, as a polynomial identity in `s`.
 - Statements of the exercises 10 to 17 of Section 1.2.9 in `TAOCP/Problems/S1_2_9/`, and the solutions of 10, 12, 14, 16 and 17 in `TAOCP/Solutions/S1_2_9/`.
 - `TAOCP/V1/S1_3_2.lean`: Program M of Section 1.3.2, the book's ten instructions, proved correct as a subroutine with its exact time `5 + 5 n + 3 A` from the call to the return (`programM_correct`, `programM_time`, `programM_call`), for every byte size. `A` is linked to the count of Section 1.2.10 (`changes_eq_chg`), which gives the mean time `5 n + 2 + 3 H_n` over the orders of `n` distinct values (`programM_mean_time`). The MIXAL text assembles to the same words for the byte sizes 64 and 100.
 - Solutions of exercises 1.2.6-23, 1.2.6-29, 1.2.6-32 and 1.2.6-33 in `TAOCP/Solutions/S1_2_6/`.
