@@ -11,6 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solutions of exercises 1.2.7-14, 15, 16, 19, 23 and 25 in `TAOCP/Solutions/S1_2_7/`.
 - Solutions of exercises 1.2.7-1, 2, 4, 6, 10 and 11 in `TAOCP/Solutions/S1_2_7/`.
 - Solutions of exercises 1.2.5-10 to 1.2.5-25 (the ones that are proved) in `TAOCP/Solutions/S1_2_5/`.
 - Solutions of exercises 1.2.5-1 to 1.2.5-9 in `TAOCP/Solutions/S1_2_5/`.
