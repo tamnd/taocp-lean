@@ -13,6 +13,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Added
 
 - Solutions of exercises 1.2.6-40 to 44, 53, 58, 61 and 68 in `TAOCP/Solutions/S1_2_6/`. Exercise 40 links the beta integral to the Gamma function, and exercises 41 to 44 follow from it. Exercise 53 has both parts, exercise 58 is the q-binomial theorem, exercise 61 is the inverse relation of the Stirling numbers, and exercise 68 is the mean absolute deviation with `m = ⌈n p⌉`.
+- Statements of exercises 1.2.10-1, 3 to 11, 13 to 15 and 18 to 22 in `TAOCP/Problems/S1_2_10/`, and solutions of exercises 1, 4, 5, 8 and 19 in `TAOCP/Solutions/S1_2_10/`. The new definition `kappa` in `TAOCP/V1/S1_2_10.lean` is the semi-invariant of Eq. (23). Exercises 2, 12, 16 and 17 are not stated, because they ask for general distributions.
 - Statement of exercise 1.2.6-65, Eqs. (59) and (60) for complex `r` and `z` with `Re z > 0`.
 
 ## v0.0.6 - 2026-12-01

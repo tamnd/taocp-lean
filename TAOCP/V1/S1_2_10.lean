@@ -15,7 +15,7 @@ The model of Algorithm M takes the list in the order of examination: its head is
 
 Partial forms: Eq. (8) is stated in its product form only, not as `binom (z + n) n / (z + n)`. Eqs. (19) and (22) give the mean and the variance; the minimum and maximum of those examples are not stated. The tail inequalities (24) and (25) are stated for a natural bound `r`.
 
-Left out: Taylor's formula (21), the cumulants of Eq. (23), and Chebyshev's inequality, which has no number in the book.
+Left out: Taylor's formula (21), the theory of the cumulants of Eq. (23) (only their definition `kappa` is given), and Chebyshev's inequality, which has no number in the book.
 -/
 
 open Finset Polynomial TAOCP
@@ -625,6 +625,12 @@ theorem eq22 (n : ℕ) (hn : 1 ≤ n) :
   unfold mean
   rw [h1]
   ring
+
+/-! ### Semi-invariants -/
+
+/-- Eq. (23) of Section 1.2.10: the semi-invariant `κ_n` of the distribution with generating function `G`. It is the `n`th derivative at `t = 0` of `ln G(e^t)`. The function `G` is meant to be positive on the positive reals, as the generating function of a distribution is. -/
+noncomputable def kappa (G : ℝ → ℝ) (n : ℕ) : ℝ :=
+  iteratedDeriv n (fun t : ℝ => Real.log (G (Real.exp t))) 0
 
 /-! ### Tail inequalities -/
 
