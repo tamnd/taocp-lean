@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.6 - 2026-12-01
+
 ### Fixed
 
 - Statements of exercises 1.2.9-10, 15, 17, 22 and 25. Exercise 10 asks for the sum over partitions of `e_m` in place of a recurrence, exercise 15 also covers `z = -1/4`, exercises 17 and 22 take a general exponent in place of a natural number, and exercise 25 has the right sum, with the value `C(n, n/2)` for even `n` and 0 for odd `n`. The new aggregator `TAOCP/Problems/S1_2_9.lean` imports the problems of Section 1.2.9.
