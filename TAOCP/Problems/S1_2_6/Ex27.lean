@@ -11,7 +11,7 @@ import TAOCP.Notation
 Solve Example 4 by the result of exercise 25, and prove Eq. (26) from exercises 25 and 26.
 
 (a) Example 4: `∑ A_k(r, t) A_(n-k)(s, t) = A_n(r + s, t)` for a natural `n`, where `A` is the polynomial of exercise 25.
-(b) Eq. (26): `∑ C(r - t k, k) C(s - t (n - k), n - k) r / (r - t k) = C(r + s - t n, n)`, with `r ≠ t k` for `0 ≤ k ≤ n`.
+(b) Eq. (26): `∑ C(r - t k, k) C(s - t (n - k), n - k) r / (r - t k) = C(r + s - t n, n)` for real `r`, `s`, `t` and an integer `n`, with the factor `C(r - t k, k) r / (r - t k)` read as the polynomial `term` when `r = t k`.
 
 The sum in (a) runs over the antidiagonal.
 
@@ -34,13 +34,16 @@ end a
 
 namespace b
 
-/-- The left side of Eq. (26): `∑ C(r - t k, k) C(s - t (n - k), n - k) r / (r - t k)`, the sum over all integers `k`. The factor `r / (r - t k)` needs `r ≠ t k` for `0 ≤ k ≤ n`, which the statement assumes. Only the terms with `0 ≤ k ≤ n` are nonzero. -/
+/-- The factor `C(r - t k, k) r / (r - t k)` of Eq. (26). When `r = t k` the book cancels the zero denominator against a factor of the numerator, so the factor is the polynomial `(r / k) C(r - t k - 1, k - 1)` for `k ≠ 0` and `1` for `k = 0`. This is the form used here, for all `r` and `t`. It is zero for `k < 0`. -/
+noncomputable def term (r t : ℝ) (k : ℤ) : ℝ :=
+  if k = 0 then 1 else r / k * TAOCP.binom (r - t * k - 1) (k - 1)
+
+/-- The left side of Eq. (26): `∑ C(r - t k, k) C(s - t (n - k), n - k) r / (r - t k)`, the sum over all integers `k`. Only the terms with `0 ≤ k ≤ n` are nonzero. -/
 noncomputable def rothe (r s t : ℝ) (n : ℤ) : ℝ :=
-  ∑ᶠ k : ℤ, TAOCP.binom (r - t * k) k * TAOCP.binom (s - t * (n - k)) (n - k) * (r / (r - t * k))
+  ∑ᶠ k : ℤ, term r t k * TAOCP.binom (s - t * (n - k)) (n - k)
 
 def statement : Prop :=
-  ∀ (r s t : ℝ) (n : ℤ), (∀ k : ℤ, 0 ≤ k → k ≤ n → r - t * k ≠ 0) →
-    rothe r s t n = TAOCP.binom (r + s - t * n) n
+  ∀ (r s t : ℝ) (n : ℤ), rothe r s t n = TAOCP.binom (r + s - t * n) n
 
 end b
 

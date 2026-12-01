@@ -10,11 +10,15 @@ import TAOCP.Problems.S1_2_6.Ex23
 
 namespace TAOCP.S1_2_6.Ex23
 
+/-- The factor `term r t k` is zero for `k < 0`. -/
+theorem term_of_neg (r t : ℝ) {k : ℤ} (hk : k < 0) : term r t k = 0 := by
+  rw [term, if_neg (by omega), binom_of_neg _ (by omega : k - 1 < 0), mul_zero]
+
 /-- The solution of exercise 1.2.6-23. -/
 theorem solved : statement := by
-  intro r s t n _ h1 h2
+  intro r s t n h1 h2
   have hfin : ∀ (s : ℝ) (n : ℤ), (Function.support (fun k : ℤ =>
-      binom (r - t * k) k * binom (s - t * (n - k)) (n - k) * (r / (r - t * k)))).Finite := by
+      term r t k * binom (s - t * (n - k)) (n - k))).Finite := by
     intro s n
     refine (Set.finite_Icc (0 : ℤ) n).subset ?_
     intro k hk
@@ -22,7 +26,7 @@ theorem solved : statement := by
     constructor
     · by_contra h
       push Not at h
-      exact hk (by simp [binom_of_neg _ h])
+      exact hk (by rw [term_of_neg r t h, zero_mul])
     · by_contra h
       push Not at h
       exact hk (by rw [binom_of_neg _ (by omega : n - k < 0)]; simp)

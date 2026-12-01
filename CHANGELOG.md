@@ -7,6 +7,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 ### Fixed
 
 - The missing aggregator `TAOCP/Problems/S1_2_6.lean`, which `TAOCP/Problems.lean` imports. Main did not build without it.
+- Statements of exercises 1.2.6-21 to 1.2.6-24, 1.2.6-27 and 1.2.6-30: exercise 21 now says that the identity fails as a polynomial identity for every `r`, `m`, `n`, exercise 22 has the right special value of `s`, Eq. (26) holds without the condition `r ≠ t k`, and exercise 30 has the closed form for all `n` and `m`.
 
 ### Added
 
