@@ -14,6 +14,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Statements of exercises 1.2.6-35 to 1.2.6-42 and solutions of exercises 35, 36, 37 and 39 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`, with the helper file `TAOCP/Solutions/S1_2_6/Helpers.lean`. Exercises 38, 40, 41 and 42 are stated and not yet proved.
 - Statement of exercise 1.2.9-23 (Carlitz's sums) and the solutions of exercises 1.2.9-7, 15 and 25, with the helper file `TAOCP/Solutions/S1_2_9/Basic.lean` for sequences given by sums over partitions. The solutions of exercises 10 and 17 follow their new statements.
 - Solution of exercise 1.2.6-34 in `TAOCP/Solutions/S1_2_6/`: Abel's formula for rising powers, from Eq. (26).
 - Solutions of exercises 1.2.7-14, 15, 16, 19, 23 and 25 in `TAOCP/Solutions/S1_2_7/`.
