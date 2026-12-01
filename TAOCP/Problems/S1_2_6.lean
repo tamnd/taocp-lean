@@ -59,6 +59,15 @@ import TAOCP.Problems.S1_2_6.Ex55
 import TAOCP.Problems.S1_2_6.Ex56
 import TAOCP.Problems.S1_2_6.Ex57
 import TAOCP.Problems.S1_2_6.Ex58
+import TAOCP.Problems.S1_2_6.Ex59
+import TAOCP.Problems.S1_2_6.Ex60
+import TAOCP.Problems.S1_2_6.Ex61
+import TAOCP.Problems.S1_2_6.Ex62
+import TAOCP.Problems.S1_2_6.Ex63
+import TAOCP.Problems.S1_2_6.Ex64
+import TAOCP.Problems.S1_2_6.Ex66
+import TAOCP.Problems.S1_2_6.Ex67
+import TAOCP.Problems.S1_2_6.Ex68
 
 /-!
 # Problems of Section 1.2.6
