@@ -10,6 +10,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solutions of exercises 1.2.6-40 to 44, 53, 58, 61 and 68 in `TAOCP/Solutions/S1_2_6/`. Exercise 40 links the beta integral to the Gamma function, and exercises 41 to 44 follow from it. Exercise 53 has both parts, exercise 58 is the q-binomial theorem, exercise 61 is the inverse relation of the Stirling numbers, and exercise 68 is the mean absolute deviation with `m = ⌈n p⌉`.
 - Statement of exercise 1.2.6-65, Eqs. (59) and (60) for complex `r` and `z` with `Re z > 0`.
 
 ## v0.0.6 - 2026-12-01
