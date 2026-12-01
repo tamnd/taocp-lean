@@ -152,6 +152,14 @@ import TAOCP.Problems.S1_2_7.Ex22
 import TAOCP.Problems.S1_2_7.Ex23
 import TAOCP.Problems.S1_2_7.Ex24
 import TAOCP.Problems.S1_2_7.Ex25
+import TAOCP.Problems.S1_2_9.Ex1
+import TAOCP.Problems.S1_2_9.Ex2
+import TAOCP.Problems.S1_2_9.Ex3
+import TAOCP.Problems.S1_2_9.Ex5
+import TAOCP.Problems.S1_2_9.Ex6
+import TAOCP.Problems.S1_2_9.Ex7
+import TAOCP.Problems.S1_2_9.Ex8
+import TAOCP.Problems.S1_2_9.Ex9
 
 /-!
 # The problems
