@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Fixed
 
+- Statements of exercises 1.2.9-10, 15, 17, 22 and 25. Exercise 10 asks for the sum over partitions of `e_m` in place of a recurrence, exercise 15 also covers `z = -1/4`, exercises 17 and 22 take a general exponent in place of a natural number, and exercise 25 has the right sum, with the value `C(n, n/2)` for even `n` and 0 for odd `n`. The new aggregator `TAOCP/Problems/S1_2_9.lean` imports the problems of Section 1.2.9.
 - Statements of exercises 1.2.5-10 and 1.2.5-22. Exercise 10 now says that `Γ(x + 1) = x Γ(x)` holds wherever `Γ(x)` is finite. The old statement said that the identity fails for some real `x`, and it held only because Mathlib sets `Γ(0) = 0`. Exercise 22 gets part (c), which says that the hypothesis forces `x!` to be the limit of Eq. (13). The solution of exercise 10 is proved again.
 - Statement of exercise 1.2.7-20: the series may converge only conditionally and the integral is improper at 1, as in the book. The old statement assumed absolute convergence with the weights `H_k`. The new one assumes that the sum on the left converges, since it can diverge when `f(x₀)` converges.
 - The missing aggregator `TAOCP/Problems/S1_2_6.lean`, which `TAOCP/Problems.lean` imports. Main did not build without it.
@@ -13,6 +14,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Statement of exercise 1.2.9-23 (Carlitz's sums) and the solutions of exercises 1.2.9-7, 15 and 25, with the helper file `TAOCP/Solutions/S1_2_9/Basic.lean` for sequences given by sums over partitions. The solutions of exercises 10 and 17 follow their new statements.
 - Solution of exercise 1.2.6-34 in `TAOCP/Solutions/S1_2_6/`: Abel's formula for rising powers, from Eq. (26).
 - Solutions of exercises 1.2.7-14, 15, 16, 19, 23 and 25 in `TAOCP/Solutions/S1_2_7/`.
 - Solutions of exercises 1.2.7-1, 2, 4, 6, 10 and 11 in `TAOCP/Solutions/S1_2_7/`.
