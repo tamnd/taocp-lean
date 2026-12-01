@@ -815,12 +815,12 @@ items:
     F3: n/a, the local copy has no answer page for this section.
     F4: the answers are two real numbers.
   - id: "1.2.5-10"
-    kind: K2
+    kind: K1
     name: TAOCP.S1_2_5.Ex10.statement
-    F1: n/a
-    F2: n/a, the statement is a claim for all reals and its answer is false because of x = 0.
-    F3: n/a, the local copy has no answer page for this section.
-    F4: the answer is a Boolean.
+    F1: x = 1/2 is in range.
+    F2: n/a, the statement is the identity at every point where the gamma function is finite.
+    F3: n/a
+    F4: n/a
   - id: "1.2.5-11"
     kind: K1
     name: TAOCP.S1_2_5.Ex11.statement
@@ -900,9 +900,9 @@ items:
     F4: n/a
   - id: "1.2.5-22"
     kind: K1
-    name: TAOCP.S1_2_5.Ex22.a.statement and TAOCP.S1_2_5.Ex22.b.statement
-    F1: x = 0 is in range.
-    F2: n/a. The exercise asks for a hypothesis and a discussion. The statement is the hypothesis that the book gives, and the discussion is not stated.
+    name: TAOCP.S1_2_5.Ex22.a.statement, TAOCP.S1_2_5.Ex22.b.statement and TAOCP.S1_2_5.Ex22.c.statement
+    F1: x = 0 is in range. In part (c) the function F(y) = Γ(y + 1) meets all the hypotheses.
+    F2: n/a. Parts (a) and (b) are the hypothesis that the book gives. Part (c) is its consequence for x!, which is Eq. (13).
     F3: n/a
     F4: n/a
   - id: "1.2.5-23"
@@ -1062,7 +1062,7 @@ items:
   - id: "1.2.7-20"
     kind: K1
     name: TAOCP.S1_2_7.Ex20.statement
-    F1: the statement has a model, with small parameters such as n = 1 or n = 0 in range.
+    F1: a_k = 1/2^k and x₀ = 1 meet the hypotheses, with F = 2 and S the sum of H_k/2^k. The case a = 0 with F = S = 0 is also in range.
     F2: n/a
     F3: n/a
     F4: n/a
