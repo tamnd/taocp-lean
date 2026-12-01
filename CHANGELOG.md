@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- `TAOCP/V1/S1_3_2.lean`: Program M of Section 1.3.2, the book's ten instructions, proved correct as a subroutine with its exact time `5 + 5 n + 3 A` from the call to the return (`programM_correct`, `programM_time`, `programM_call`), for every byte size. `A` is linked to the count of Section 1.2.10 (`changes_eq_chg`), which gives the mean time `5 n + 2 + 3 H_n` over the orders of `n` distinct values (`programM_mean_time`). The MIXAL text assembles to the same words for the byte sizes 64 and 100.
 - Solutions of exercises 1.2.6-23, 1.2.6-29, 1.2.6-32 and 1.2.6-33 in `TAOCP/Solutions/S1_2_6/`.
 - Solutions of exercises 1.2.6-16 to 1.2.6-21 in `TAOCP/Solutions/S1_2_6/`, with the helper file `Basic.lean` for sums over the integers.
 - Solutions of exercises 1.2.6-10 to 1.2.6-15 (Lucas congruences, Kummer's theorem, sums of powers, Eq. (13)) in `TAOCP/Solutions/S1_2_6/`.
