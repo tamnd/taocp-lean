@@ -35,11 +35,12 @@ theorem solved : statement := by
           have hk : k = n := by omega
           subst hk
           simp
+          ring
         · obtain ⟨d, rfl⟩ : ∃ d, n = k + 1 + d := ⟨n - (k + 1), by omega⟩
           have e1 : k + 1 + d - k = d + 1 := by omega
           have e2 : k + 1 + d - (k + 1) = d := by omega
-          have e3 : k + 1 + d + 1 - (k + 1) = d + 1 := by omega
-          rw [e1, e2, e3]
+          rw [e1, e2]
+          simp only [Nat.succ_eq_add_one]
           ring
 
 end TAOCP.S1_2_10.Ex4
