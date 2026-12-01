@@ -11,6 +11,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solutions of exercises 1.2.5-10 to 1.2.5-25 (the ones that are proved) in `TAOCP/Solutions/S1_2_5/`.
 - Solutions of exercises 1.2.5-1 to 1.2.5-9 in `TAOCP/Solutions/S1_2_5/`.
 - Statements of the exercises 18, 19, 20, 22, 24 and 25 of Section 1.2.9 in `TAOCP/Problems/S1_2_9/`, and the solutions of 20 and 24 in `TAOCP/Solutions/S1_2_9/`.
 - Solutions of exercises 1.2.6-22, 1.2.6-24, 1.2.6-27, 1.2.6-28 and 1.2.6-30 in `TAOCP/Solutions/S1_2_6/`. Exercise 24 proves Eq. (26) in full, as a polynomial identity in `s`.
