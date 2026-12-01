@@ -14,6 +14,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Statements of exercises 1.2.6-35 to 1.2.6-42 and solutions of exercises 35, 36, 37 and 39 in `TAOCP/Problems/S1_2_6/` and `TAOCP/Solutions/S1_2_6/`, with the helper file `TAOCP/Solutions/S1_2_6/Helpers.lean`. Exercises 38, 40, 41 and 42 are stated and not yet proved.
 - Solution of exercise 1.2.9-18: the sums of products over strictly and weakly increasing sequences are Stirling numbers, by recurrences on `n`.
 - Statement of exercise 1.2.9-23 (Carlitz's sums) and the solutions of exercises 1.2.9-7, 15 and 25, with the helper file `TAOCP/Solutions/S1_2_9/Basic.lean` for sequences given by sums over partitions. The solutions of exercises 10 and 17 follow their new statements.
 - Solutions of exercises 1.2.5-16, 1.2.5-22, 1.2.7-3, 1.2.7-5, 1.2.7-9 and 1.2.7-13. Exercise 1.2.7-5 bounds `H_10000` by two sums of integers that the kernel computes.
