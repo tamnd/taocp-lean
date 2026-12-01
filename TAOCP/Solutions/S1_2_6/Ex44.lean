@@ -41,6 +41,5 @@ theorem solved : statement := by
     field_simp
   rw [hC]
   field_simp
-  ring
 
 end TAOCP.S1_2_6.Ex44
