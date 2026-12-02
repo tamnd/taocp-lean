@@ -7,7 +7,7 @@ import Mathlib
 /-!
 # Exercise 4.6.1-10 [M28]
 
-Prove that the polynomials over a unique factorization domain form a unique factorization domain.
+If `S` is a domain in which every nonzero nonunit factors essentially uniquely into irreducibles, then the same holds for the ring `S[x]` of polynomials in one variable over `S`.
 
 Kind: K1.
 -/
