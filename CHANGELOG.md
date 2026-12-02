@@ -11,6 +11,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Section 5.1.2 (permutations of a multiset) in `TAOCP/V3/S5_1_2.lean`: words with a given content, their inversions, the `q`-multinomial generating function `[n]! / ([n₁]! [n₂]! ...)` of the inversions, and the count of the words as the multinomial coefficient.
 - Statements of exercises 5.1.2-1, 6, 16, 17, 18 and 23 in `TAOCP/Problems/S5_1_2/`, and solutions of exercises 1 and 16 in `TAOCP/Solutions/S5_1_2/`.
 - Section 4.5.2 in `TAOCP/V2/S4_5_2.lean`: Euclid's algorithm with its step count and Lamé's bound through Fibonacci numbers, the binary gcd on `ℕ` with a bit-length bound on its steps, and the extended Euclid loop with its cofactor invariants, each proved equal to `Nat.gcd`, `Nat.gcdA` and `Nat.gcdB`. Statements of exercises 4.5.2-2 to 4, 9, 10, 11, 15 to 17, 41 and 42 in `TAOCP/Problems/S4_5_2/`, and solutions of exercises 2, 4, 9, 15, 16, 17, 41 and 42 in `TAOCP/Solutions/S4_5_2/`. Exercises 3, 10 and 11 are stated only.
+- Section 5.1.4 (tableaux and involutions) in `TAOCP/V3/S5_1_4.lean`: standard Young tableaux of a `YoungDiagram`, hook lengths, row insertion and the Robinson-Schensted pair `rs`, the counts of the tableaux of the one-row, one-column and `(2, 1)` shapes, and the hook length formula, the sum of squares, the involution count, the two-row Catalan count, Schensted's theorem and the Robinson-Schensted bijection as stated propositions.
+- Statements of exercises 5.1.4-1, 5, 6, 7, 8, 29, 33 and 34 in `TAOCP/Problems/S5_1_4/`, and solutions of exercises 1 and 8 in `TAOCP/Solutions/S5_1_4/`.
 
 ## v0.0.13 - 2026-12-02
 
