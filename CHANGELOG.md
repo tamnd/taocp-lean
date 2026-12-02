@@ -6,6 +6,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Section 3.4.2 (random sampling and shuffling) in `TAOCP/V2/S3_4_2.lean`: Algorithm P as a map from choice sequences to permutations with the bijection of the `n!` sequences onto the `n!` permutations, Algorithm S as a function of uniform numbers and as a weighted count of decision sequences with probability `1 / C(N, n)` for every `n`-subset, the mean `(N + 1) n / (n + 1)` of the records inspected, and the uniformity of Algorithm R and of Floyd's method as counts of choice sequences.
+- Statements of exercises 3.4.2-2, 5, 7, 9 and 17 in `TAOCP/Problems/S3_4_2/`, and their solutions in `TAOCP/Solutions/S3_4_2/`.
 - Section 4.3.1 (classical algorithms) in `TAOCP/V2/S4_3_1.lean`: radix-`b` digit lists with a value function, Algorithms A, S and M and short division proved correct, mixed-radix and column addition, digit comparison, and Theorem B (`q̂ - 2 ≤ q ≤ q̂`) over `ℤ`. Statements and solutions of exercises 4.3.1-2, 4, 9, 11, 12, 14, 16 to 21, 23 and 43 in `TAOCP/Problems/S4_3_1/` and `TAOCP/Solutions/S4_3_1/`.
 - Section 5.2.3 (sorting by selection) in `TAOCP/V3/S5_2_3.lean`: straight selection on a list, proved to return an increasing permutation of the input with exactly `n (n - 1) / 2` comparisons, and not stable. Heapsort on an array `ℕ → β`: the heap property, the siftdown loop with its invariant, heap creation, and the selection phase, proved to sort and to rearrange the array, with at most `3 n (⌊lg n⌋ + 1)` comparisons. Insertion into a heap, proved to keep the heap property in at most `⌊lg (n + 1)⌋` moves.
 - Statements of exercises 5.2.3-1, 16, 17 and 22 in `TAOCP/Problems/S5_2_3/`, and their solutions in `TAOCP/Solutions/S5_2_3/`.
