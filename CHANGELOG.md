@@ -9,6 +9,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Section 4.3.1 (classical algorithms) in `TAOCP/V2/S4_3_1.lean`: radix-`b` digit lists with a value function, Algorithms A, S and M and short division proved correct, mixed-radix and column addition, digit comparison, and Theorem B (`q̂ - 2 ≤ q ≤ q̂`) over `ℤ`. Statements and solutions of exercises 4.3.1-2, 4, 9, 11, 12, 14, 16 to 21, 23 and 43 in `TAOCP/Problems/S4_3_1/` and `TAOCP/Solutions/S4_3_1/`.
 - Section 5.2.3 (sorting by selection) in `TAOCP/V3/S5_2_3.lean`: straight selection on a list, proved to return an increasing permutation of the input with exactly `n (n - 1) / 2` comparisons, and not stable. Heapsort on an array `ℕ → β`: the heap property, the siftdown loop with its invariant, heap creation, and the selection phase, proved to sort and to rearrange the array, with at most `3 n (⌊lg n⌋ + 1)` comparisons. Insertion into a heap, proved to keep the heap property in at most `⌊lg (n + 1)⌋` moves.
 - Statements of exercises 5.2.3-1, 16, 17 and 22 in `TAOCP/Problems/S5_2_3/`, and their solutions in `TAOCP/Solutions/S5_2_3/`.
+- Section 4.5.3 (analysis of Euclid's algorithm) in `TAOCP/V2/S4_5_3.lean`: the division step count `divSteps`, Lamé's theorem with the Fibonacci pairs as the worst case (Theorem F), the bound of Corollary L in terms of `log_φ`, the continuants `cont` with the matrix product, the reversal symmetry, the determinant identity (8), Euler's splitting and the Morse code sum.
+- Statements of exercises 4.5.3-2, 3, 4, 28, 32 and 39 in `TAOCP/Problems/S4_5_3/`, and solutions of exercises 2, 4, 28, 32 and 39 in `TAOCP/Solutions/S4_5_3/`. Exercise 3 is stated only.
 
 ## v0.0.14 - 2026-12-02
 
