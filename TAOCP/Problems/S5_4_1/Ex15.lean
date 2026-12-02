@@ -8,7 +8,7 @@ import TAOCP.V3.S5_4_1
 /-!
 # Exercise 5.4.1-15 [20]
 
-True or false: the final run produced by replacement selection never contains more than `P` records. The answer is false. For `P = 3` and the sorted input `1, ..., 10` there is a single run, and it has ten records. The statement is the negation of the claim.
+Claim: the last run of replacement selection with memory `P` has at most `P` records. This fails. With `P = 3` and the sorted input `0, ..., 9` there is one run of ten records. The statement below denies the claim.
 
 Kind: K3.
 -/
