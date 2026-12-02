@@ -16,5 +16,6 @@ import TAOCP.Solutions.S5_1_2
 import TAOCP.Solutions.S4_5_2
 import TAOCP.Solutions.S5_1_4
 import TAOCP.Solutions.S3_2_1_2
+import TAOCP.Solutions.S4_5_1
 
 /-! # The solutions, one file for each solved exercise (spec 06.8) -/
