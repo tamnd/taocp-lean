@@ -7,7 +7,7 @@ import Mathlib
 /-!
 # Exercise 5.3.4-12 [M20]
 
-A sequence `z` of length `n` is bitonic if it is nonincreasing up to some position `k` and nondecreasing from `k` on. Prove or disprove: if `x` and `y` are bitonic sequences of the same length, so are their componentwise maximum and componentwise minimum. The answer is that the claim fails (the maximum is always bitonic, the minimum need not be), so the statement below is the negation of the claim.
+Call a finite sequence bitonic when it falls (weakly) down to some position and then rises (weakly) after it. Take two such sequences of one length and form the entry-wise larger and entry-wise smaller sequence. Must both results be bitonic again? The answer is no: the larger one always is, the smaller one need not be. The statement below is the negation of the claim that both always are.
 
 Kind: K1.
 -/
