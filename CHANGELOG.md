@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Solutions of exercises 5.1.1-11, 13, 14, 15 and 29 in `TAOCP/Solutions/S5_1_1/`. Exercise 11 has both parts, the transitivity of the inversion sets and the rebuilding of a permutation from a transitive set with a transitive complement. Exercise 13 counts the permutations with a given number of inversions modulo `m`. Exercise 14 is the pentagonal number theorem in Franklin form and exercise 15 the generating function of the partitions into at most `n` parts, both from the partition series of Mathlib. Exercise 29 shows `inv (π π') + 2 c = inv π + inv π'` for the number `c` of common inversions. Exercise 28 is still only stated.
 - Section 5.1.1 (inversions) in `TAOCP/V3/S5_1_1.lean`: the inversion table of a permutation of `Fin n`, its bounds, the bijection between permutations and tables, the generating function `∏ (1 + z + ... + z^k)`, and the mean `n (n - 1) / 4` of the number of inversions.
 - Statements of exercises 5.1.1-1, 3, 7 to 9, 11, 13 to 15, 28 and 29 in `TAOCP/Problems/S5_1_1/`, and solutions of exercises 1, 3, 7, 8 and 9 in `TAOCP/Solutions/S5_1_1/`.
 
