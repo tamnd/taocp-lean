@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.15 - 2026-12-02
+
 ### Added
 
 - Section 4.3.3 (how fast can we multiply?) in `TAOCP/V2/S4_3_3.lean`: the Karatsuba identity on integers, recursive Karatsuba multiplication on naturals proved equal to multiplication, its cost recurrence `T(k + 1) = 3 T(k) + 8 * 2 ^ k` with the closed form `T(k) + 8 * 2 ^ k = 9 * 3 ^ k` and the bound `O(n ^ (log 3 / log 2))`, the Toom-Cook interpolation identity for three points, the inequality behind Algorithm T, the pairwise coprime moduli of the modular method, an abstract form of its `O(n ^ (log_3 6))` bound, and the transform with a power of the root.
