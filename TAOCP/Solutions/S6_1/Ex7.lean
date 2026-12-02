@@ -1,0 +1,12 @@
+/-
+Copyright (c) 2026 The taocp authors. All rights reserved.
+Released under the Apache 2.0 licence as described in the file LICENSE.
+-/
+import Mathlib
+import TAOCP.Problems.S6_1.Ex7
+
+namespace TAOCP.S6_1.Ex7
+
+theorem solved : statement := fun n => TAOCP.S6_1.expCost_binary n
+
+end TAOCP.S6_1.Ex7
