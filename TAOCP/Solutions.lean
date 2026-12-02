@@ -27,6 +27,7 @@ import TAOCP.Solutions.S5_2_2
 import TAOCP.Solutions.S5_2_4
 import TAOCP.Solutions.S5_2_5
 import TAOCP.Solutions.S5_3_1
+import TAOCP.Solutions.S5_3_4
 import TAOCP.Solutions.S5_4_1
 import TAOCP.Solutions.S5_3_3
 import TAOCP.Solutions.S5_4_2
