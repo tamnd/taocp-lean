@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.13 - 2026-12-02
+
 ### Added
 
 - Section 5.1.1 (inversions) in `TAOCP/V3/S5_1_1.lean`: the inversion table of a permutation of `Fin n`, its bounds, the bijection between permutations and tables, the generating function `∏ (1 + z + ... + z^k)`, and the mean `n (n - 1) / 4` of the number of inversions.
