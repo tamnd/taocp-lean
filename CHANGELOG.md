@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.14 - 2026-12-02
+
 ### Added
 
 - Section 5.2.4 (sorting by merging) in `TAOCP/V3/S5_2_4.lean`: the stable two-way merge of sorted lists, proved sorted, a permutation of the concatenation and stable, with its comparison count between `min m n` and `m + n - 1` and both bounds reached. Top-down merge sort with the worst-case bound `n ⌈lg n⌉ - 2^⌈lg n⌉ + 1`, bottom-up merge sort with `⌈lg n⌉` passes, both proved sorted, a permutation of the input and stable, inversion counting by merge sort, and the update merge. Definitions of the list merge sort of exercise 14 and of the online merge sort of exercise 17.
