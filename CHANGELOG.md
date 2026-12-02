@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Section 4.3.1 (classical algorithms) in `TAOCP/V2/S4_3_1.lean`: radix-`b` digit lists with a value function, Algorithms A, S and M and short division proved correct, mixed-radix and column addition, digit comparison, and Theorem B (`q̂ - 2 ≤ q ≤ q̂`) over `ℤ`. Statements and solutions of exercises 4.3.1-2, 4, 9, 11, 12, 14, 16 to 21, 23 and 43 in `TAOCP/Problems/S4_3_1/` and `TAOCP/Solutions/S4_3_1/`.
+
 ## v0.0.14 - 2026-12-02
 
 ### Added
