@@ -8,7 +8,7 @@ import TAOCP.V2.S3_4_2
 /-!
 # Exercise 3.4.2-7 [M25]
 
-Prove that any given choice of `n` records from the `N` is obtained by Algorithm S with probability `1 / C(N, n)`, so the sample is unbiased. The probability is the sum of the weights of the decision sequences of Algorithm S that select the given set `S`, with the records numbered from `0`.
+Each fixed set of `n` records out of `N` is the sample of Algorithm S with probability `1 / C(N, n)`. The probability is the total weight of the decision sequences of Algorithm S that select exactly the given set `S`, with records numbered from `0`.
 
 Kind: K1.
 -/

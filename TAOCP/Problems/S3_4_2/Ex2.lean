@@ -8,7 +8,7 @@ import TAOCP.V2.S3_4_2
 /-!
 # Exercise 3.4.2-2 [20]
 
-Prove that Algorithm S never tries to read more than `N` records of its input file. The algorithm is `stateS`: the state `(t, m)` after `i` steps holds the number `t` of records read and the number `m` selected, the step `i` uses the number `u t` in `[0, 1)`, and the sample wanted has `n ≤ N` records. The statement says that `t ≤ N` at every step.
+Algorithm S must not run past the end of its input. In `stateS`, the state `(t, m)` after `i` steps holds the count `t` of records passed over and the count `m` of records chosen. Step `i` uses the number `u t` in `[0, 1)`, and the sample size satisfies `n ≤ N`. The statement says that `t ≤ N` after every step.
 
 Kind: K1.
 -/
