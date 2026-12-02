@@ -14,6 +14,7 @@ import TAOCP.V1.S1_2_11
 import TAOCP.V1.S1_2_9
 import TAOCP.V1.S1_3_2
 import TAOCP.V3.S5_1_1
+import TAOCP.V3.S5_1_2
 import TAOCP.Problems
 import TAOCP.Fidelity
 import TAOCP.Solutions

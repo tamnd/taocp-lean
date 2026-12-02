@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Section 5.1.2 (permutations of a multiset) in `TAOCP/V3/S5_1_2.lean`: words with a given content, their inversions, the `q`-multinomial generating function `[n]! / ([n₁]! [n₂]! ...)` of the inversions, and the count of the words as the multinomial coefficient.
+- Statements of exercises 5.1.2-1, 6, 16, 17, 18 and 23 in `TAOCP/Problems/S5_1_2/`, and solutions of exercises 1 and 16 in `TAOCP/Solutions/S5_1_2/`.
+
 ## v0.0.13 - 2026-12-02
 
 ### Added
