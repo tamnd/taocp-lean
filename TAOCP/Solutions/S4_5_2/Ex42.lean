@@ -47,7 +47,7 @@ theorem gcd_matrix_eq (n : ℕ) :
     by_cases h1 : (k + 1) ∣ ((i : ℕ) + 1) <;> by_cases h2 : (k + 1) ∣ ((j : ℕ) + 1) <;>
       simp [h1, h2, Nat.dvd_gcd_iff]
   simp only [divMat, phiMat, Matrix.mul_apply, Matrix.diagonal_apply, Matrix.of_apply,
-    Matrix.transpose_apply, mul_ite, mul_zero, Finset.sum_ite_eq',
+    Matrix.transpose_apply, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true,
     mul_one]
   have hs := sum_fin_shift (fun d => if d ∣ Nat.gcd ((i : ℕ) + 1) ((j : ℕ) + 1) then
     (Nat.totient d : ℤ) else 0) n
