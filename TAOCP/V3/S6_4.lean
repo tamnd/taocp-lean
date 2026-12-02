@@ -757,8 +757,9 @@ theorem sum_inv_eq_harmonic (M : ℕ) : ∀ N : ℕ, N ≤ M →
   | 0, _ => by simp
   | N + 1, h => by
     rw [sum_range_succ, sum_inv_eq_harmonic M N (by omega)]
-    have e : M + 1 - N = (M + 1 - (N + 1)) + 1 := by omega
-    rw [e, harmonic_succ]
+    have e : M + 1 - N = (M - N) + 1 := by omega
+    have e2 : M + 1 - (N + 1) = M - N := by omega
+    rw [e, e2, harmonic_succ (M - N)]
     push_cast
     simp only [one_div]
     ring
@@ -884,7 +885,7 @@ theorem occ_lpTable {N : ℕ} (h : N ≤ M) (a : Fin N → ZMod M) : occ (lpTabl
 /-- After `N ≤ M` insertions exactly `M - N` cells are empty. The subtraction cannot truncate since `N ≤ M`. -/
 theorem card_empty_cells {N : ℕ} (h : N ≤ M) (a : Fin N → ZMod M) :
     (univ.filter fun r : ZMod M => lpTable a r = none).card = M - N := by
-  have h1 := filter_card_add_filter_neg_card_eq_card (s := (univ : Finset (ZMod M)))
+  have h1 := card_filter_add_card_filter_not (s := (univ : Finset (ZMod M)))
     (fun r => lpTable a r = none)
   have h2 := occ_lpTable h a
   unfold occ at h2
