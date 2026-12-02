@@ -6,6 +6,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Section 3.2.1.2 (choice of multiplier) in `TAOCP/V2/S3_2_1_2.lean`: the linear congruential sequence, its period, the three conditions of Theorem A, and the proof that they give the full period `m` (through the valuation of `1 + a + ⋯ + a^(n-1)`). The converse is stated as `theoremA`. Statements of exercises 3.2.1.2-1 to 4 in `TAOCP/Problems/S3_2_1_2/`, and solutions of exercises 1, 2 and 4 in `TAOCP/Solutions/S3_2_1_2/`. Exercise 3 is stated only.
 - Section 5.1.3 (runs) in `TAOCP/V3/S5_1_3.lean`: descents and ascents of a word, the Eulerian numbers as the count of permutations with `k` descents, their symmetry `⟨n, k⟩ = ⟨n, n-1-k⟩`, the total `n!`, the mean `(n+1)/2` of the number of runs, and the statement of the recurrence.
 - Statement of exercise 5.1.3-17 in `TAOCP/Problems/S5_1_3/`.
 - Section 5.1.2 (permutations of a multiset) in `TAOCP/V3/S5_1_2.lean`: words with a given content, their inversions, the `q`-multinomial generating function `[n]! / ([n₁]! [n₂]! ...)` of the inversions, and the count of the words as the multinomial coefficient.
