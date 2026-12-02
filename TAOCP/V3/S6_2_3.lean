@@ -85,8 +85,8 @@ def unbalancedCount : BTree α → ℕ
   | nil => 0
   | node l _ r => unbalancedCount l + unbalancedCount r + if height l = height r then 0 else 1
 
-/-- The balance factors in symmetric order: the height of the right subtree minus the height of the
-left subtree, taken in `ℤ`. -/
+/-- The list of balance factors, one per node, read in symmetric order. A factor is the right
+height minus the left height, computed in `ℤ` so that it can be negative. -/
 def bfList : BTree α → List ℤ
   | nil => []
   | node l _ r => bfList l ++ ((height r : ℤ) - height l) :: bfList r
