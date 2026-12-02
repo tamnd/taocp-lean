@@ -10,6 +10,7 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Statement of exercise 5.1.3-17 in `TAOCP/Problems/S5_1_3/`.
 - Section 5.1.2 (permutations of a multiset) in `TAOCP/V3/S5_1_2.lean`: words with a given content, their inversions, the `q`-multinomial generating function `[n]! / ([n₁]! [n₂]! ...)` of the inversions, and the count of the words as the multinomial coefficient.
 - Statements of exercises 5.1.2-1, 6, 16, 17, 18 and 23 in `TAOCP/Problems/S5_1_2/`, and solutions of exercises 1 and 16 in `TAOCP/Solutions/S5_1_2/`.
+- Section 4.5.2 in `TAOCP/V2/S4_5_2.lean`: Euclid's algorithm with its step count and Lamé's bound through Fibonacci numbers, the binary gcd on `ℕ` with a bit-length bound on its steps, and the extended Euclid loop with its cofactor invariants, each proved equal to `Nat.gcd`, `Nat.gcdA` and `Nat.gcdB`. Statements of exercises 4.5.2-2 to 4, 9, 10, 11, 15 to 17, 41 and 42 in `TAOCP/Problems/S4_5_2/`, and solutions of exercises 2, 4, 9, 15, 16, 17, 41 and 42 in `TAOCP/Solutions/S4_5_2/`. Exercises 3, 10 and 11 are stated only.
 
 ## v0.0.13 - 2026-12-02
 
