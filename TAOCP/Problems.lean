@@ -168,6 +168,7 @@ import TAOCP.Problems.S5_2_1
 import TAOCP.Problems.S5_2_2
 import TAOCP.Problems.S5_2_4
 import TAOCP.Problems.S5_3_1
+import TAOCP.Problems.S6_2_2
 import TAOCP.Problems.S4_6_3
 import TAOCP.Problems.S6_1
 import TAOCP.Problems.S5_2_3
