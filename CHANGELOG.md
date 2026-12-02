@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.14 - 2026-12-02
+
 ### Added
 
 - Section 4.5.1 (fractions) in `TAOCP/V2/S4_5_1.lean`: reduction to lowest terms, and the gcd-based product and sum formulas, each proved equal to the operation of `ℚ`. Statements of exercises 4.5.1-1, 2 and 5 in `TAOCP/Problems/S4_5_1/`, and their solutions in `TAOCP/Solutions/S4_5_1/`.
