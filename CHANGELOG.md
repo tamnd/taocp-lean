@@ -6,6 +6,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Section 4.3.3 (how fast can we multiply?) in `TAOCP/V2/S4_3_3.lean`: the Karatsuba identity on integers, recursive Karatsuba multiplication on naturals proved equal to multiplication, its cost recurrence `T(k + 1) = 3 T(k) + 8 * 2 ^ k` with the closed form `T(k) + 8 * 2 ^ k = 9 * 3 ^ k` and the bound `O(n ^ (log 3 / log 2))`, the Toom-Cook interpolation identity for three points, the inequality behind Algorithm T, the pairwise coprime moduli of the modular method, an abstract form of its `O(n ^ (log_3 6))` bound, and the transform with a power of the root.
+- Statements and solutions of exercises 4.3.3-1, 2, 3, 6 and 9 in `TAOCP/Problems/S4_3_3/` and `TAOCP/Solutions/S4_3_3/`.
 - Section 3.4.2 (random sampling and shuffling) in `TAOCP/V2/S3_4_2.lean`: Algorithm P as a map from choice sequences to permutations with the bijection of the `n!` sequences onto the `n!` permutations, Algorithm S as a function of uniform numbers and as a weighted count of decision sequences with probability `1 / C(N, n)` for every `n`-subset, the mean `(N + 1) n / (n + 1)` of the records inspected, and the uniformity of Algorithm R and of Floyd's method as counts of choice sequences.
 - Statements of exercises 3.4.2-2, 5, 7, 9 and 17 in `TAOCP/Problems/S3_4_2/`, and their solutions in `TAOCP/Solutions/S3_4_2/`.
 - Section 4.4 (radix conversion) in `TAOCP/V2/S4_4.lean`: Methods 1a, 1b, 2a and 2b as functions on digit lists and exact rationals, each proved correct with the right digit count, the round trip of single-precision fractions (`b ^ m ≤ B ^ M` suffices and is sharp), the procedure of exercise 3 with the fewest places, and mixed-radix Methods 1a and 1b.
