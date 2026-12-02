@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Section 4.6.1 (division of polynomials) in `TAOCP/V2/S4_6_1.lean`: Algorithm D on coefficient lists with `u = q v + r`, `deg r < deg v`, uniqueness, agreement with Mathlib, and the exact cost `(m - n + 1)(n + 1)`; Algorithm R with `l(v)^(m-n+1) u = q v + r`; Euclid's algorithm over a field as a gcd. Statements and solutions of exercises 1, 2, 7, 8 and 10 in `TAOCP/Problems/S4_6_1/` and `TAOCP/Solutions/S4_6_1/`.
+
 ## v0.0.15 - 2026-12-02
 
 ### Added
