@@ -159,6 +159,7 @@ import TAOCP.Problems.S5_1_1
 import TAOCP.Problems.S5_1_2
 import TAOCP.Problems.S5_1_3
 import TAOCP.Problems.S4_5_2
+import TAOCP.Problems.S5_1_4
 
 /-!
 # The problems
