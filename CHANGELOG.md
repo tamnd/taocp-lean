@@ -13,6 +13,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 - Statements of exercises 5.2.3-1, 16, 17 and 22 in `TAOCP/Problems/S5_2_3/`, and their solutions in `TAOCP/Solutions/S5_2_3/`.
 - Section 4.5.3 (analysis of Euclid's algorithm) in `TAOCP/V2/S4_5_3.lean`: the division step count `divSteps`, Lamé's theorem with the Fibonacci pairs as the worst case (Theorem F), the bound of Corollary L in terms of `log_φ`, the continuants `cont` with the matrix product, the reversal symmetry, the determinant identity (8), Euler's splitting and the Morse code sum.
 - Statements of exercises 4.5.3-2, 3, 4, 28, 32 and 39 in `TAOCP/Problems/S4_5_3/`, and solutions of exercises 2, 4, 28, 32 and 39 in `TAOCP/Solutions/S4_5_3/`. Exercise 3 is stated only.
+- Section 6.2.1 (searching an ordered table) in `TAOCP/V3/S6_2_1.lean`: binary search on a sorted table proved correct (it finds the key exactly when present), at most `⌊lg N⌋ + 1` comparisons, a `Fin`-indexed wrapper, binary trees with internal and external path lengths (`epl = ipl + 2N`), the total cost of the successful searches as the path length plus `N`, the level generating functions, the variance relation, increments of the uniform search, the model `1 + p C(pN) + q C(qN)`, and the Thue trees.
+- Statements and solutions of exercises 6.2.1-1, 3, 8(a), 20(a), 25 and 28 in `TAOCP/Problems/S6_2_1/` and `TAOCP/Solutions/S6_2_1/`.
 
 ## v0.0.14 - 2026-12-02
 
