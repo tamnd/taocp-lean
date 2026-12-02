@@ -20,6 +20,7 @@ import TAOCP.V2.S4_5_2
 import TAOCP.V3.S5_1_4
 import TAOCP.V2.S3_2_1_2
 import TAOCP.V2.S4_5_1
+import TAOCP.V3.S5_2_1
 import TAOCP.Problems
 import TAOCP.Fidelity
 import TAOCP.Solutions
