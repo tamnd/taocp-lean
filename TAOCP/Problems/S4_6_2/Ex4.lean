@@ -7,9 +7,9 @@ import Mathlib
 /-!
 # Exercise 4.6.2-4 [HM28]
 
-Let `a_{np}` count the monic irreducible polynomials of degree `n` modulo a prime `p`. Find a
-formula for the generating function `G_p(z) = ∑ a_{np} z^n`, and find the limit of
-`a_{np} / p ^ n` as `p` tends to infinity.
+Write `a_{np}` for how many degree `n` irreducibles over `ZMod p` are monic, with `p` prime.
+Give a closed form for `G_p(z) = ∑ a_{np} z^n`, then determine where the ratio
+`a_{np} / p ^ n` goes when the prime grows without bound.
 
 The generating function `G_p(z) = ∑_{k ≥ 1} (μ(k) / k) ln (1 / (1 - p z ^ k))` is the same
 statement as the formula for its coefficients, `n a_{np} = ∑_{d e = n} μ(d) p ^ e` for `n ≥ 1`,
