@@ -6,6 +6,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ### Added
 
+- Section 5.4.3 (the cascade merge) in `TAOCP/V3/S5_4_3.lean`: the perfect cascade distributions with the decrease along the tapes, the matrix `Q` of exercise 6 and its powers, the tables for three to six tapes, the exact linear recurrences of the first-tape counts for `P = 2` to `6`, the identity of exercise 5 and the pass totals, the saving of exercise 7, and the agreement with the polyphase distributions for three tapes.
+- Statements and solutions of exercises 5.4.3-5, 6 and 7 in `TAOCP/Problems/S5_4_3/` and `TAOCP/Solutions/S5_4_3/`.
 - Section 4.6.4 (evaluation of polynomials) in `TAOCP/V2/S4_6_4.lean`: Horner's rule on coefficient lists with its agreement with `Polynomial.eval` and its exact cost of `n` multiplications and `n` additions; the second-order rule, odd polynomials and the two-variable rule with their counts; repeated synthetic division as the Taylor shift (Hasse derivatives) with its cost and the Shaw and Traub scaling; straight-line schemes of Motzkin, of formulas (11) and (12) and of Pan for degrees 4 to 6 with their counts and existence of the adapted coefficients over the reals; the complex-point scheme (3); the repeated addition (5). Statements of exercises 1, 2, 3 and 5 in `TAOCP/Problems/S4_6_4/`, with solutions in `TAOCP/Solutions/S4_6_4/`.
 
 ## v0.0.18 - 2026-12-09
