@@ -33,6 +33,7 @@ import TAOCP.Solutions.S5_4_1
 import TAOCP.Solutions.S5_3_3
 import TAOCP.Solutions.S5_4_2
 import TAOCP.Solutions.S5_4_3
+import TAOCP.Solutions.S5_4_4
 import TAOCP.Solutions.S5_3_2
 import TAOCP.Solutions.S6_2_2
 import TAOCP.Solutions.S6_3
