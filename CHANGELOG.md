@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.20 - 2026-12-10
+
 ### Added
 
 - Section 5.4.5 (the oscillating sort) in `TAOCP/V3/S5_4_5.lean`: tapes as stacks of runs with directions and dummy runs, Sobel's method with the invariant of the run sizes and directions on every tape, `⌈log_P S⌉ + 1` passes and the counts of writes and merges with their closed form, the text's example for five tapes checked by `decide +kernel`, the iterative form of exercise 1, the ending of exercise 2, and Algorithm B (Bencher's criss-cross merge) as a machine with fuel, checked against the text's chart and the cost `12` for five runs.
