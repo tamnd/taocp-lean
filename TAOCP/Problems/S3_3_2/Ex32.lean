@@ -8,7 +8,7 @@ import TAOCP.V2.S3_3_2
 /-!
 # Exercise 3.3.2-32 [M20]
 
-True or false: if `X` and `Y` are independent and identically distributed with mean `0`, and each is more likely to be positive than negative, then `X + Y` is more likely to be positive than negative. The answer is false, and the statement is the denial of the claim for distributions with finite support `S ⊆ ℚ` and weights `w`: nonnegative weights adding up to `1`, mean `0`, more weight on the positive values than on the negative ones. The probabilities for `X + Y` are sums of `w x w y` over pairs. A counterexample among these distributions also refutes the general claim.
+Decide the claim below. Take two independent random variables `X`, `Y` with one common distribution whose mean is `0`, and suppose a draw is positive with larger probability than it is negative. Is the sum `X + Y` then also positive with larger probability than negative? The claim fails, and the statement is the denial of the claim for distributions with finite support `S ⊆ ℚ` and weights `w`: nonnegative weights adding up to `1`, mean `0`, more weight on the positive values than on the negative ones. The probabilities for `X + Y` are sums of `w x w y` over pairs. A counterexample among these distributions also refutes the general claim.
 
 Kind: K2.
 -/
