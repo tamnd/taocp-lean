@@ -4,6 +4,10 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Section 4.6.4 (evaluation of polynomials) in `TAOCP/V2/S4_6_4.lean`: Horner's rule on coefficient lists with its agreement with `Polynomial.eval` and its exact cost of `n` multiplications and `n` additions; the second-order rule, odd polynomials and the two-variable rule with their counts; repeated synthetic division as the Taylor shift (Hasse derivatives) with its cost and the Shaw and Traub scaling; straight-line schemes of Motzkin, of formulas (11) and (12) and of Pan for degrees 4 to 6 with their counts and existence of the adapted coefficients over the reals; the complex-point scheme (3); the repeated addition (5). Statements of exercises 1, 2, 3 and 5 in `TAOCP/Problems/S4_6_4/`, with solutions in `TAOCP/Solutions/S4_6_4/`.
+
 ## v0.0.18 - 2026-12-09
 
 ## v0.0.17 - 2026-12-09
