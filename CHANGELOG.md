@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.17 - 2026-12-09
+
 ### Added
 
 - Section 4.1 (positional number systems) in `TAOCP/V2/S4_1.lean`: digit lists over a commutative ring with a general uniqueness theorem and a general existence theorem by a decreasing measure; unique representations in radix `b` (from `Nat.digits`), in radix `-b` and radix `-2`, in balanced ternary, and of Gaussian integers in radix `i - 1`; the sign of a balanced ternary number, Eq. (5) for finitely many digits, mixed radix and factorial numbers, and fractions through `Real.ofDigits`. Statements of exercises 1, 3, 5, 8, 9, 13, 14, 17, 19, 27 and 28 in `TAOCP/Problems/S4_1/`, with solutions in `TAOCP/Solutions/S4_1/`.
