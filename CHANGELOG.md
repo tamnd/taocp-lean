@@ -4,6 +4,11 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+### Added
+
+- Section 3.3.1 (general test procedures) in `TAOCP/V2/S3_3_1.lean`: the chi-square statistic with formula (8), the normalized deviations and the relation (19), and the dice example and experiments (9) checked by `decide +kernel` together with the exact percentage points for two categories; the binomial law, mean and variance of the counts for independent observations with a finite distribution; the Kolmogorov-Smirnov statistics by the suprema (11) and by the maxima (13) on the sorted sample, proved equal for a monotone continuous distribution function.
+- Statements of exercises 3.3.1-2, 3, 4, 5, 6, 7, 10, 11, 13 and 23 in `TAOCP/Problems/S3_3_1/`, with solutions of all of them in `TAOCP/Solutions/S3_3_1/`.
+
 ## v0.0.20 - 2026-12-10
 
 ### Added
