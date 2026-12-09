@@ -4,6 +4,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 ## Unreleased
 
+## v0.0.19 - 2026-12-09
+
 ### Added
 
 - Section 5.4.4 (reading tape backwards) in `TAOCP/V3/S5_4_4.lean`: runs of keys with a direction, the backward merge that turns runs of one direction into a run of the other with the same keys, merge patterns of `(T - 1)`-way merges on tapes as stacks of run directions with Gilstad's principle and the run count, the distribution (1) for read-backward polyphase with its sums, parities and the even number of merges that gives an ascending result, the columns of exercise 2, and the examples of the section (balanced, cascade, polyphase on 13 runs, the pattern of exercise 7) and the table checked by `decide +kernel`.
