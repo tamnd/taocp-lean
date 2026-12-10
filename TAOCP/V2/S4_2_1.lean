@@ -191,6 +191,7 @@ theorem abs_roundTo_sub_le (hb : 1 < b) (x : K) :
       ((roundInt b (x / (b : K) ^ (k - p)) : K) - x / (b : K) ^ (k - p)) * (b : K) ^ (k - p) := by
     rw [roundTo, if_neg hx]
     field_simp
+    rfl
   rw [key, abs_mul, abs_of_pos hs]
   have e : (b : K) ^ (k - p) = (b : K) ^ (1 - (p : ℤ)) * (b : K) ^ (k - 1) := by
     rw [← zpow_add₀ hb0.ne']
@@ -236,6 +237,7 @@ theorem abs_roundTo_sub_lt (hb : 1 < b) (hp : 1 ≤ p) {x : K} (hx : x ≠ 0) :
           (b : K) ^ (k - p) := by
       rw [roundTo, if_neg hx]
       field_simp
+      rfl
     rw [key, abs_mul, abs_of_pos hs]
     have e : (b : K) ^ (k - p) = (b : K) ^ (1 - (p : ℤ)) * (b : K) ^ (k - 1) := by
       rw [← zpow_add₀ hb0.ne']
@@ -401,7 +403,7 @@ theorem expo_normalized (hb : 1 < b) {f : K} (h : Normalized b p f) (e : ℤ) :
   have he : (0 : K) < (b : K) ^ e := zpow_pos hb0 e
   apply expo_eq hb
   · rw [abs_mul, abs_of_pos he, zpow_sub_one₀ hb0.ne', mul_comm]
-    exact mul_le_mul_of_nonneg_left h.2 he.le
+    exact mul_le_mul_of_nonneg_right h.2 he.le
   · rw [abs_mul, abs_of_pos he]
     calc |f| * (b : K) ^ e < 1 * (b : K) ^ e := mul_lt_mul_of_pos_right h.1.2 he
       _ = (b : K) ^ e := one_mul _
@@ -521,7 +523,7 @@ theorem abs_roundInt_le (b : ℕ) {y : K} {M : ℤ} (h : |y| ≤ M) : |roundInt 
     rwa [roundInt_intCast] at this
 
 theorem le_abs_roundInt (b : ℕ) {y : K} {M : ℤ} (h : (M : K) ≤ |y|) : M ≤ |roundInt b y| := by
-  rcases le_or_lt 0 y with hy | hy
+  rcases le_or_gt 0 y with hy | hy
   · rw [abs_of_nonneg hy] at h
     have := roundInt_mono b h
     rw [roundInt_intCast] at this
@@ -830,7 +832,7 @@ theorem roundTo_add_small (hb : 1 < b) {f t : K} (hf : Normalized b p f)
     rw [h0, abs_zero] at hlo
     linarith
   have hfm : (m : K) * u = f := hm.symm
-  rcases le_or_lt c |f + t| with hA | hB
+  rcases le_or_gt c |f + t| with hA | hB
   · rw [roundTo_eq_of_near hb hx (k := 0) (by rw [zero_sub, zpow_neg_one, ← hc]; exact hA)
       (by rw [zpow_zero]; linarith) m (by rw [zero_sub, ← hu, hfm, add_sub_cancel_left]; linarith)]
     rw [zero_sub, ← hu, hfm]
