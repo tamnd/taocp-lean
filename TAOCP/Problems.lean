@@ -203,6 +203,7 @@ import TAOCP.Problems.S4_6_1
 import TAOCP.Problems.S4_6_2
 import TAOCP.Problems.S6_2_1
 import TAOCP.Problems.S4_1
+import TAOCP.Problems.S4_2_1
 
 /-!
 # The problems
