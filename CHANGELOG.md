@@ -8,6 +8,8 @@ All changes that a user can see are in this file. The format follows Keep a Chan
 
 - Section 3.3.1 (general test procedures) in `TAOCP/V2/S3_3_1.lean`: the chi-square statistic with formula (8), the normalized deviations and the relation (19), and the dice example and experiments (9) checked by `decide +kernel` together with the exact percentage points for two categories; the binomial law, mean and variance of the counts for independent observations with a finite distribution; the Kolmogorov-Smirnov statistics by the suprema (11) and by the maxima (13) on the sorted sample, proved equal for a monotone continuous distribution function.
 - Statements of exercises 3.3.1-2, 3, 4, 5, 6, 7, 10, 11, 13 and 23 in `TAOCP/Problems/S3_3_1/`, with solutions of all of them in `TAOCP/Solutions/S3_3_1/`.
+- Section 6.5 (retrieval on secondary keys) in `TAOCP/V3/S6_5.lean`: the counts of basic queries (`3 ^ m` in all, `C(m, t) 2 ^ t` with `t` specified bits, `2 ^ m` inclusive, `2 ^ m` through each record), combinatorial hashing with the mean `L(t)` of a composite function (exercise 6) and of a hash given by a table of patterns, tables (13) and (15) checked by `decide +kernel` with the means of (14), Steiner systems with the counts of blocks and condition (17), the designs (16) and (18) with the Pfeffernuesse example, the lines of `F ^ n` as Steiner systems, the superimposed codes of Table 2, and the partial-match recurrence, closed form and bound for a perfectly balanced k-d tree.
+- Statements of exercises 6.5-1, 2, 3, 6 to 13, 16, 18 and 19 in `TAOCP/Problems/S6_5/`, with solutions of 3, 6, 7, 9, 13 and 16 in `TAOCP/Solutions/S6_5/` and special cases of 2, 10, 11 and 18 in the section file.
 
 ## v0.0.20 - 2026-12-10
 
