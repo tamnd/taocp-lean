@@ -8,6 +8,7 @@ import TAOCP.Problems.S4_2_1.Ex4
 namespace TAOCP.S4_2_1.Ex4
 
 theorem solved : statement := by
+  unfold statement
   decide +kernel
 
 end TAOCP.S4_2_1.Ex4

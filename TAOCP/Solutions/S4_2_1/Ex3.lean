@@ -51,6 +51,7 @@ theorem solved : statement := by
     · push_cast
       field_simp
     · rw [abs_of_nonneg (by positivity)]
+      push_cast
       linarith
     · rw [abs_of_nonneg (by positivity)]
       push_cast
