@@ -13,6 +13,8 @@ open scoped NNReal
 /-- The square of a real number as a nonnegative real. -/
 noncomputable def sqNN (x : ℝ) : ℝ≥0 := ⟨x ^ 2, sq_nonneg x⟩
 
+theorem coe_sqNN (x : ℝ) : (sqNN x : ℝ) = x ^ 2 := rfl
+
 /-- A combination `∑ a i X i` of independent standard normal deviates over a finite set is normal
 with mean 0 and variance `∑ a i ^ 2`. -/
 theorem hasLaw_sum_gaussian {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -54,8 +56,9 @@ theorem solved : statement := by
   have h := hasLaw_sum_gaussian a X hind hX univ
   have hv : ∑ i, sqNN (a i) = 1 := by
     apply NNReal.eq
-    rw [NNReal.coe_sum]
-    simpa [sqNN] using ha
+    rw [NNReal.coe_sum, NNReal.coe_one]
+    simp only [coe_sqNN]
+    exact ha
   rwa [hv] at h
 
 end TAOCP.S3_4_1.Ex31
