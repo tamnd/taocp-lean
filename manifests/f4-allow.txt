@@ -3,3 +3,4 @@ TAOCP/Problems/S1_2_9/Ex10.lean The generating function is the product of the n 
 TAOCP/Problems/S1_2_9/Ex11.lean The product runs over the distinct parts of a partition and gives k_1! ... k_m!. It is not the quantity.
 TAOCP/Problems/S1_2_9/Ex13.lean The answer is G(e^(-s)) / s, and G is the generating function that the exercise gives. The tsum is the definition of G, not the integral.
 TAOCP/Problems/S1_2_9/Ex16.lean The sum 1 + z + ... + z^r has fixed length r + 1, and the statement also gives the form ((1 - z^(r+1)) / (1 - z))^n without division.
+TAOCP/Problems/S3_3_4/Ex15.lean The sums run over the t entries of U and give the sums P and Q of its positive and negative entries. They are not the count of hyperplanes that the exercise asks for.
