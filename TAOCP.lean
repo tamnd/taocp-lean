@@ -65,6 +65,7 @@ import TAOCP.V3.S6_2_1
 import TAOCP.V2.S4_1
 import TAOCP.V2.S4_2_1
 import TAOCP.V2.S4_2_2
+import TAOCP.V2.S4_2_3
 import TAOCP.V2.S4_2_4
 import TAOCP.Problems
 import TAOCP.Fidelity
