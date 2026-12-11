@@ -18,6 +18,7 @@ import TAOCP.V3.S5_1_2
 import TAOCP.V3.S5_1_3
 import TAOCP.V2.S4_5_2
 import TAOCP.V3.S5_1_4
+import TAOCP.V2.S3_1
 import TAOCP.V2.S3_2_1_1
 import TAOCP.V2.S3_2_1_2
 import TAOCP.V2.S3_2_1_3
